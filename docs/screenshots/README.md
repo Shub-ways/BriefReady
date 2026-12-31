@@ -2,11 +2,28 @@
 
 All show the real app running in Microsoft Edge. The requests are made up.
 
-## Live Gemini result
+## Live results from the public app
+
+**Real Gemini output.** One analysis of the made-up "Candle shop" example at
+https://briefready-0rbe.onrender.com on 31 December 2026. The app's default model is
+`gemini-3.5-flash-lite`, but a response does not name its model, so this was not confirmed. All
+files with a result show that same analysis, unedited unless the table says so.
 
 | File | Shows |
 | --- | --- |
-| `live-results-1440.png` | The "Dog groomer" example analyzed by `gemini-3.5-flash-lite` through the Docker setup, with a quote highlighted. **Shows the earlier interface**, from before the upgrade |
+| `production-start-1440.png` | Start page, before the analysis |
+| `production-requirements-1440.png` | Requirements |
+| `production-evidence-1440.png`, `-390.png` | A quote highlighted in the original request, with two items marked as reviewed |
+| `production-questions-1440.png` | Questions. The stray characters after the second one came from Gemini |
+| `production-brief-1440.png` | Brief |
+| `production-brief-print.png` | Print layout, with one line edited during the check |
+| `production-checklist-1440.png`, `-390.png` | Checklist, with two items ticked during the check |
+
+## Earlier live result
+
+| File | Shows |
+| --- | --- |
+| `live-results-1440.png` | The "Dog groomer" example analyzed by `gemini-3.5-flash-lite` through the local Docker setup. **Shows the earlier interface**, from before the upgrade |
 
 ## Fixture results
 

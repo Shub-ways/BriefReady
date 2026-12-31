@@ -1,7 +1,8 @@
 # Deployment
 
-How to run BriefReady as one free [Render](https://render.com) web service. Nothing here is
-deployed yet. Render's documentation was checked on 31 December 2026.
+How to run BriefReady as one free [Render](https://render.com) web service. The public
+app is at https://briefready-0rbe.onrender.com. Render's documentation was checked on
+31 December 2026.
 
 ## Architecture
 

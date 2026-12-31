@@ -6,26 +6,31 @@ prioritized clarification questions and an editable deliverables checklist.
 
 Team ScopeProof's solo entry for the MeetAndHack Hackathon final round.
 
+**Try it: https://briefready-0rbe.onrender.com** (no sign-in). Use made-up text only, because it is
+sent to Google Gemini.
+
 ## Status
 
-The app works locally, from request to exported brief. The production image is ready and
-tested locally. It is not deployed yet.
+The app is deployed on Render and works from request to exported brief. It was
+[checked with one live analysis](docs/VALIDATION.md#production-check-31-december-2026) on
+31 December 2026. It runs on free tiers, so an analysis can fail when Gemini is busy or a limit is
+reached.
 
 | Part | State |
 | --- | --- |
 | Web app: request, evidence explorer, questions, editable brief and checklist, export | Working, tested |
 | `POST /api/analyze`: extraction, quote checks, AI review, brief, checklist | Working, tested |
-| Production image and Render settings | Tested locally |
-| Public deployment | Not started |
+| Production image and Render settings | Working, tested |
+| Public deployment | [Live](https://briefready-0rbe.onrender.com), checked on 31 December 2026 |
 
 The AI can misread a request or miss a requirement. BriefReady checks that every quote is
 real and runs a second AI review, but it cannot detect omissions. A person should compare
 the result with the original request before relying on it.
 
-![Requirements beside the original request, with one quote highlighted](docs/screenshots/fixture-evidence-1440.png)
+![Requirements beside the original request, with one quote highlighted](docs/screenshots/production-evidence-1440.png)
 
-*The interface with a scripted result for the made-up "Festival app" example, not Gemini output.
-[More screenshots, including a live result](docs/screenshots/README.md).*
+*A live Gemini analysis of the made-up "Candle shop" example in the public app.
+[More screenshots, live and scripted](docs/screenshots/README.md).*
 
 ## Evaluation
 

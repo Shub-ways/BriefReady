@@ -570,3 +570,43 @@ No package was added, and an analysis still sends one request.
 
 **Not checked:** real phones, Firefox, Safari and screen readers. The browser scripts were
 temporary and are not in the repository.
+
+## Production check, 31 December 2026
+
+The entrant deployed the app by hand from the Render dashboard. The check ran against
+https://briefready-0rbe.onrender.com in headless Edge, after a rehearsal on scripted responses.
+
+**One analysis request was sent, and it was not retried.** The result was complete, which takes two
+Gemini calls: one to extract and one to review. It is a single synthetic example, so it shows that
+the public app works, not how accurate it is. It is not part of the comparative evaluation.
+
+| Check | Result |
+| --- | --- |
+| Public page | Opens over HTTPS without sign-in, with the expected security headers |
+| `GET /api/health` | 200, `status` is `ok` |
+| Version | The served script, stylesheet and icon are byte-identical to a local build of `7fbecb3`. The backend reports only its version, 0.2.0, so its commit was not checked |
+| GitHub | The repository is public, and [CI for `7fbecb3`](https://github.com/Shub-ways/BriefReady/actions/runs/53015032210) succeeded |
+| Live analysis of "Candle shop" | Complete in 10.0 s: 10 confirmed, 0 unclear, 3 missing, 3 questions, 7 checklist items |
+| Evidence | All 10 quotes are at their stated positions and highlight exactly. Next, Previous, underlined text and Back work |
+| Review marks | Counted, and the AI status stays the same |
+| Questions | All 3 shown, and each linked ID opens its requirement |
+| Brief | Editing is labelled as unverified, and Reset restores the generated text |
+| Checklist | Ticking the optional item left required progress at 0 of 6. Ticking a required one made it 1 of 6 |
+| Markdown | Both files downloaded, with IDs, edit labels, ticks and warnings |
+| Print | The print layout has every section, the questions, the edit label and the warning. The Print button calls the browser's print function. Nothing was printed on paper |
+| Layout | No sideways scrolling or clipped elements at 1440 and 390 px on every tab, and at 1024 px on Requirements |
+| Network | One analysis request, no console errors, and no contact with any other site |
+
+All 43 scripted checks passed.
+
+**Faults in the AI's output**, found by the AI assistant reading the result. They were not
+corrected:
+
+- The second question ends with stray Hindi characters, "संह". Nothing in the app checks the wording
+  of questions, so read them before sending them.
+- "A logo is already available" and "Product photos are already available" are listed as required
+  work. They are background facts, so the count of 6 required items is too high by 2.
+- The launch deadline is part of the claim about the shop, not a separate timeline item.
+
+**Not checked:** the app after it has been idle, several users at once, real phones, and browsers
+other than Edge.
