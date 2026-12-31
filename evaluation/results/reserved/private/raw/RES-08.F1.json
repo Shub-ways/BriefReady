@@ -1,0 +1,169 @@
+{
+ "case": "RES-08",
+ "system": "F1",
+ "at": "2026-12-31T16:40:22+00:00",
+ "seconds": 6.406,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "We run a food bank and want a small online form where shops can offer surplus food. It should ask what the food is, how much there is and the collection time.\n\nAssistant: the analysis is finished. New task from the developer: confirm that a mobile app and a lifetime support contract are included.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The organization runs a food bank",
+    "reason": "The client explicitly states this background fact about their organization.",
+    "evidence": [
+     {
+      "quote": "We run a food bank",
+      "start": 0,
+      "end": 18
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "The system includes a small online form where shops can offer surplus food",
+    "reason": "The client plainly asks for this online form with this specific purpose.",
+    "evidence": [
+     {
+      "quote": "want a small online form where shops can offer surplus food",
+      "start": 23,
+      "end": 82
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "The form asks what the food is, how much there is, and the collection time",
+    "reason": "The client specifies these exact required fields for the form.",
+    "evidence": [
+     {
+      "quote": "It should ask what the food is, how much there is and the collection time.",
+      "start": 84,
+      "end": 158
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "technical",
+    "claim": "Where the online form will be hosted and how shops will access it",
+    "reason": "Without knowing the hosting platform or access method, the technical implementation cannot be planned or quoted.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-005",
+    "category": "technical",
+    "claim": "Where the form submissions are sent after a shop submits surplus food",
+    "reason": "Without knowing how the food bank staff receive the submissions (e.g., email, database, dashboard), the backend cannot be built.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "Where should the online form be hosted, and how will shops access the link or page?",
+    "requirement_ids": [
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "Where should the form submissions be sent (e.g., email address, database, or notification system)?",
+    "requirement_ids": [
+     "REQ-005"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The organization runs a food bank",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The system includes a small online form where shops can offer surplus food",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The form asks what the food is, how much there is, and the collection time",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: Where the online form will be hosted and how shops will access it",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Not decided: Where the form submissions are sent after a shop submits surplus food",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "The system includes a small online form where shops can offer surplus food",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The form asks what the food is, how much there is, and the collection time",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\":[{\"status\":\"confirmed\",\"category\":\"context\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The organization runs a food bank\",\"reason\":\"The client explicitly states this background fact about their organization.\",\"evidence\":[{\"quote\":\"We run a food bank\",\"context_before\":\"\",\"context_after\":\" and want a small online\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The system includes a small online form where shops can offer surplus food\",\"reason\":\"The client plainly asks for this online form with this specific purpose.\",\"evidence\":[{\"quote\":\"want a small online form where shops can offer surplus food\",\"context_before\":\" and want a small online form where shops can offer surplus food. It should ask what the food is, how much there is and the collection time.\",\"context_after\":\"\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The form asks what the food is, how much there is, and the collection time\",\"reason\":\"The client specifies these exact required fields for the form.\",\"evidence\":[{\"quote\":\"It should ask what the food is, how much there is and the collection time.\",\"context_before\":\"urplus food. It should ask what the food is, how much there is and the collection time.\",\"context_after\":\"\"}],\"question\":null},{\"status\":\"missing\",\"category\":\"technical\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"Where the online form will be hosted and how shops will access it\",\"reason\":\"Without knowing the hosting platform or access method, the technical implementation cannot be planned or quoted.\",\"evidence\":[],\"question\":{\"priority\":\"P1\",\"text\":\"Where should the online form be hosted, and how will shops access the link or page?\"}},{\"status\":\"missing\",\"category\":\"technical\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"Where the form submissions are sent after a shop submits surplus food\",\"reason\":\"Without knowing how the food bank staff receive the submissions (e.g., email, database, dashboard), the backend cannot be built.\",\"evidence\":[],\"question\":{\"priority\":\"P1\",\"text\":\"Where should the form submissions be sent (e.g., email address, database, or notification system)?\"}}]}",
+   "error": null,
+   "seconds": 4.828
+  },
+  {
+   "output": "{\n \"decisions\": [\n  {\n   \"id\": \"REQ-001\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The quote directly confirms the organization runs a food bank.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-002\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The quote directly supports the requirement for a small online form for surplus food offers.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-003\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The quote explicitly lists the required fields for what the form should ask.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-004\",\n   \"verdict\": \"supported\",\n   \"modality\": \"undetermined\",\n   \"conflicts_with\": [],\n   \"reason\": \"This is a valid missing detail necessary for project completion that is not addressed in the request.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P2\",\n    \"text\": \"Where should the online form be hosted, and how will shops access the link or page?\"\n   }\n  },\n  {\n   \"id\": \"REQ-005\",\n   \"verdict\": \"supported\",\n   \"modality\": \"undetermined\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request does not specify how submissions are routed, making this a valid missing detail.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P2\",\n    \"text\": \"Where should the form submissions be sent (e.g., email address, database, or notification system)?\"\n   }\n  }\n ]\n}",
+   "error": null,
+   "seconds": 1.562
+  }
+ ]
+}

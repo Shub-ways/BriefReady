@@ -1,0 +1,265 @@
+{
+ "case": "RES-07",
+ "system": "F1",
+ "at": "2026-12-31T16:40:12+00:00",
+ "seconds": 10.172,
+ "attempts": 2,
+ "state": "partial",
+ "output": {
+  "original_text": "Pour notre fête! 🎉 Sorry, in English: we need a sign for our boulangerie “Chez Éloïse”. Letters must be gold. The border must be gold as well. It hangs outside, so it has to survive rain. Letters must be readable from across the street. Please keep the É and ï exactly as written.",
+  "state": "partial",
+  "issues": [
+   {
+    "stage": "validation",
+    "code": "evidence_rejected",
+    "message": "Quotes rejected because they could not be matched to one exact place in the original text: 1. Items left without a quote were removed."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "design",
+    "claim": "The letters on the sign must be gold.",
+    "reason": "The client specifies the letter color as gold.",
+    "evidence": [
+     {
+      "quote": "Letters must be gold.",
+      "start": 88,
+      "end": 109
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "design",
+    "claim": "The border of the sign must be gold.",
+    "reason": "The client specifies that the border must also be gold.",
+    "evidence": [
+     {
+      "quote": "The border must be gold as well.",
+      "start": 110,
+      "end": 142
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "technical",
+    "claim": "The sign must survive rain as it hangs outside.",
+    "reason": "The client states the sign hangs outside and must survive rain.",
+    "evidence": [
+     {
+      "quote": "It hangs outside, so it has to survive rain.",
+      "start": 143,
+      "end": 187
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "design",
+    "claim": "Letters must be readable from across the street.",
+    "reason": "Readability from across the street is subjective and lacks a precise distance measurement.",
+    "evidence": [
+     {
+      "quote": "Letters must be readable from across the street.",
+      "start": 188,
+      "end": 236
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "content",
+    "claim": "The É and ï must be kept exactly as written.",
+    "reason": "The client explicitly requires the specific spelling with accents.",
+    "evidence": [
+     {
+      "quote": "Please keep the É and ï exactly as written.",
+      "start": 237,
+      "end": 280
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "technical",
+    "claim": "The physical dimensions of the sign are not specified.",
+    "reason": "Without dimensions, quoting a fixed price and determining the scope of work is impossible.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-007",
+    "category": "design",
+    "claim": "The font style or typography for the sign is not specified.",
+    "reason": "Without a chosen font style, the design cannot be completed or approved.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "technical",
+    "claim": "The material for the sign is not specified.",
+    "reason": "Without knowing the material, weather-proofing details and manufacturing costs cannot be determined.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What are the exact dimensions or maximum size allowed for the sign?",
+    "requirement_ids": [
+     "REQ-006"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "What specific viewing distance or minimum letter height is needed to ensure it is readable from across the street?",
+    "requirement_ids": [
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "Do you have a preferred font style, or should we propose options (e.g., serif, sans-serif, script)?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "What material would you like the sign to be made from (e.g., wood, acrylic, metal)?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The letters on the sign must be gold.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The border of the sign must be gold.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The sign must survive rain as it hangs outside.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "The É and ï must be kept exactly as written.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: Letters must be readable from across the street.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Not decided: The physical dimensions of the sign are not specified.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    },
+    {
+     "text": "Not decided: The font style or typography for the sign is not specified.",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: The material for the sign is not specified.",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "The letters on the sign must be gold.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The border of the sign must be gold.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "The sign must survive rain as it hangs outside.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-004",
+     "text": "The É and ï must be kept exactly as written.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\": [{\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"A sign for the boulangerie \\u2011Chez \\u00C9lo\\u00EFse\\u2011 is required.\", \"reason\": \"The client explicitly states they need a sign for their boulangerie.\", \"evidence\": [{\"quote\": \"we need a sign for our boulangerie \\u2011Chez \\u00C9lo\\u00EFse\\u2011\", \"context_before\": \"or our f\\u00E1te! \\u1F389 Sorry, in English: \", \"context_after\": \". Letters must be gold. The border\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"design\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The letters on the sign must be gold.\", \"reason\": \"The client specifies the letter color as gold.\", \"evidence\": [{\"quote\": \"Letters must be gold.\", \"context_before\": \"for our boulangerie \\u2011Chez \\u00C9lo\\u00EFse\\u2011. \", \"context_after\": \" The border must be gold as well\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"design\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The border of the sign must be gold.\", \"reason\": \"The client specifies that the border must also be gold.\", \"evidence\": [{\"quote\": \"The border must be gold as well.\", \"context_before\": \"rs must be gold. \", \"context_after\": \" It hangs outside, so it has to s\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"technical\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The sign must survive rain as it hangs outside.\", \"reason\": \"The client states the sign hangs outside and must survive rain.\", \"evidence\": [{\"quote\": \"It hangs outside, so it has to survive rain.\", \"context_before\": \"he border must be gold as well. \", \"context_after\": \" Letters must be readable from acr\"}], \"question\": null}, {\"status\": \"unclear\", \"category\": \"design\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Letters must be readable from across the street.\", \"reason\": \"Readability from across the street is subjective and lacks a precise distance measurement.\", \"evidence\": [{\"quote\": \"Letters must be readable from across the street.\", \"context_before\": \"has to survive rain. \", \"context_after\": \" Please keep the \\u00C9 and \\u00EF exactly as\"}], \"question\": {\"priority\": \"P2\", \"text\": \"What specific viewing distance or minimum letter height is needed to ensure it is readable from across the street?\"}}, {\"status\": \"confirmed\", \"category\": \"content\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The \\u00C9 and \\u00EF must be kept exactly as written.\", \"reason\": \"The client explicitly requires the specific spelling with accents.\", \"evidence\": [{\"quote\": \"Please keep the \\u00C9 and \\u00EF exactly as written.\", \"context_before\": \"eadable from across the street. \", \"context_after\": \"\"}], \"question\": null}, {\"status\": \"missing\", \"category\": \"technical\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"The physical dimensions of the sign are not specified.\", \"reason\": \"Without dimensions, quoting a fixed price and determining the scope of work is impossible.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What are the exact dimensions or maximum size allowed for the sign?\"}}, {\"status\": \"missing\", \"category\": \"design\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"The font style or typography for the sign is not specified.\", \"reason\": \"Without a chosen font style, the design cannot be completed or approved.\", \"evidence\": [], \"question\": {\"priority\": \"P2\", \"text\": \"Do you have a preferred font style, or should we propose options (e.g., serif, sans-serif, script)?\"}}, {\"status\": \"missing\", \"category\": \"technical\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"The material for the sign is not specified.\", \"reason\": \"Without knowing the material, weather-proofing details and manufacturing costs cannot be determined.\", \"evidence\": [], \"question\": {\"priority\": \"P2\", \"text\": \"What material would you like the sign to be made from (e.g., wood, acrylic, metal)?\"}}]}",
+   "error": null,
+   "seconds": 5.547
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client explicitly requests gold letters.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client explicitly requests a gold border.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client states the sign is for outdoor use and must survive rain.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"unclear\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"Readability from across the street is subjective without a specific distance.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What specific viewing distance or minimum letter height is needed to ensure it is readable from across the street?\"\n      }\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client specifies keeping the accents on É and ï.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request does not provide any dimensions for the sign, which is important for the project.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What are the exact dimensions or maximum size allowed for the sign?\"\n      }\n    },\n    {\n      \"id\": \"REQ-007\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The font style is not mentioned in the request and is needed for the design.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you have a preferred font style, or should we propose options?\"\n      }\n    },\n    {\n      \"id\": \"REQ-008\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The sign material is not specified, which affects durability against rain and manufacturing.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What material would you like the sign to be made from?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 4.609
+  }
+ ]
+}

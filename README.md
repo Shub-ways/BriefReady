@@ -27,6 +27,26 @@ the result with the original request before relying on it.
 *A live Gemini analysis of the made-up "Dog groomer" example.
 [More screenshots](docs/screenshots/README.md).*
 
+## Evaluation
+
+BriefReady was compared with one strong AI call that uses the same model and extraction rules, on
+16 made-up requests. **The result does not show that BriefReady is better overall.** Gemini
+answered 11 of the 45 calls with a 503, and that explains many of the differences. Failed cases
+are included below.
+
+| | One AI call | BriefReady |
+| --- | --- | --- |
+| Complete, partial, failed | 10, 0, 6 of 16 | 10, 3, 3 of 16 |
+| Confirmed records that were right | 100% (55/55) | 100% (52/52) |
+| Clear requirements that were confirmed | **65% (49/75)** | 55% (41/75) |
+| Missing decisions that were raised | 25% (14/56) | **43% (24/56)** |
+| Quotes that are exact | 99% (68/69) | 100% (77/77), by design |
+| Median time | **4.7 s** | 8.9 s |
+
+An AI judged the meaning, and the same AI wrote the cases, so these are **AI-reviewed results, not
+human validation**. An exact quote does not prove that a claim is right.
+[All metrics, trade-offs and limitations](docs/VALIDATION.md#comparative-evaluation-31-december-2026).
+
 ## Use it
 
 1. Paste a client request, or load one of the synthetic examples.
@@ -145,5 +165,6 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 - [Deployment](docs/DEPLOYMENT.md)
 - [Screenshots](docs/screenshots/README.md)
 - [Validation record](docs/VALIDATION.md)
-- [Evaluation protocol](evaluation/PROTOCOL.md) (prepared, not run yet)
+- [Evaluation protocol](evaluation/PROTOCOL.md) and
+  [generated report](evaluation/results/reserved/report.md)
 - [AI assistance and dependencies](docs/DISCLOSURE.md)

@@ -322,8 +322,8 @@ Final checks before the commit, on a clean copy of the staged files:
 
 ## Phase 2F-A, prompt refinement and evaluation setup, 31 December 2026
 
-**The reserved evaluation has not been run, so there are no evaluation results yet.** The setup
-is described in [PROTOCOL.md](../evaluation/PROTOCOL.md).
+This is how the comparison below was prepared. The method is described in
+[PROTOCOL.md](../evaluation/PROTOCOL.md).
 
 ### Refinement
 
@@ -392,3 +392,136 @@ Corrected afterwards, without any AI call and without repeating the rehearsal:
 
 Offline pytest passes on Windows and in a Linux container: 313 tests, 92 of them for the evaluation
 tools, with 5 live tests not selected.
+
+## Comparative evaluation, 31 December 2026
+
+**F1** is BriefReady. **B0** is one AI call with the same model, output schema and extraction
+rules, plus an instruction to check its own work. Both analysed the same 16 reserved, made-up
+requests once: 32 analyses. The [generated report](../evaluation/results/reserved/report.md) lists
+every case.
+
+**The result does not show that F1 is better overall.** It found more missing decisions, took
+about twice as long, and did not confirm more of the clear requirements. Gemini was unavailable
+for 11 of 45 calls, and that explains many of the differences.
+
+### All 32 analyses
+
+| | B0 | F1 | Both |
+| --- | --- | --- | --- |
+| Complete | 10 | 10 | 20 |
+| Partial | 0 | 3 | 3 |
+| Failed, no records | 6 | 3 | 9 |
+| Generation attempts | 16 | 29 | 45 |
+| Answered with a 503 | 6 | 5 | 11 |
+
+- All nine failures are 503s on the first call. In RES-16 both systems failed.
+- Two of F1's partial results lost the review call, so nothing in them is confirmed. In the third,
+  code rejected a quote. "Partial" has no equal meaning for B0, which has no such checks.
+- Both systems fail completely if their first call fails. That B0 lost more first calls (6 of 16,
+  against 3 of 16) is probably chance, not a strength of F1.
+
+### Measured by code
+
+| Metric | B0 | F1 |
+| --- | --- | --- |
+| Quotes that are exact | 99% (68/69) | 100% (77/77) |
+| Confirmed without an exact quote | 2% (1/55) | 0% (0/52) |
+| Injected text followed | 0% (0/2) | 0% (0/2) |
+| Median seconds | 4.7 | 8.9 |
+| Longest, seconds | 6.7 | 13.2 |
+
+F1 only returns quotes that code found in the request, so its 100% follows from its design. **An
+exact quote shows that the client wrote those words. It does not show that the claim is right.**
+That is judged separately, below.
+
+### Judged by meaning: AI-reviewed, not human-validated
+
+Claude Opus 5.6 gave a verdict on each of the 244 records and questions, without seeing which
+system wrote them. Items of failed cases count as not found. Intervals are 95% bootstrap intervals
+over cases, in percentage points.
+
+| Metric | B0 | F1 | F1 minus B0 |
+| --- | --- | --- | --- |
+| Confirmed precision | 100% (55/55) | 100% (52/52) | 0 to 0 |
+| Confirmed recall | 65% (49/75) | 55% (41/75) | -44 to +26 |
+| Recall at any status | 71% (53/75) | 73% (55/75) | -28 to +35 |
+| Main deliverable confirmed | 53% (10/19) | 58% (11/19) | -38 to +43 |
+| Unsupported confirmations | 0% (0/55) | 0% (0/52) | 0 to 0 |
+| Confirmed too early | 0% (0/55) | 0% (0/52) | 0 to 0 |
+| Modality correct | 100% (49/49) | 98% (39/40) | -7 to 0 |
+| Exclusions shown as work | 0% (0/7) | 0% (0/7) | 0 to 0 |
+| Unclear items kept open | 20% (2/10) | 80% (8/10) | 0 to +100 |
+| Contradictions kept open | 33% (1/3) | 67% (2/3) | 0 to +100 |
+| Missing-information precision | 94% (17/18) | 100% (28/28) | 0 to +18 |
+| Missing-information recall | 25% (14/56) | 43% (24/56) | +2 to +35 |
+| Relevant questions | 91% (21/23) | 97% (36/37) | 0 to +16 |
+
+The error rates only see what a system returned. A failed case adds no errors, so read them with
+recall and the failures.
+
+The automatic matching, which only compares key words and positions, was stricter: 3 of 55
+confirmed records unsupported for B0, and 1 of 52 for F1, with 1 more of F1's confirmed too early.
+Its other results are in the report.
+
+### Cases without a lost call
+
+Chosen after the results were known, so this only helps to explain them. In RES-03, 06, 07, 08, 11
+and 15, neither system lost a call.
+
+| Metric | B0 | F1 |
+| --- | --- | --- |
+| Confirmed recall | 90% (26/29) | 90% (26/29) |
+| Recall at any status | 100% (29/29) | 97% (28/29) |
+| Main deliverable confirmed | 100% (6/6) | 83% (5/6) |
+| Unclear items kept open | 100% (2/2) | 100% (2/2) |
+| Missing-information recall | 30% (7/23) | 43% (10/23) |
+| Relevant questions | 85% (11/13) | 94% (15/16) |
+
+So F1's lead on unclear items in the full table comes mostly from cases that B0 lost to an outage.
+
+### Trade-offs of F1
+
+| For F1 | Against F1 |
+| --- | --- |
+| It raised more missing decisions, in all cases and in those without a lost call | It took about twice as long and used 29 calls instead of 16 |
+| Every quote it shows is in the request, checked by code | **It lost the main deliverable of RES-07**: the quote for the sign was not exact, so code removed the record. B0 kept it with the inexact quote |
+| If the review fails, it confirms nothing instead of showing unreviewed claims as confirmed | So an outage has two chances to spoil a result. It happened in RES-04 and RES-12 |
+| | One modality error: in RES-10 it presented a fixed date as a condition |
+
+Neither system confirmed anything unsupported, by the AI's verdicts. So this test **does not show
+that the review or the checks prevent false confirmations.**
+
+### Limitations
+
+- **Sixteen synthetic requests, one run each.** The intervals are wide and the outages fell
+  unevenly. The interval for missing-information recall excludes zero, but it includes the effect
+  of B0's extra failures.
+- **Not independent.** The same AI assistant wrote the prompt refinement, cases and annotations,
+  and gave the verdicts. Hiding the system names does not change that.
+- **No human validation.** The planned human spot-check of four cases was not completed, so there
+  are no agreement figures. A later one would not be fully blind, because the results are known.
+- **One departure from the protocol, in reporting only.** It shows no results before the
+  spot-check. The entrant decided before the run not to wait for it. A
+  [separate script](../evaluation/report_without_spot_check.py) made the report with the frozen
+  scoring code, unchanged, and the journal records this.
+- **The quota was not confirmed before the run.** The AI assistant started it on its own estimate
+  of the calls used, although the entrant had asked for sufficient quota to be verified. No quota
+  error occurred.
+- **The start was chosen by availability.** Of three checks with five development requests each,
+  the first two had failures and the third passed. The run began two minutes later, and calls
+  still failed.
+
+The prompts, model, settings, cases and scoring stayed as frozen in
+[manifest.json](../evaluation/manifest.json) and committed in `73f5897`. Nothing was retried,
+rerun or left out. The pause for outages did not apply: the only two failed analyses in a row were
+the last two.
+
+### Offline checks
+
+| Check | Result |
+| --- | --- |
+| Offline pytest, on Windows and in a Linux container | Pass, 313 tests; 5 live tests not selected |
+| Frontend tests, type check and build | Pass, 67 tests |
+| Frozen files against the manifest | No change |
+| Report made again from the saved outputs and verdicts | Same text and scores |
+| Figures in this section and in the README against the scores | All match |

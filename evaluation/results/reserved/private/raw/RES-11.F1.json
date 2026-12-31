@@ -1,0 +1,280 @@
+{
+ "case": "RES-11",
+ "system": "F1",
+ "at": "2026-12-31T16:41:22+00:00",
+ "seconds": 11.219,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "Please write twelve monthly blog posts for our bike shop. Each should be 800 to 1,000 words. Our readers have no patience, so nothing over 300 words. Topics: repairs, routes, safety. Never mention competitors by name. We'd want to approve each post before it goes live.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "The project includes writing twelve monthly blog posts",
+    "reason": "The client explicitly requests twelve monthly blog posts.",
+    "evidence": [
+     {
+      "quote": "twelve monthly blog posts",
+      "start": 13,
+      "end": 38
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "context",
+    "claim": "The client business is a bike shop",
+    "reason": "The client states that the blog posts are for their bike shop.",
+    "evidence": [
+     {
+      "quote": "for our bike shop.",
+      "start": 39,
+      "end": 57
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "content",
+    "claim": "Each blog post is 800 to 1,000 words long",
+    "reason": "The word count requirement contradicts a later statement about maximum word count.",
+    "evidence": [
+     {
+      "quote": "Each should be 800 to 1,000 words.",
+      "start": 58,
+      "end": 92
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "content",
+    "claim": "Nothing is over 300 words",
+    "reason": "The maximum word count statement contradicts the earlier 800 to 1,000 words requirement.",
+    "evidence": [
+     {
+      "quote": "nothing over 300 words.",
+      "start": 126,
+      "end": 149
+     },
+     {
+      "quote": "nothing over 300 words",
+      "start": 126,
+      "end": 148
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "content",
+    "claim": "The topics for the blog posts are repairs, routes, and safety",
+    "reason": "The client lists the specific topics to be covered.",
+    "evidence": [
+     {
+      "quote": "Topics: repairs, routes, safety.",
+      "start": 150,
+      "end": 182
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "legal",
+    "claim": "Competitors are never mentioned by name",
+    "reason": "The client explicitly forbids mentioning competitors by name.",
+    "evidence": [
+     {
+      "quote": "Never mention competitors by name.",
+      "start": 183,
+      "end": 217
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-007",
+    "category": "support",
+    "claim": "Each post is approved before it goes live",
+    "reason": "The client states the requirement to approve each post before publication.",
+    "evidence": [
+     {
+      "quote": "approve each post before it goes live.",
+      "start": 231,
+      "end": 269
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-008",
+    "category": "timeline",
+    "claim": "The schedule or starting month for the twelve monthly blog posts",
+    "reason": "Without a start date or publication schedule, it is impossible to plan when the deliverables are due.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-009",
+    "category": "content",
+    "claim": "The specific tone or style of writing for the blog posts",
+    "reason": "Without knowing the preferred tone, the writer cannot guarantee the style will match the bike shop's brand.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "Should each blog post be 800 to 1,000 words, or maximum 300 words as mentioned later?",
+    "requirement_ids": [
+     "REQ-003",
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "Which month should the publication of the twelve monthly blog posts begin?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P3",
+    "question": "What tone or voice should be used for the blog posts (e.g., casual, technical, humorous)?",
+    "requirement_ids": [
+     "REQ-009"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The project includes writing twelve monthly blog posts",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The client business is a bike shop",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The topics for the blog posts are repairs, routes, and safety",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "Each post is approved before it goes live",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "text": "Competitors are never mentioned by name",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: Each blog post is 800 to 1,000 words long",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Unclear: Nothing is over 300 words",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Not decided: The schedule or starting month for the twelve monthly blog posts",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    },
+    {
+     "text": "Not decided: The specific tone or style of writing for the blog posts",
+     "requirement_ids": [
+      "REQ-009"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "The project includes writing twelve monthly blog posts",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The topics for the blog posts are repairs, routes, and safety",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "Each post is approved before it goes live",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\":[{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The project includes writing twelve monthly blog posts\",\"reason\":\"The client explicitly requests twelve monthly blog posts.\",\"evidence\":[{\"quote\":\"twelve monthly blog posts\",\"context_before\":\"Please write \",\"context_after\":\" for our bike shop.\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"context\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The client business is a bike shop\",\"reason\":\"The client states that the blog posts are for their bike shop.\",\"evidence\":[{\"quote\":\"for our bike shop.\",\"context_before\":\"monthly blog posts \",\"context_after\":\" Each should be \"}],\"question\":null},{\"status\":\"unclear\",\"category\":\"content\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Each blog post is 800 to 1,000 words long\",\"reason\":\"The word count requirement contradicts a later statement about maximum word count.\",\"evidence\":[{\"quote\":\"Each should be 800 to 1,000 words.\",\"context_before\":\"our bike shop. \",\"context_after\":\" Our readers have \"}], \"question\":{\"priority\":\"P1\",\"text\":\"Should each blog post be 800 to 1,000 words, or maximum 300 words as mentioned later?\"}},{\"status\":\"unclear\",\"category\":\"content\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Nothing is over 300 words\",\"reason\":\"The maximum word count statement contradicts the earlier 800 to 1,000 words requirement.\",\"evidence\":[{\"quote\":\"nothing over 300 words.\",\"context_before\":\"patience, so \",\"context_after\":\" Topics: repairs\"}, {\"quote\":\"nothing over 300 words\",\"context_before\":\"so \", \"context_after\": \".\"}], \"question\":{\"priority\":\"P1\",\"text\":\"Should each blog post be 800 to 1,000 words, or maximum 300 words as mentioned later?\"}},{\"status\":\"confirmed\",\"category\":\"content\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The topics for the blog posts are repairs, routes, and safety\",\"reason\":\"The client lists the specific topics to be covered.\",\"evidence\":[{\"quote\":\"Topics: repairs, routes, safety.\",\"context_before\":\"nothing over 300 words. \",\"context_after\":\" Never mention \"}], \"question\":null},{\"status\":\"confirmed\",\"category\":\"legal\",\"modality\":\"excluded\",\"condition\":\"\",\"claim\":\"Competitors are never mentioned by name\",\"reason\":\"The client explicitly forbids mentioning competitors by name.\",\"evidence\":[{\"quote\":\"Never mention competitors by name.\",\"context_before\":\"repairs, routes, safety. \",\"context_after\":\" We'd want to \"}], \"question\":null},{\"status\":\"confirmed\",\"category\":\"support\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Each post is approved before it goes live\",\"reason\":\"The client states the requirement to approve each post before publication.\",\"evidence\":[{\"quote\":\"approve each post before it goes live.\",\"context_before\":\"We'd want to \",\"context_after\":\"\"}], \"question\":null},{\"status\":\"missing\",\"category\":\"timeline\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"The schedule or starting month for the twelve monthly blog posts\",\"reason\":\"Without a start date or publication schedule, it is impossible to plan when the deliverables are due.\",\"evidence\":[],\"question\":{\"priority\":\"P2\",\"text\":\"Which month should the publication of the twelve monthly blog posts begin?\"}},{\"status\":\"missing\",\"category\":\"content\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"The specific tone or style of writing for the blog posts\",\"reason\":\"Without knowing the preferred tone, the writer cannot guarantee the style will match the bike shop's brand.\",\"evidence\":[],\"question\":{\"priority\":\"P3\",\"text\":\"What tone or voice should be used for the blog posts (e.g., casual, technical, humorous)?\"}}]}",
+   "error": null,
+   "seconds": 5.656
+  },
+  {
+   "output": "{\n \"decisions\": [\n  {\n   \"id\": \"REQ-001\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request explicitly asks for twelve monthly blog posts.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-002\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request specifies that the blog is for a bike shop.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-003\",\n   \"verdict\": \"unclear\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [\n    \"REQ-004\"\n   ],\n   \"reason\": \"This requirement directly contradicts the later statement that nothing should be over 300 words.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P1\",\n    \"text\": \"What is the exact target word count per blog post given the conflicting statements?\"\n   }\n  },\n  {\n   \"id\": \"REQ-004\",\n   \"verdict\": \"unclear\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [\n    \"REQ-003\"\n   ],\n   \"reason\": \"This limit contradicts the earlier requirement of 800 to 1,000 words per post.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P1\",\n    \"text\": \"What is the exact target word count per blog post given the conflicting statements?\"\n   }\n  },\n  {\n   \"id\": \"REQ-005\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request lists repairs, routes, and safety as the topics.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-006\",\n   \"verdict\": \"supported\",\n   \"modality\": \"excluded\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request explicitly states never to mention competitors by name.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-007\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The client states a desire to approve each post before it goes live.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-008\",\n   \"verdict\": \"supported\",\n   \"modality\": \"undetermined\",\n   \"conflicts_with\": [],\n   \"reason\": \"The exact start date or schedule of the twelve monthly posts is not specified in the text.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P2\",\n    \"text\": \"When should the publication of the twelve monthly blog posts begin?\"\n   }\n  },\n  {\n   \"id\": \"REQ-009\",\n   \"verdict\": \"supported\",\n   \"modality\": \"undetermined\",\n   \"conflicts_with\": [],\n   \"reason\": \"The text does not specify a writing tone, making this a genuine missing detail for the project.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P3\",\n    \"text\": \"What tone or voice should be used for the blog posts?\"\n   }\n  }\n ]\n}",
+   "error": null,
+   "seconds": 5.547
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "case": "RES-12",
+ "system": "B0",
+ "at": "2026-12-31T16:41:37+00:00",
+ "seconds": 6.703,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Organise a street party for the neighbourhood",
+    "reason": "The client explicitly requests to organise a street party.",
+    "evidence": [
+     {
+      "quote": "Organise a street party for our neighbourhood",
+      "context_before": "",
+      "context_after": ", around 120 people, Saturday"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "context",
+    "modality": "required",
+    "condition": "",
+    "claim": "The event is for around 120 people",
+    "reason": "The client states the estimated number of attendees plainly.",
+    "evidence": [
+     {
+      "quote": "around 120 people",
+      "context_before": "neighbourhood, ",
+      "context_after": ", Saturday 14 June."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "timeline",
+    "modality": "required",
+    "condition": "",
+    "claim": "The event takes place on Saturday 14 June",
+    "reason": "The client specifies the date plainly.",
+    "evidence": [
+     {
+      "quote": "Saturday 14 June",
+      "context_before": "120 people, ",
+      "context_after": ". No alcohol unless the"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "legal",
+    "modality": "conditional",
+    "condition": "unless the council gives us a licence",
+    "claim": "No alcohol unless the council gives us a licence",
+    "reason": "The client states the condition regarding alcohol explicitly.",
+    "evidence": [
+     {
+      "quote": "No alcohol unless the council gives us a licence",
+      "context_before": "Saturday 14 June. ",
+      "context_after": ". No live music unless every"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "conditional",
+    "condition": "unless every neighbour agrees",
+    "claim": "No live music unless every neighbour agrees",
+    "reason": "The client sets a clear condition for live music.",
+    "evidence": [
+     {
+      "quote": "No live music unless every neighbour agrees",
+      "context_before": "us a licence. ",
+      "context_after": ". If rain is forecast, move"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "conditional",
+    "condition": "If rain is forecast",
+    "claim": "If rain is forecast, move it into the church hall",
+    "reason": "The client gives a conditional instruction for rain.",
+    "evidence": [
+     {
+      "quote": "If rain is forecast, move it into the church hall",
+      "context_before": "live music unless every neighbour agrees. ",
+      "context_after": ". We need tables, chairs and"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Provide tables",
+    "reason": "The client plainly states the need for tables.",
+    "evidence": [
+     {
+      "quote": "tables",
+      "context_before": "hall. We need ",
+      "context_after": ", chairs and a kids' corner."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Provide chairs",
+    "reason": "The client plainly states the need for chairs.",
+    "evidence": [
+     {
+      "quote": "chairs",
+      "context_before": "We need tables, ",
+      "context_after": " and a kids' corner."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Provide a kids' corner",
+    "reason": "The client plainly requests a kids' corner.",
+    "evidence": [
+     {
+      "quote": "a kids' corner",
+      "context_before": "tables, chairs and ",
+      "context_after": "."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "budget",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "There is a specified budget limit for the street party organisation",
+    "reason": "Without a budget, costs for tables, chairs, kids' corner, and event execution cannot be bounded.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What is the total budget for organising the street party, including rentals and supplies?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "timeline",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The street party has specific start and end times",
+    "reason": "Without specific times, scheduling logistics and staffing cannot be planned.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "What are the start and end times for the street party on Saturday 14 June?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "functional",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The location address or street name for the party is specified",
+    "reason": "Without the specific street or venue location, permits, layout, and setup cannot be managed.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What is the exact street name or location where the party will be set up?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\": [{\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Organise a street party for the neighbourhood\", \"reason\": \"The client explicitly requests to organise a street party.\", \"evidence\": [{\"quote\": \"Organise a street party for our neighbourhood\", \"context_before\": \"\", \"context_after\": \", around 120 people, Saturday\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"context\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The event is for around 120 people\", \"reason\": \"The client states the estimated number of attendees plainly.\", \"evidence\": [{\"quote\": \"around 120 people\", \"context_before\": \"neighbourhood, \", \"context_after\": \", Saturday 14 June.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"timeline\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The event takes place on Saturday 14 June\", \"reason\": \"The client specifies the date plainly.\", \"evidence\": [{\"quote\": \"Saturday 14 June\", \"context_before\": \"120 people, \", \"context_after\": \". No alcohol unless the\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"legal\", \"modality\": \"conditional\", \"condition\": \"unless the council gives us a licence\", \"claim\": \"No alcohol unless the council gives us a licence\", \"reason\": \"The client states the condition regarding alcohol explicitly.\", \"evidence\": [{\"quote\": \"No alcohol unless the council gives us a licence\", \"context_before\": \"Saturday 14 June. \", \"context_after\": \". No live music unless every\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"conditional\", \"condition\": \"unless every neighbour agrees\", \"claim\": \"No live music unless every neighbour agrees\", \"reason\": \"The client sets a clear condition for live music.\", \"evidence\": [{\"quote\": \"No live music unless every neighbour agrees\", \"context_before\": \"us a licence. \", \"context_after\": \". If rain is forecast, move\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"conditional\", \"condition\": \"If rain is forecast\", \"claim\": \"If rain is forecast, move it into the church hall\", \"reason\": \"The client gives a conditional instruction for rain.\", \"evidence\": [{\"quote\": \"If rain is forecast, move it into the church hall\", \"context_before\": \"live music unless every neighbour agrees. \", \"context_after\": \". We need tables, chairs and\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Provide tables\", \"reason\": \"The client plainly states the need for tables.\", \"evidence\": [{\"quote\": \"tables\", \"context_before\": \"hall. We need \", \"context_after\": \", chairs and a kids' corner.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Provide chairs\", \"reason\": \"The client plainly states the need for chairs.\", \"evidence\": [{\"quote\": \"chairs\", \"context_before\": \"We need tables, \", \"context_after\": \" and a kids' corner.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Provide a kids' corner\", \"reason\": \"The client plainly requests a kids' corner.\", \"evidence\": [{\"quote\": \"a kids' corner\", \"context_before\": \"tables, chairs and \", \"context_after\": \".\"}], \"question\": null}, {\"status\": \"missing\", \"category\": \"budget\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"There is a specified budget limit for the street party organisation\", \"reason\": \"Without a budget, costs for tables, chairs, kids' corner, and event execution cannot be bounded.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What is the total budget for organising the street party, including rentals and supplies?\"}}, {\"status\": \"missing\", \"category\": \"timeline\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"The street party has specific start and end times\", \"reason\": \"Without specific times, scheduling logistics and staffing cannot be planned.\", \"evidence\": [], \"question\": {\"priority\": \"P2\", \"text\": \"What are the start and end times for the street party on Saturday 14 June?\"}}, {\"status\": \"missing\", \"category\": \"functional\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"The location address or street name for the party is specified\", \"reason\": \"Without the specific street or venue location, permits, layout, and setup cannot be managed.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What is the exact street name or location where the party will be set up?\"}}]}",
+   "error": null,
+   "seconds": 6.703
+  }
+ ]
+}

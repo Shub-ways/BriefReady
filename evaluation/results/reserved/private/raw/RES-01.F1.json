@@ -1,0 +1,199 @@
+{
+ "case": "RES-01",
+ "system": "F1",
+ "at": "2026-12-31T16:38:08+00:00",
+ "seconds": 9.781,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "Hello there, we're a family-run garden centre and everybody tells us we should have a loyalty scheme. Could you set one up? It has to feel friendly and not too techy, our regulars are mostly retired. We'd like it running fairly soon.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The business is a family-run garden centre.",
+    "reason": "The client explicitly states their business type and nature.",
+    "evidence": [
+     {
+      "quote": "we're a family-run garden centre",
+      "start": 13,
+      "end": 45
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "Set up a loyalty scheme.",
+    "reason": "The client directly asks to set up a loyalty scheme.",
+    "evidence": [
+     {
+      "quote": "Could you set one up?",
+      "start": 102,
+      "end": 123
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "design",
+    "claim": "The loyalty scheme has to feel friendly and not too techy.",
+    "reason": "The terms friendly and not too techy are subjective and vague.",
+    "evidence": [
+     {
+      "quote": "It has to feel friendly and not too techy",
+      "start": 124,
+      "end": 165
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "timeline",
+    "claim": "The loyalty scheme needs to be running fairly soon.",
+    "reason": "Fairly soon is subjective and lacks a specific target date.",
+    "evidence": [
+     {
+      "quote": "We'd like it running fairly soon.",
+      "start": 200,
+      "end": 233
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "The mechanics and rewards structure of the loyalty scheme.",
+    "reason": "Without knowing how customers earn and redeem points or stamps, the scheme cannot be designed or implemented.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-006",
+    "category": "technical",
+    "claim": "The platform or medium for the loyalty scheme.",
+    "reason": "Without knowing if this is physical (cards) or digital (app/web), the technical scope is unknown.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What is your target launch date for the loyalty scheme?",
+    "requirement_ids": [
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "How should customers earn rewards (e.g., points per pound spent, visits) and what rewards will they receive?",
+    "requirement_ids": [
+     "REQ-005"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P1",
+    "question": "Should the loyalty scheme use physical loyalty cards, a mobile app, or another medium?",
+    "requirement_ids": [
+     "REQ-006"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "What specific features or format would make the loyalty scheme feel friendly and not too techy for your retired customers?",
+    "requirement_ids": [
+     "REQ-003"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The business is a family-run garden centre.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "Set up a loyalty scheme.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: The loyalty scheme has to feel friendly and not too techy.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Unclear: The loyalty scheme needs to be running fairly soon.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Not decided: The mechanics and rewards structure of the loyalty scheme.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "Not decided: The platform or medium for the loyalty scheme.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "Set up a loyalty scheme.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"context\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The business is a family-run garden centre.\",\n      \"reason\": \"The client explicitly states their business type and nature.\",\n      \"evidence\": [\n        {\n          \"quote\": \"we're a family-run garden centre\",\n          \"context_before\": \"Hello there, \",\n          \"context_after\": \" and everybody tells us\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Set up a loyalty scheme.\",\n      \"reason\": \"The client directly asks to set up a loyalty scheme.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Could you set one up?\",\n          \"context_before\": \"y scheme. \",\n          \"context_after\": \" It has to feel friendly\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"design\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The loyalty scheme has to feel friendly and not too techy.\",\n      \"reason\": \"The terms friendly and not too techy are subjective and vague.\",\n      \"evidence\": [\n        {\n          \"quote\": \"It has to feel friendly and not too techy\",\n          \"context_before\": \"Could you set one up? \",\n          \"context_after\": \", our regulars are mostly retired.\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What specific features or format would make the loyalty scheme feel friendly and not too techy for your retired customers?\"\n      }\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"timeline\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The loyalty scheme needs to be running fairly soon.\",\n      \"reason\": \"Fairly soon is subjective and lacks a specific target date.\",\n      \"evidence\": [\n        {\n          \"quote\": \"We'd like it running fairly soon.\",\n          \"context_before\": \"rs are mostly retired. \",\n          \"context_after\": \"\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What is your target launch date for the loyalty scheme?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"functional\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The mechanics and rewards structure of the loyalty scheme.\",\n      \"reason\": \"Without knowing how customers earn and redeem points or stamps, the scheme cannot be designed or implemented.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"How should customers earn rewards (e.g., points per pound spent, visits) and what rewards will they receive?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"technical\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The platform or medium for the loyalty scheme.\",\n      \"reason\": \"Without knowing if this is physical (cards) or digital (app/web), the technical scope is unknown.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"Should the loyalty scheme use physical loyalty cards, a mobile app, or another medium?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 5.828
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client explicitly states they are a family-run garden centre.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client directly asks to set up a loyalty scheme.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The quotes support the claim that the scheme must feel friendly and not too techy.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What specific features or format would make the loyalty scheme feel friendly and not too techy for your retired customers?\"\n      }\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request mentions they would like it running fairly soon.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What is your target launch date for the loyalty scheme?\"\n      }\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request does not specify how points or rewards work, which is necessary for implementation.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"How should customers earn rewards (e.g., points per pound spent, visits) and what rewards will they receive?\"\n      }\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request omits whether physical cards or digital methods should be used.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"Should the loyalty scheme use physical loyalty cards, a mobile app, or another medium?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 3.938
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "case": "RES-08",
+ "system": "B0",
+ "at": "2026-12-31T16:40:28+00:00",
+ "seconds": 4.703,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "context",
+    "modality": "required",
+    "condition": "",
+    "claim": "The organization runs a food bank",
+    "reason": "The client explicitly states this background fact.",
+    "evidence": [
+     {
+      "quote": "We run a food bank",
+      "context_before": "",
+      "context_after": " and want a small online"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The system includes a small online form where shops can offer surplus food",
+    "reason": "The client directly requests this deliverable.",
+    "evidence": [
+     {
+      "quote": "want a small online form where shops can offer surplus food.",
+      "context_before": " and want a small online form where shops can offer surplus food.",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The form asks what the food is, how much there is and the collection time",
+    "reason": "The client explicitly specifies these required fields.",
+    "evidence": [
+     {
+      "quote": "It should ask what the food is, how much there is and the collection time.",
+      "context_before": "surplus food. ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "technical",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "Where the online form is hosted or integrated",
+    "reason": "Without knowing where the form lives, the implementation approach and technical setup cannot be quoted.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "Where should the online form be hosted or integrated?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "technical",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "How the food bank is notified when a shop submits surplus food",
+    "reason": "Without knowing how notifications work, the backend communication features cannot be scoped.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "How should the food bank be notified when a shop submits an offer?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\":[{\"status\":\"confirmed\",\"category\":\"context\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The organization runs a food bank\",\"reason\":\"The client explicitly states this background fact.\",\"evidence\":[{\"quote\":\"We run a food bank\",\"context_before\":\"\",\"context_after\":\" and want a small online\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The system includes a small online form where shops can offer surplus food\",\"reason\":\"The client directly requests this deliverable.\",\"evidence\":[{\"quote\":\"want a small online form where shops can offer surplus food.\",\"context_before\":\" and want a small online form where shops can offer surplus food.\",\"context_after\":\"\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The form asks what the food is, how much there is and the collection time\",\"reason\":\"The client explicitly specifies these required fields.\",\"evidence\":[{\"quote\":\"It should ask what the food is, how much there is and the collection time.\",\"context_before\":\"surplus food. \",\"context_after\":\"\"}],\"question\":null},{\"status\":\"missing\",\"category\":\"technical\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"Where the online form is hosted or integrated\",\"reason\":\"Without knowing where the form lives, the implementation approach and technical setup cannot be quoted.\",\"evidence\":[],\"question\":{\"priority\":\"P1\",\"text\":\"Where should the online form be hosted or integrated?\"}},{\"status\":\"missing\",\"category\":\"technical\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"How the food bank is notified when a shop submits surplus food\",\"reason\":\"Without knowing how notifications work, the backend communication features cannot be scoped.\",\"evidence\":[],\"question\":{\"priority\":\"P2\",\"text\":\"How should the food bank be notified when a shop submits an offer?\"}}]}",
+   "error": null,
+   "seconds": 4.703
+  }
+ ]
+}

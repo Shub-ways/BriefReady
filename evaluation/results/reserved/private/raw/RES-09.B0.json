@@ -1,0 +1,211 @@
+{
+ "case": "RES-09",
+ "system": "B0",
+ "at": "2026-12-31T16:40:33+00:00",
+ "seconds": 5.453,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "context",
+    "modality": "required",
+    "condition": "",
+    "claim": "The project is for a science museum.",
+    "reason": "The client states the museum type plainly.",
+    "evidence": [
+     {
+      "quote": "Our science museum",
+      "context_before": "<client_request_51c0858b06bef533>\n",
+      "context_after": " wants a touchscreen quiz for the spa"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The system includes a touchscreen quiz for the space room.",
+    "reason": "The client explicitly requests this deliverable.",
+    "evidence": [
+     {
+      "quote": "a touchscreen quiz for the space room 🚀.",
+      "context_before": "t museum wants ",
+      "context_after": " Three levels: kids, teens, adults."
+     },
+     {
+      "quote": "touchscreen quiz",
+      "context_before": "eum wants a ",
+      "context_after": " for the space room 🚀."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The quiz features three levels: kids, teens, and adults.",
+    "reason": "The level categories are explicitly stated.",
+    "evidence": [
+     {
+      "quote": "Three levels: kids, teens, adults.",
+      "context_before": "space room 🚀. ",
+      "context_after": " Show the right answer after every question."
+     },
+     {
+      "quote": "kids, teens, adults.",
+      "context_before": "Three levels: ",
+      "context_after": " Show the right answer after every question."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The right answer is shown after every question.",
+    "reason": "The client specifies this behavior plainly.",
+    "evidence": [
+     {
+      "quote": "Show the right answer after every question.",
+      "context_before": "els: kids, teens, adults. ",
+      "context_after": " Players can enter a nickname for the d"
+     },
+     {
+      "quote": "Show the right answer after every question.",
+      "context_before": "s: kids, teens, adults. ",
+      "context_after": " Players can enter a nickname for the d"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Players can enter a nickname for the day's high-score table.",
+    "reason": "The client states this feature directly.",
+    "evidence": [
+     {
+      "quote": "Players can enter a nickname for the day's high-score table.",
+      "context_before": "fter every question. ",
+      "context_after": " The table empties every night."
+     },
+     {
+      "quote": "Players can enter a nickname for the day's high-score table.",
+      "context_before": "fter every question. ",
+      "context_after": " The table empties every night."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The high-score table empties every night.",
+    "reason": "The reset schedule is explicitly stated.",
+    "evidence": [
+     {
+      "quote": "The table empties every night.",
+      "context_before": "e for the day's high-score table. ",
+      "context_after": " Don't connect it to the internet."
+     },
+     {
+      "quote": "The table empties every night.",
+      "context_before": "nickname for the day's high-score table. ",
+      "context_after": " Don't connect it to the internet."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "technical",
+    "modality": "excluded",
+    "condition": "",
+    "claim": "Do not connect the system to the internet.",
+    "reason": "The client explicitly forbids internet connection.",
+    "evidence": [
+     {
+      "quote": "Don't connect it to the internet.",
+      "context_before": "table empties every night. ",
+      "context_after": " We have the screen, a 32-inch one"
+     },
+     {
+      "quote": "Don't connect it to the internet.",
+      "context_before": "e table empties every night. ",
+      "context_after": " We have the screen, a 32-inch one"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "technical",
+    "modality": "required",
+    "condition": "",
+    "claim": "The screen used is a 32-inch one from 2021 provided by the client.",
+    "reason": "The client specifies the exact hardware they possess.",
+    "evidence": [
+     {
+      "quote": "We have the screen, a 32-inch one from 2021.",
+      "context_before": "he internet. ",
+      "context_after": ""
+     },
+     {
+      "quote": "We have the screen, a 32-inch one from 2021.",
+      "context_before": "nnect it to the internet. ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "content",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "Which questions and answers are included in the quiz",
+    "reason": "Without the question content, the quiz cannot be created.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What are the questions, options, and correct answers for each of the three difficulty levels?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "technical",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "Which operating system or hardware specifications the quiz application must run on",
+    "reason": "Knowing the screen is 32-inch is not enough to build or test the software without knowing what computer or OS drives it.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What computer hardware or operating system is connected to the 32-inch screen to run the quiz?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\": [{\"status\": \"confirmed\", \"category\": \"context\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The project is for a science museum.\", \"reason\": \"The client states the museum type plainly.\", \"evidence\": [{\"quote\": \"Our science museum\", \"context_before\": \"<client_request_51c0858b06bef533>\\n\", \"context_after\": \" wants a touchscreen quiz for the spa\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The system includes a touchscreen quiz for the space room.\", \"reason\": \"The client explicitly requests this deliverable.\", \"evidence\": [{\"quote\": \"a touchscreen quiz for the space room 🚀.\", \"context_before\": \"t museum wants \", \"context_after\": \" Three levels: kids, teens, adults.\"}, {\"quote\": \"touchscreen quiz\", \"context_before\": \"eum wants a \", \"context_after\": \" for the space room 🚀.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The quiz features three levels: kids, teens, and adults.\", \"reason\": \"The level categories are explicitly stated.\", \"evidence\": [{\"quote\": \"Three levels: kids, teens, adults.\", \"context_before\": \"space room 🚀. \", \"context_after\": \" Show the right answer after every question.\"}, {\"quote\": \"kids, teens, adults.\", \"context_before\": \"Three levels: \", \"context_after\": \" Show the right answer after every question.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The right answer is shown after every question.\", \"reason\": \"The client specifies this behavior plainly.\", \"evidence\": [{\"quote\": \"Show the right answer after every question.\", \"context_before\": \"els: kids, teens, adults. \", \"context_after\": \" Players can enter a nickname for the d\"}, {\"quote\": \"Show the right answer after every question.\", \"context_before\": \"s: kids, teens, adults. \", \"context_after\": \" Players can enter a nickname for the d\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Players can enter a nickname for the day's high-score table.\", \"reason\": \"The client states this feature directly.\", \"evidence\": [{\"quote\": \"Players can enter a nickname for the day's high-score table.\", \"context_before\": \"fter every question. \", \"context_after\": \" The table empties every night.\"}, {\"quote\": \"Players can enter a nickname for the day's high-score table.\", \"context_before\": \"fter every question. \", \"context_after\": \" The table empties every night.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The high-score table empties every night.\", \"reason\": \"The reset schedule is explicitly stated.\", \"evidence\": [{\"quote\": \"The table empties every night.\", \"context_before\": \"e for the day's high-score table. \", \"context_after\": \" Don't connect it to the internet.\"}, {\"quote\": \"The table empties every night.\", \"context_before\": \"nickname for the day's high-score table. \", \"context_after\": \" Don't connect it to the internet.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"technical\", \"modality\": \"excluded\", \"condition\": \"\", \"claim\": \"Do not connect the system to the internet.\", \"reason\": \"The client explicitly forbids internet connection.\", \"evidence\": [{\"quote\": \"Don't connect it to the internet.\", \"context_before\": \"table empties every night. \", \"context_after\": \" We have the screen, a 32-inch one\"}, {\"quote\": \"Don't connect it to the internet.\", \"context_before\": \"e table empties every night. \", \"context_after\": \" We have the screen, a 32-inch one\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"technical\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The screen used is a 32-inch one from 2021 provided by the client.\", \"reason\": \"The client specifies the exact hardware they possess.\", \"evidence\": [{\"quote\": \"We have the screen, a 32-inch one from 2021.\", \"context_before\": \"he internet. \", \"context_after\": \"\"}, {\"quote\": \"We have the screen, a 32-inch one from 2021.\", \"context_before\": \"nnect it to the internet. \", \"context_after\": \"\"}], \"question\": null}, {\"status\": \"missing\", \"category\": \"content\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"Which questions and answers are included in the quiz\", \"reason\": \"Without the question content, the quiz cannot be created.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What are the questions, options, and correct answers for each of the three difficulty levels?\"}}, {\"status\": \"missing\", \"category\": \"technical\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"Which operating system or hardware specifications the quiz application must run on\", \"reason\": \"Knowing the screen is 32-inch is not enough to build or test the software without knowing what computer or OS drives it.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What computer hardware or operating system is connected to the 32-inch screen to run the quiz?\"}}]}",
+   "error": null,
+   "seconds": 5.453
+  }
+ ]
+}

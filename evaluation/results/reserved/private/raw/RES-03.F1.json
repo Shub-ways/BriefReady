@@ -1,0 +1,282 @@
+{
+ "case": "RES-03",
+ "system": "F1",
+ "at": "2026-12-31T16:38:33+00:00",
+ "seconds": 13.219,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "We're exhibiting at a trade fair and need a stand designed and built, 3 by 4 metres. If we get the corner spot, add a second open side. Rent the lighting unless buying works out cheaper. Two display shelves are a must. The fair opens on 9 June.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "A stand is designed and built",
+    "reason": "The client explicitly states the need for a stand to be designed and built.",
+    "evidence": [
+     {
+      "quote": "need a stand designed and built",
+      "start": 37,
+      "end": 68
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "The stand dimensions are 3 by 4 metres",
+    "reason": "The client specifies the exact dimensions of the stand.",
+    "evidence": [
+     {
+      "quote": "3 by 4 metres",
+      "start": 70,
+      "end": 83
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "If we get the corner spot, add a second open side",
+    "reason": "The client explicitly conditions the addition of a second open side on getting the corner spot.",
+    "evidence": [
+     {
+      "quote": "If we get the corner spot, add a second open side.",
+      "start": 85,
+      "end": 135
+     }
+    ],
+    "condition": "If we get the corner spot",
+    "status": "confirmed",
+    "modality": "conditional"
+   },
+   {
+    "id": "REQ-004",
+    "category": "technical",
+    "claim": "Rent the lighting unless buying works out cheaper",
+    "reason": "It is unclear whether renting or buying will ultimately be cheaper, as the cost comparison has not been determined.",
+    "evidence": [
+     {
+      "quote": "Rent the lighting unless buying works out cheaper.",
+      "start": 136,
+      "end": 186
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "Two display shelves are included",
+    "reason": "The client states that two display shelves are a must.",
+    "evidence": [
+     {
+      "quote": "Two display shelves are a must.",
+      "start": 187,
+      "end": 218
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "timeline",
+    "claim": "The fair opens on 9 June",
+    "reason": "The client provides the exact opening date of the fair.",
+    "evidence": [
+     {
+      "quote": "The fair opens on 9 June.",
+      "start": 219,
+      "end": 244
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "timeline",
+    "claim": "The deadline for completing the stand installation",
+    "reason": "Without knowing when the stand must be installed or delivered before the fair opens, scheduling and logistics cannot be finalized.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "budget",
+    "claim": "The total budget for the project",
+    "reason": "Without a budget limit, it is difficult to select materials and lighting options that align with the client's financial expectations.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-009",
+    "category": "design",
+    "claim": "The visual branding and style requirements for the stand",
+    "reason": "Without branding guidelines or design preferences, the visual appearance of the stand cannot be reliably planned.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "By what date and time must the stand be fully built and installed at the venue?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "Would you like us to compare purchase and rental costs for the lighting, or do you prefer to rent regardless?",
+    "requirement_ids": [
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "What is the maximum budget allocated for the design, build, and lighting of the stand?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "Do you have specific branding guidelines, color schemes, or graphic assets to incorporate into the stand design?",
+    "requirement_ids": [
+     "REQ-009"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "A stand is designed and built",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The stand dimensions are 3 by 4 metres",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "Two display shelves are included",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "The fair opens on 9 June",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [
+    {
+     "text": "If we get the corner spot, add a second open side",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    }
+   ],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: Rent the lighting unless buying works out cheaper",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Not decided: The deadline for completing the stand installation",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: The total budget for the project",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    },
+    {
+     "text": "Not decided: The visual branding and style requirements for the stand",
+     "requirement_ids": [
+      "REQ-009"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "A stand is designed and built",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The stand dimensions are 3 by 4 metres",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "If we get the corner spot, add a second open side",
+     "modality": "conditional",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-004",
+     "text": "Two display shelves are included",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"A stand is designed and built\",\n      \"reason\": \"The client explicitly states the need for a stand to be designed and built.\",\n      \"evidence\": [\n        {\n          \"quote\": \"need a stand designed and built\",\n          \"context_before\": \"and a trade fair and \",\n          \"context_after\": \", 3 by 4 metres. If we\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The stand dimensions are 3 by 4 metres\",\n      \"reason\": \"The client specifies the exact dimensions of the stand.\",\n      \"evidence\": [\n        {\n          \"quote\": \"3 by 4 metres\",\n          \"context_before\": \"and built, \",\n          \"context_after\": \". If we get the corner\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"conditional\",\n      \"condition\": \"If we get the corner spot\",\n      \"claim\": \"If we get the corner spot, add a second open side\",\n      \"reason\": \"The client explicitly conditions the addition of a second open side on getting the corner spot.\",\n      \"evidence\": [\n        {\n          \"quote\": \"If we get the corner spot, add a second open side.\",\n          \"context_before\": \"3 by 4 metres. \",\n          \"context_after\": \" Rent the lighting unless\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"technical\",\n      \"modality\": \"optional\",\n      \"condition\": \"\",\n      \"claim\": \"Rent the lighting unless buying works out cheaper\",\n      \"reason\": \"It is unclear whether renting or buying will ultimately be cheaper, as the cost comparison has not been determined.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Rent the lighting unless buying works out cheaper.\",\n          \"context_before\": \"second open side. \",\n          \"context_after\": \" Two display shelves are\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Would you like us to compare purchase and rental costs for the lighting, or do you prefer to rent regardless?\"\n      }\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Two display shelves are included\",\n      \"reason\": \"The client states that two display shelves are a must.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Two display shelves are a must.\",\n          \"context_before\": \"works out cheaper. \",\n          \"context_after\": \" The fair opens on 9 Ju\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"timeline\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The fair opens on 9 June\",\n      \"reason\": \"The client provides the exact opening date of the fair.\",\n      \"evidence\": [\n        {\n          \"quote\": \"The fair opens on 9 June.\",\n          \"context_before\": \"helves are a must. \",\n          \"context_after\": \"\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"timeline\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The deadline for completing the stand installation\",\n      \"reason\": \"Without knowing when the stand must be installed or delivered before the fair opens, scheduling and logistics cannot be finalized.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"By what date and time must the stand be fully built and installed at the venue?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"budget\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The total budget for the project\",\n      \"reason\": \"Without a budget limit, it is difficult to select materials and lighting options that align with the client's financial expectations.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What is the maximum budget allocated for the design, build, and lighting of the stand?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"design\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The visual branding and style requirements for the stand\",\n      \"reason\": \"Without branding guidelines or design preferences, the visual appearance of the stand cannot be reliably planned.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you have specific branding guidelines, color schemes, or graphic assets to incorporate into the stand design?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 7.031
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client explicitly requests a stand to be designed and built.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client provides the exact dimensions of 3 by 4 metres.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"supported\",\n      \"modality\": \"conditional\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client clearly makes the second open side conditional on getting the corner spot.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"supported\",\n      \"modality\": \"conditional\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client specifies a preference for renting unless buying is cheaper, which is fully supported by the text.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Would you like us to run a cost comparison between buying and renting the lighting?\"\n      }\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client states that two display shelves are a must.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client states the opening date of 9 June.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-007\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The exact installation deadline is not stated in the request and is necessary for planning.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"By what date and time must the stand be fully built and installed at the venue?\"\n      }\n    },\n    {\n      \"id\": \"REQ-008\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"No total budget is mentioned, making this a relevant missing detail.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What is the maximum budget allocated for the stand design, build, and lighting?\"\n      }\n    },\n    {\n      \"id\": \"REQ-009\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"Visual branding guidelines are not mentioned in the request and are important for design.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you have specific branding guidelines, color schemes, or graphic assets to incorporate into the stand design?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 6.157
+  }
+ ]
+}

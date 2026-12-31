@@ -1,0 +1,207 @@
+{
+ "case": "RES-06",
+ "system": "F1",
+ "at": "2026-12-31T16:39:32+00:00",
+ "seconds": 10.515,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "Translate our coffee machine manual from German into English and French. It's 60 pages, in Word. Keep the numbering of the figures. Model names stay in German.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "Translate the coffee machine manual from German into English and French",
+    "reason": "The client states plainly that the manual must be translated into those specific languages.",
+    "evidence": [
+     {
+      "quote": "Translate our coffee machine manual from German into English and French.",
+      "start": 0,
+      "end": 72
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "context",
+    "claim": "The source document length is 60 pages",
+    "reason": "The client explicitly provides the page count.",
+    "evidence": [
+     {
+      "quote": "It's 60 pages",
+      "start": 73,
+      "end": 86
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "technical",
+    "claim": "The source document format is Word",
+    "reason": "The client clearly specifies the file format.",
+    "evidence": [
+     {
+      "quote": "in Word.",
+      "start": 88,
+      "end": 96
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "content",
+    "claim": "Keep the numbering of the figures",
+    "reason": "The client gives a clear instruction about figure numbering.",
+    "evidence": [
+     {
+      "quote": "Keep the numbering of the figures.",
+      "start": 97,
+      "end": 131
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "content",
+    "claim": "Model names stay in German",
+    "reason": "The client explicitly specifies that model names must not be translated.",
+    "evidence": [
+     {
+      "quote": "Model names stay in German.",
+      "start": 132,
+      "end": 159
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "timeline",
+    "claim": "What the deadline is for the completed translations",
+    "reason": "Without a deadline, it is impossible to schedule the translation work or guarantee delivery.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What is the deadline for delivering the translated manuals?",
+    "requirement_ids": [
+     "REQ-006"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "Translate the coffee machine manual from German into English and French",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The source document length is 60 pages",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The source document format is Word",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Keep the numbering of the figures",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Model names stay in German",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: What the deadline is for the completed translations",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "Translate the coffee machine manual from German into English and French",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The source document format is Word",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "Keep the numbering of the figures",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "id": "DEL-004",
+     "text": "Model names stay in German",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Translate the coffee machine manual from German into English and French\",\n      \"reason\": \"The client states plainly that the manual must be translated into those specific languages.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Translate our coffee machine manual from German into English and French.\",\n          \"context_before\": \"<client_request_4d743486aa109cb1>\\n\",\n          \"context_after\": \" It's 60 pages, in Word.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"context\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The source document length is 60 pages\",\n      \"reason\": \"The client explicitly provides the page count.\",\n      \"evidence\": [\n        {\n          \"quote\": \"It's 60 pages\",\n          \"context_before\": \"nd French. It's \",\n          \"context_after\": \", in Word.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"technical\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The source document format is Word\",\n      \"reason\": \"The client clearly specifies the file format.\",\n      \"evidence\": [\n        {\n          \"quote\": \"in Word.\",\n          \"context_before\": \" It's 60 pages, \",\n          \"context_after\": \" Keep the numbering of\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"content\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Keep the numbering of the figures\",\n      \"reason\": \"The client gives a clear instruction about figure numbering.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Keep the numbering of the figures.\",\n          \"context_before\": \", in Word. \",\n          \"context_after\": \" Model names stay in Germ\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"content\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Model names stay in German\",\n      \"reason\": \"The client explicitly specifies that model names must not be translated.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Model names stay in German.\",\n          \"context_before\": \"of the figures. \",\n          \"context_after\": \"</client_request_4d743486aa109cb1>\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"timeline\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"What the deadline is for the completed translations\",\n      \"reason\": \"Without a deadline, it is impossible to schedule the translation work or guarantee delivery.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What is the deadline for delivering the translated manuals?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 3.765
+  },
+  {
+   "output": "{\n \"decisions\": [\n  {\n   \"id\": \"REQ-001\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The quotes fully support that the manual needs to be translated into English and French.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-002\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request explicitly confirms the document is 60 pages long.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-003\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The client clearly specifies Word as the document format.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-004\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The instruction to keep the numbering of the figures is directly supported by the quote.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-005\",\n   \"verdict\": \"supported\",\n   \"modality\": \"required\",\n   \"conflicts_with\": [],\n   \"reason\": \"The client explicitly states that model names must remain in German.\",\n   \"question_is_redundant\": true,\n   \"question\": null\n  },\n  {\n   \"id\": \"REQ-006\",\n   \"verdict\": \"supported\",\n   \"modality\": \"undetermined\",\n   \"conflicts_with\": [],\n   \"reason\": \"The request does not mention any deadline, which is important for project planning.\",\n   \"question_is_redundant\": false,\n   \"question\": {\n    \"priority\": \"P1\",\n    \"text\": \"What is the deadline for delivering the translated manuals?\"\n   }\n  }\n ]\n}",
+   "error": null,
+   "seconds": 6.75
+  }
+ ]
+}

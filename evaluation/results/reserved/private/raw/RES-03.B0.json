@@ -1,0 +1,150 @@
+{
+ "case": "RES-03",
+ "system": "B0",
+ "at": "2026-12-31T16:38:28+00:00",
+ "seconds": 4.984,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The stand is designed and built.",
+    "reason": "The client states plainly that a stand needs to be designed and built.",
+    "evidence": [
+     {
+      "quote": "need a stand designed and built",
+      "context_before": "and a trade fair and ",
+      "context_after": ", 3 by 4 metres. If we"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "technical",
+    "modality": "required",
+    "condition": "",
+    "claim": "The dimensions are 3 by 4 metres.",
+    "reason": "The client specifies the exact dimensions of the stand.",
+    "evidence": [
+     {
+      "quote": "3 by 4 metres",
+      "context_before": "ned and built, ",
+      "context_after": ". If we get the corne"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "unclear",
+    "category": "functional",
+    "modality": "conditional",
+    "condition": "If we get the corner spot",
+    "claim": "If we get the corner spot, add a second open side.",
+    "reason": "The second open side depends on getting the corner spot, which is an unresolved condition.",
+    "evidence": [
+     {
+      "quote": "If we get the corner spot, add a second open side.",
+      "context_before": "s, 3 by 4 metres. ",
+      "context_after": " Rent the lighting un"
+     }
+    ],
+    "question": {
+     "priority": "P2",
+     "text": "Do you know yet if you have secured the corner spot?"
+    }
+   },
+   {
+    "status": "unclear",
+    "category": "technical",
+    "modality": "conditional",
+    "condition": "unless buying works out cheaper",
+    "claim": "Rent the lighting unless buying works out cheaper.",
+    "reason": "The choice between renting and buying lighting is dependent on a cost comparison that has not yet been done.",
+    "evidence": [
+     {
+      "quote": "Rent the lighting unless buying works out cheaper.",
+      "context_before": "cond open side. ",
+      "context_after": " Two display shelves "
+     }
+    ],
+    "question": {
+     "priority": "P2",
+     "text": "Would you like us to calculate and compare the costs of renting versus buying the lighting?"
+    }
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Two display shelves are included.",
+    "reason": "The client explicitly states that two display shelves are a must.",
+    "evidence": [
+     {
+      "quote": "Two display shelves are a must.",
+      "context_before": "ks out cheaper. ",
+      "context_after": " The fair opens on 9 "
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "timeline",
+    "modality": "required",
+    "condition": "",
+    "claim": "The fair opens on 9 June.",
+    "reason": "The client states the opening date of the fair directly.",
+    "evidence": [
+     {
+      "quote": "The fair opens on 9 June.",
+      "context_before": "e a must. ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "design",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "Which branding, logos, or graphic design elements must be included on the stand",
+    "reason": "Without knowing the branding requirements, the design cannot be completed.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What branding, logos, or graphic design elements should be incorporated into the stand design?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "budget",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "What the maximum budget for the trade fair stand project is",
+    "reason": "Without a budget limit, it is difficult to determine appropriate materials and whether buying or renting lighting works out cheaper.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "Do you have a target budget for the design, build, and lighting of the stand?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The stand is designed and built.\",\n      \"reason\": \"The client states plainly that a stand needs to be designed and built.\",\n      \"evidence\": [\n        {\n          \"quote\": \"need a stand designed and built\",\n          \"context_before\": \"and a trade fair and \",\n          \"context_after\": \", 3 by 4 metres. If we\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"technical\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The dimensions are 3 by 4 metres.\",\n      \"reason\": \"The client specifies the exact dimensions of the stand.\",\n      \"evidence\": [\n        {\n          \"quote\": \"3 by 4 metres\",\n          \"context_before\": \"ned and built, \",\n          \"context_after\": \". If we get the corne\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"functional\",\n      \"modality\": \"conditional\",\n      \"condition\": \"If we get the corner spot\",\n      \"claim\": \"If we get the corner spot, add a second open side.\",\n      \"reason\": \"The second open side depends on getting the corner spot, which is an unresolved condition.\",\n      \"evidence\": [\n        {\n          \"quote\": \"If we get the corner spot, add a second open side.\",\n          \"context_before\": \"s, 3 by 4 metres. \",\n          \"context_after\": \" Rent the lighting un\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you know yet if you have secured the corner spot?\"\n      }\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"technical\",\n      \"modality\": \"conditional\",\n      \"condition\": \"unless buying works out cheaper\",\n      \"claim\": \"Rent the lighting unless buying works out cheaper.\",\n      \"reason\": \"The choice between renting and buying lighting is dependent on a cost comparison that has not yet been done.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Rent the lighting unless buying works out cheaper.\",\n          \"context_before\": \"cond open side. \",\n          \"context_after\": \" Two display shelves \"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Would you like us to calculate and compare the costs of renting versus buying the lighting?\"\n      }\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Two display shelves are included.\",\n      \"reason\": \"The client explicitly states that two display shelves are a must.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Two display shelves are a must.\",\n          \"context_before\": \"ks out cheaper. \",\n          \"context_after\": \" The fair opens on 9 \"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"timeline\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The fair opens on 9 June.\",\n      \"reason\": \"The client states the opening date of the fair directly.\",\n      \"evidence\": [\n        {\n          \"quote\": \"The fair opens on 9 June.\",\n          \"context_before\": \"e a must. \",\n          \"context_after\": \"\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"design\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"Which branding, logos, or graphic design elements must be included on the stand\",\n      \"reason\": \"Without knowing the branding requirements, the design cannot be completed.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What branding, logos, or graphic design elements should be incorporated into the stand design?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"budget\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"What the maximum budget for the trade fair stand project is\",\n      \"reason\": \"Without a budget limit, it is difficult to determine appropriate materials and whether buying or renting lighting works out cheaper.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you have a target budget for the design, build, and lighting of the stand?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 4.984
+  }
+ ]
+}

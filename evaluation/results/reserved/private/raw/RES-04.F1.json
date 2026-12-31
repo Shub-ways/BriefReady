@@ -1,0 +1,206 @@
+{
+ "case": "RES-04",
+ "system": "F1",
+ "at": "2026-12-31T16:39:06+00:00",
+ "seconds": 7.781,
+ "attempts": 2,
+ "state": "partial",
+ "output": {
+  "original_text": "Could you make our wedding stationery? Invitations and matching place cards for 85 guests. We love letterpress but digital printing is okay. A wax seal would be a sweet extra. Envelopes should have the addresses printed on them, we'll send you a list.",
+  "state": "partial",
+  "issues": [
+   {
+    "stage": "review",
+    "code": "stage_failed",
+    "message": "The AI review failed (PROVIDER_UNAVAILABLE), so nothing is confirmed and no brief or checklist was made."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "Wedding stationery including invitations and matching place cards must be created.",
+    "reason": "The AI review did not check this, so it is not confirmed.",
+    "evidence": [
+     {
+      "quote": "wedding stationery? Invitations and matching place cards",
+      "start": 19,
+      "end": 75
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "The stationery must be for 85 guests.",
+    "reason": "The AI review did not check this, so it is not confirmed.",
+    "evidence": [
+     {
+      "quote": "for 85 guests.",
+      "start": 76,
+      "end": 90
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "technical",
+    "claim": "Letterpress printing can be used for the stationery.",
+    "reason": "The client expresses a preference for letterpress but introduces digital printing as an alternative, leaving the final printing method subjective or unsettled.",
+    "evidence": [
+     {
+      "quote": "We love letterpress",
+      "start": 91,
+      "end": 110
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-004",
+    "category": "technical",
+    "claim": "Digital printing can be used for the stationery.",
+    "reason": "The client states digital printing is okay alongside their preference for letterpress, making the chosen method unclear.",
+    "evidence": [
+     {
+      "quote": "digital printing is okay.",
+      "start": 115,
+      "end": 140
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-005",
+    "category": "design",
+    "claim": "A wax seal is included as an extra feature.",
+    "reason": "The AI review did not check this, so it is not confirmed.",
+    "evidence": [
+     {
+      "quote": "A wax seal would be a sweet extra.",
+      "start": 141,
+      "end": 175
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-006",
+    "category": "functional",
+    "claim": "The envelopes must have the addresses printed on them.",
+    "reason": "The AI review did not check this, so it is not confirmed.",
+    "evidence": [
+     {
+      "quote": "Envelopes should have the addresses printed on them,",
+      "start": 176,
+      "end": 228
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "content",
+    "claim": "The address list will be provided by the client.",
+    "reason": "The AI review did not check this, so it is not confirmed.",
+    "evidence": [
+     {
+      "quote": "we'll send you a list.",
+      "start": 229,
+      "end": 251
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-008",
+    "category": "design",
+    "claim": "What style, theme, or color palette the stationery must use",
+    "reason": "Without design specifications, it is impossible to create the invitations and place cards or quote an accurate price.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-009",
+    "category": "timeline",
+    "claim": "When the wedding stationery needs to be delivered",
+    "reason": "Without a target delivery date, scheduling and fulfillment cannot be planned.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-010",
+    "category": "content",
+    "claim": "What text must be included on the invitations and place cards",
+    "reason": "Specific wording, names, dates, and venue details are required to produce the printed content.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "By what date do you need the final stationery delivered?",
+    "requirement_ids": [
+     "REQ-009"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "What specific text, names, dates, and venue details should be printed on the invitations and place cards?",
+    "requirement_ids": [
+     "REQ-010"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "Do you prefer letterpress or digital printing for the stationery?",
+    "requirement_ids": [
+     "REQ-003",
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "What design style, theme, or color palette should be used for the wedding stationery?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": null,
+  "checklist": null
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\": [{\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Wedding stationery including invitations and matching place cards must be created.\", \"reason\": \"The client directly asks for wedding stationery consisting of invitations and matching place cards.\", \"evidence\": [{\"quote\": \"wedding stationery? Invitations and matching place cards\", \"context_before\": \"Could you make our \", \"context_after\": \" for 85 guests. We love l\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The stationery must be for 85 guests.\", \"reason\": \"The client specifies the exact guest count for the stationery.\", \"evidence\": [{\"quote\": \"for 85 guests.\", \"context_before\": \"and matching place cards \", \"context_after\": \" We love letterpress but d\"}], \"question\": null}, {\"status\": \"unclear\", \"category\": \"technical\", \"modality\": \"optional\", \"condition\": \"\", \"claim\": \"Letterpress printing can be used for the stationery.\", \"reason\": \"The client expresses a preference for letterpress but introduces digital printing as an alternative, leaving the final printing method subjective or unsettled.\", \"evidence\": [{\"quote\": \"We love letterpress\", \"context_before\": \"85 guests. \", \"context_after\": \" but digital printing is o\"}], \"question\": {\"priority\": \"P2\", \"text\": \"Do you prefer letterpress or digital printing for the stationery?\"}}, {\"status\": \"unclear\", \"category\": \"technical\", \"modality\": \"optional\", \"condition\": \"\", \"claim\": \"Digital printing can be used for the stationery.\", \"reason\": \"The client states digital printing is okay alongside their preference for letterpress, making the chosen method unclear.\", \"evidence\": [{\"quote\": \"digital printing is okay.\", \"context_before\": \"We love letterpress but \", \"context_after\": \" A wax seal would be a sw\"}], \"question\": {\"priority\": \"P2\", \"text\": \"Do you prefer letterpress or digital printing for the stationery?\"}}, {\"status\": \"confirmed\", \"category\": \"design\", \"modality\": \"optional\", \"condition\": \"\", \"claim\": \"A wax seal is included as an extra feature.\", \"reason\": \"The client explicitly requests a wax seal as a sweet extra.\", \"evidence\": [{\"quote\": \"A wax seal would be a sweet extra.\", \"context_before\": \"digital printing is okay. \", \"context_after\": \" Envelopes should have th\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The envelopes must have the addresses printed on them.\", \"reason\": \"The client states a clear requirement for address printing on the envelopes.\", \"evidence\": [{\"quote\": \"Envelopes should have the addresses printed on them,\", \"context_before\": \"ld be a sweet extra. \", \"context_after\": \" we'll send you a list.\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"content\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The address list will be provided by the client.\", \"reason\": \"The client states they will send a list of addresses.\", \"evidence\": [{\"quote\": \"we'll send you a list.\", \"context_before\": \"s printed on them, \", \"context_after\": \"\"}], \"question\": null}, {\"status\": \"missing\", \"category\": \"design\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"What style, theme, or color palette the stationery must use\", \"reason\": \"Without design specifications, it is impossible to create the invitations and place cards or quote an accurate price.\", \"evidence\": [], \"question\": {\"priority\": \"P2\", \"text\": \"What design style, theme, or color palette should be used for the wedding stationery?\"}}, {\"status\": \"missing\", \"category\": \"timeline\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"When the wedding stationery needs to be delivered\", \"reason\": \"Without a target delivery date, scheduling and fulfillment cannot be planned.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"By what date do you need the final stationery delivered?\"}}, {\"status\": \"missing\", \"category\": \"content\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"What text must be included on the invitations and place cards\", \"reason\": \"Specific wording, names, dates, and venue details are required to produce the printed content.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What specific text, names, dates, and venue details should be printed on the invitations and place cards?\"}}]}",
+   "error": null,
+   "seconds": 5.735
+  },
+  {
+   "output": null,
+   "error": "PROVIDER_UNAVAILABLE",
+   "seconds": 2.031
+  }
+ ]
+}

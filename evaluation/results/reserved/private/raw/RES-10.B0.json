@@ -1,0 +1,18 @@
+{
+ "case": "RES-10",
+ "system": "B0",
+ "at": "2026-12-31T16:40:48+00:00",
+ "seconds": 2.75,
+ "attempts": 1,
+ "state": "failed",
+ "output": {
+  "error": "PROVIDER_UNAVAILABLE"
+ },
+ "calls": [
+  {
+   "output": null,
+   "error": "PROVIDER_UNAVAILABLE",
+   "seconds": 2.75
+  }
+ ]
+}

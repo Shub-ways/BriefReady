@@ -1,0 +1,160 @@
+{
+ "case": "RES-15",
+ "system": "B0",
+ "at": "2026-12-31T16:42:22+00:00",
+ "seconds": 2.531,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "A dashboard displays sales for three bakeries.",
+    "reason": "The client explicitly states they need a dashboard for their three bakeries' sales.",
+    "evidence": [
+     {
+      "quote": "We need a dashboard for our three bakeries' sales.",
+      "context_before": "",
+      "context_after": " Per shop it should show daily"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The dashboard shows daily takings per shop.",
+    "reason": "The client directly specifies that daily takings must be shown per shop.",
+    "evidence": [
+     {
+      "quote": "daily takings",
+      "context_before": "Per shop it should show ",
+      "context_after": ", the top five products and"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The dashboard shows the top five products per shop.",
+    "reason": "The client states that the top five products should be shown per shop.",
+    "evidence": [
+     {
+      "quote": "the top five products",
+      "context_before": "daily takings, ",
+      "context_after": " and leftovers at closing time"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The dashboard shows leftovers at closing time per shop.",
+    "reason": "The client specifies showing leftovers at closing time per shop.",
+    "evidence": [
+     {
+      "quote": "leftovers at closing time",
+      "context_before": " products and ",
+      "context_after": ". The figures come from the"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "technical",
+    "modality": "required",
+    "condition": "",
+    "claim": "The figures come from the tills as a CSV every night.",
+    "reason": "The client plainly defines the data source and format.",
+    "evidence": [
+     {
+      "quote": "The figures come from the tills as a CSV every night.",
+      "context_before": "closing time. ",
+      "context_after": " Comparing shops side by s"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "optional",
+    "condition": "",
+    "claim": "Comparing shops side by side would be good but isn't urgent.",
+    "reason": "The client describes this feature as something that would be good and is not urgent, making it optional.",
+    "evidence": [
+     {
+      "quote": "Comparing shops side by side would be good but isn't urgent.",
+      "context_before": "night. ",
+      "context_after": " Only the two owners may se"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "legal",
+    "modality": "required",
+    "condition": "",
+    "claim": "Only the two owners may see the dashboard.",
+    "reason": "The client explicitly restricts access to the two owners.",
+    "evidence": [
+     {
+      "quote": "Only the two owners may see it.",
+      "context_before": "isn't urgent. ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "technical",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "Where the dashboard is hosted or deployed",
+    "reason": "Without knowing the hosting environment, deployment and infrastructure costs cannot be estimated.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "Where should the dashboard be hosted (e.g., cloud provider, local server)?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "design",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The visual design or branding preferences for the dashboard",
+    "reason": "Without design requirements, the visual layout and styling remain unknown.",
+    "evidence": [],
+    "question": {
+     "priority": "P3",
+     "text": "Do you have any specific design or branding preferences for the dashboard?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\":[{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"A dashboard displays sales for three bakeries.\",\"reason\":\"The client explicitly states they need a dashboard for their three bakeries' sales.\",\"evidence\":[{\"quote\":\"We need a dashboard for our three bakeries' sales.\",\"context_before\":\"\",\"context_after\":\" Per shop it should show daily\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The dashboard shows daily takings per shop.\",\"reason\":\"The client directly specifies that daily takings must be shown per shop.\",\"evidence\":[{\"quote\":\"daily takings\",\"context_before\":\"Per shop it should show \",\"context_after\":\", the top five products and\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The dashboard shows the top five products per shop.\",\"reason\":\"The client states that the top five products should be shown per shop.\",\"evidence\":[{\"quote\":\"the top five products\",\"context_before\":\"daily takings, \",\"context_after\":\" and leftovers at closing time\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The dashboard shows leftovers at closing time per shop.\",\"reason\":\"The client specifies showing leftovers at closing time per shop.\",\"evidence\":[{\"quote\":\"leftovers at closing time\",\"context_before\":\" products and \",\"context_after\":\". The figures come from the\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"technical\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The figures come from the tills as a CSV every night.\",\"reason\":\"The client plainly defines the data source and format.\",\"evidence\":[{\"quote\":\"The figures come from the tills as a CSV every night.\",\"context_before\":\"closing time. \",\"context_after\":\" Comparing shops side by s\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"optional\",\"condition\":\"\",\"claim\":\"Comparing shops side by side would be good but isn't urgent.\",\"reason\":\"The client describes this feature as something that would be good and is not urgent, making it optional.\",\"evidence\":[{\"quote\":\"Comparing shops side by side would be good but isn't urgent.\",\"context_before\":\"night. \",\"context_after\":\" Only the two owners may se\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"legal\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Only the two owners may see the dashboard.\",\"reason\":\"The client explicitly restricts access to the two owners.\",\"evidence\":[{\"quote\":\"Only the two owners may see it.\",\"context_before\":\"isn't urgent. \",\"context_after\":\"\"}],\"question\":null},{\"status\":\"missing\",\"category\":\"technical\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"Where the dashboard is hosted or deployed\",\"reason\":\"Without knowing the hosting environment, deployment and infrastructure costs cannot be estimated.\",\"evidence\":[],\"question\":{\"priority\":\"P2\",\"text\":\"Where should the dashboard be hosted (e.g., cloud provider, local server)?\"}},{\"status\":\"missing\",\"category\":\"design\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"The visual design or branding preferences for the dashboard\",\"reason\":\"Without design requirements, the visual layout and styling remain unknown.\",\"evidence\":[],\"question\":{\"priority\":\"P3\",\"text\":\"Do you have any specific design or branding preferences for the dashboard?\"}}]}",
+   "error": null,
+   "seconds": 2.531
+  }
+ ]
+}

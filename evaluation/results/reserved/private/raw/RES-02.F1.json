@@ -1,0 +1,266 @@
+{
+ "case": "RES-02",
+ "system": "F1",
+ "at": "2026-12-31T16:38:17+00:00",
+ "seconds": 9.985,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "I host a history podcast and need an editor for season two: eight episodes of about 40 minutes. Take out long pauses and coughs. Level the volume between me and my guests. Do not cut any of the guests' answers. Do not add sound effects. I write the show notes myself.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The host runs a history podcast.",
+    "reason": "The client states plainly that they host a history podcast.",
+    "evidence": [
+     {
+      "quote": "I host a history podcast",
+      "start": 0,
+      "end": 24
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "An editor is needed for season two, consisting of eight episodes of about 40 minutes.",
+    "reason": "The client explicitly specifies the scope for season two.",
+    "evidence": [
+     {
+      "quote": "need an editor for season two: eight episodes of about 40 minutes.",
+      "start": 29,
+      "end": 95
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "Long pauses and coughs must be taken out.",
+    "reason": "The editing instructions explicitly state to remove long pauses and coughs.",
+    "evidence": [
+     {
+      "quote": "Take out long pauses and coughs.",
+      "start": 96,
+      "end": 128
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "functional",
+    "claim": "The volume must be leveled between the host and the guests.",
+    "reason": "The client states clearly that volume leveling is required.",
+    "evidence": [
+     {
+      "quote": "Level the volume between me and my guests.",
+      "start": 129,
+      "end": 171
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "Do not cut any of the guests' answers.",
+    "reason": "The client explicitly instructs not to cut any guest answers.",
+    "evidence": [
+     {
+      "quote": "Do not cut any of the guests' answers.",
+      "start": 172,
+      "end": 210
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-006",
+    "category": "functional",
+    "claim": "Do not add sound effects.",
+    "reason": "The client explicitly instructs not to add sound effects.",
+    "evidence": [
+     {
+      "quote": "Do not add sound effects.",
+      "start": 211,
+      "end": 236
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-007",
+    "category": "content",
+    "claim": "The show notes are written by the client themselves.",
+    "reason": "The client states they write the show notes themselves, meaning the editor does not need to provide them.",
+    "evidence": [
+     {
+      "quote": "I write the show notes myself.",
+      "start": 237,
+      "end": 267
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-008",
+    "category": "timeline",
+    "claim": "The delivery schedule or deadlines for the episodes remain undetermined.",
+    "reason": "Without knowing delivery dates, it is impossible to plan the editing workflow or commit to a timeline.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-009",
+    "category": "technical",
+    "claim": "The audio file format and delivery specifications remain undetermined.",
+    "reason": "Without knowing the required export format and specifications, the final audio files might not meet the hosting platform's requirements.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What audio file format, sample rate, and loudness standards should the final edited episodes be delivered in?",
+    "requirement_ids": [
+     "REQ-009"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "What are the delivery deadlines for each of the eight episodes?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The host runs a history podcast.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "An editor is needed for season two, consisting of eight episodes of about 40 minutes.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "Long pauses and coughs must be taken out.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "The volume must be leveled between the host and the guests.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "text": "Do not cut any of the guests' answers.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "Do not add sound effects.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    },
+    {
+     "text": "The show notes are written by the client themselves.",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    }
+   ],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: The delivery schedule or deadlines for the episodes remain undetermined.",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    },
+    {
+     "text": "Not decided: The audio file format and delivery specifications remain undetermined.",
+     "requirement_ids": [
+      "REQ-009"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "An editor is needed for season two, consisting of eight episodes of about 40 minutes.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "Long pauses and coughs must be taken out.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "The volume must be leveled between the host and the guests.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"context\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The host runs a history podcast.\",\n      \"reason\": \"The client states plainly that they host a history podcast.\",\n      \"evidence\": [\n        {\n          \"quote\": \"I host a history podcast\",\n          \"context_before\": \"\",\n          \"context_after\": \" and need an editor for se\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"An editor is needed for season two, consisting of eight episodes of about 40 minutes.\",\n      \"reason\": \"The client explicitly specifies the scope for season two.\",\n      \"evidence\": [\n        {\n          \"quote\": \"need an editor for season two: eight episodes of about 40 minutes.\",\n          \"context_before\": \"y podcast and \",\n          \"context_after\": \" Take out long pauses and\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Long pauses and coughs must be taken out.\",\n      \"reason\": \"The editing instructions explicitly state to remove long pauses and coughs.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Take out long pauses and coughs.\",\n          \"context_before\": \"s of about 40 minutes.\",\n          \"context_after\": \" Level the volume between m\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The volume must be leveled between the host and the guests.\",\n      \"reason\": \"The client states clearly that volume leveling is required.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Level the volume between me and my guests.\",\n          \"context_before\": \"auses and coughs.\",\n          \"context_after\": \" Do not cut any of the gues\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"excluded\",\n      \"condition\": \"\",\n      \"claim\": \"Do not cut any of the guests' answers.\",\n      \"reason\": \"The client explicitly instructs not to cut any guest answers.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Do not cut any of the guests' answers.\",\n          \"context_before\": \"between me and my guests.\",\n          \"context_after\": \" Do not add sound effects.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"excluded\",\n      \"condition\": \"\",\n      \"claim\": \"Do not add sound effects.\",\n      \"reason\": \"The client explicitly instructs not to add sound effects.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Do not add sound effects.\",\n          \"context_before\": \"the guests' answers.\",\n          \"context_after\": \" I write the show notes my\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"content\",\n      \"modality\": \"excluded\",\n      \"condition\": \"\",\n      \"claim\": \"The show notes are written by the client themselves.\",\n      \"reason\": \"The client states they write the show notes themselves, meaning the editor does not need to provide them.\",\n      \"evidence\": [\n        {\n          \"quote\": \"I write the show notes myself.\",\n          \"context_before\": \"Do not add sound effects.\",\n          \"context_after\": \"\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"timeline\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The delivery schedule or deadlines for the episodes remain undetermined.\",\n      \"reason\": \"Without knowing delivery dates, it is impossible to plan the editing workflow or commit to a timeline.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What are the delivery deadlines for each of the eight episodes?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"technical\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The audio file format and delivery specifications remain undetermined.\",\n      \"reason\": \"Without knowing the required export format and specifications, the final audio files might not meet the hosting platform's requirements.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What audio file format, sample rate, and loudness standards should the final edited episodes be delivered in?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 5.5
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text explicitly states that the client hosts a history podcast.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text directly specifies the exact number of episodes and approximate duration.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text explicitly instructs to remove long pauses and coughs.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text clearly requests volume leveling between the host and guests.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"supported\",\n      \"modality\": \"excluded\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text explicitly forbids cutting any of the guests' answers.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"excluded\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text explicitly forbids adding sound effects.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-007\",\n      \"verdict\": \"supported\",\n      \"modality\": \"excluded\",\n      \"conflicts_with\": [],\n      \"reason\": \"The text states that the client writes the show notes themselves.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-008\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request does not mention any delivery schedule or deadlines.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What are the delivery deadlines for each of the eight episodes?\"\n      }\n    },\n    {\n      \"id\": \"REQ-009\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request does not specify any audio format or technical delivery requirements.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What audio file format, sample rate, and loudness standards should the final edited episodes be delivered in?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 4.453
+  }
+ ]
+}

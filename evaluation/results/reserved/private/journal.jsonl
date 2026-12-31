@@ -1,0 +1,133 @@
+{"at": "2026-12-31T16:38:05+00:00", "event": "started", "run_id": "a0f9f7ff-42bb-43f4-b15b-9637041ccf93"}
+{"at": "2026-12-31T16:38:06+00:00", "event": "begun", "case": "RES-01", "system": "B0"}
+{"at": "2026-12-31T16:38:06+00:00", "event": "call", "case": "RES-01", "system": "B0"}
+{"at": "2026-12-31T16:38:08+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:38:08+00:00", "event": "call_failed", "case": "RES-01", "system": "B0", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:38:08+00:00", "event": "finished", "case": "RES-01", "system": "B0", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:38:08+00:00", "event": "begun", "case": "RES-01", "system": "F1"}
+{"at": "2026-12-31T16:38:08+00:00", "event": "call", "case": "RES-01", "system": "F1"}
+{"at": "2026-12-31T16:38:13+00:00", "event": "call", "case": "RES-01", "system": "F1"}
+{"at": "2026-12-31T16:38:17+00:00", "event": "finished", "case": "RES-01", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:38:17+00:00", "event": "begun", "case": "RES-02", "system": "F1"}
+{"at": "2026-12-31T16:38:17+00:00", "event": "call", "case": "RES-02", "system": "F1"}
+{"at": "2026-12-31T16:38:23+00:00", "event": "call", "case": "RES-02", "system": "F1"}
+{"at": "2026-12-31T16:38:27+00:00", "event": "finished", "case": "RES-02", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:38:27+00:00", "event": "begun", "case": "RES-02", "system": "B0"}
+{"at": "2026-12-31T16:38:27+00:00", "event": "call", "case": "RES-02", "system": "B0"}
+{"at": "2026-12-31T16:38:28+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:38:28+00:00", "event": "call_failed", "case": "RES-02", "system": "B0", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:38:28+00:00", "event": "finished", "case": "RES-02", "system": "B0", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:38:28+00:00", "event": "begun", "case": "RES-03", "system": "B0"}
+{"at": "2026-12-31T16:38:28+00:00", "event": "call", "case": "RES-03", "system": "B0"}
+{"at": "2026-12-31T16:38:33+00:00", "event": "finished", "case": "RES-03", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:38:33+00:00", "event": "begun", "case": "RES-03", "system": "F1"}
+{"at": "2026-12-31T16:38:33+00:00", "event": "call", "case": "RES-03", "system": "F1"}
+{"at": "2026-12-31T16:38:40+00:00", "event": "call", "case": "RES-03", "system": "F1"}
+{"at": "2026-12-31T16:38:46+00:00", "event": "finished", "case": "RES-03", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:39:06+00:00", "event": "begun", "case": "RES-04", "system": "F1"}
+{"at": "2026-12-31T16:39:06+00:00", "event": "call", "case": "RES-04", "system": "F1"}
+{"at": "2026-12-31T16:39:12+00:00", "event": "call", "case": "RES-04", "system": "F1"}
+{"at": "2026-12-31T16:39:14+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:39:14+00:00", "event": "call_failed", "case": "RES-04", "system": "F1", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:39:14+00:00", "event": "finished", "case": "RES-04", "system": "F1", "state": "partial", "error": null}
+{"at": "2026-12-31T16:39:14+00:00", "event": "begun", "case": "RES-04", "system": "B0"}
+{"at": "2026-12-31T16:39:14+00:00", "event": "call", "case": "RES-04", "system": "B0"}
+{"at": "2026-12-31T16:39:19+00:00", "event": "finished", "case": "RES-04", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:39:19+00:00", "event": "begun", "case": "RES-05", "system": "B0"}
+{"at": "2026-12-31T16:39:19+00:00", "event": "call", "case": "RES-05", "system": "B0"}
+{"at": "2026-12-31T16:39:19+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:39:19+00:00", "event": "call_failed", "case": "RES-05", "system": "B0", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:39:19+00:00", "event": "finished", "case": "RES-05", "system": "B0", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:39:23+00:00", "event": "begun", "case": "RES-05", "system": "F1"}
+{"at": "2026-12-31T16:39:23+00:00", "event": "call", "case": "RES-05", "system": "F1"}
+{"at": "2026-12-31T16:39:29+00:00", "event": "call", "case": "RES-05", "system": "F1"}
+{"at": "2026-12-31T16:39:32+00:00", "event": "finished", "case": "RES-05", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:39:32+00:00", "event": "begun", "case": "RES-06", "system": "F1"}
+{"at": "2026-12-31T16:39:32+00:00", "event": "call", "case": "RES-06", "system": "F1"}
+{"at": "2026-12-31T16:39:35+00:00", "event": "call", "case": "RES-06", "system": "F1"}
+{"at": "2026-12-31T16:39:42+00:00", "event": "finished", "case": "RES-06", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:39:42+00:00", "event": "begun", "case": "RES-06", "system": "B0"}
+{"at": "2026-12-31T16:39:42+00:00", "event": "call", "case": "RES-06", "system": "B0"}
+{"at": "2026-12-31T16:39:48+00:00", "event": "finished", "case": "RES-06", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:39:48+00:00", "event": "begun", "case": "RES-07", "system": "B0"}
+{"at": "2026-12-31T16:39:48+00:00", "event": "call", "case": "RES-07", "system": "B0"}
+{"at": "2026-12-31T16:39:55+00:00", "event": "finished", "case": "RES-07", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:40:12+00:00", "event": "begun", "case": "RES-07", "system": "F1"}
+{"at": "2026-12-31T16:40:12+00:00", "event": "call", "case": "RES-07", "system": "F1"}
+{"at": "2026-12-31T16:40:17+00:00", "event": "call", "case": "RES-07", "system": "F1"}
+{"at": "2026-12-31T16:40:22+00:00", "event": "finished", "case": "RES-07", "system": "F1", "state": "partial", "error": null}
+{"at": "2026-12-31T16:40:22+00:00", "event": "begun", "case": "RES-08", "system": "F1"}
+{"at": "2026-12-31T16:40:22+00:00", "event": "call", "case": "RES-08", "system": "F1"}
+{"at": "2026-12-31T16:40:27+00:00", "event": "call", "case": "RES-08", "system": "F1"}
+{"at": "2026-12-31T16:40:28+00:00", "event": "finished", "case": "RES-08", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:40:28+00:00", "event": "begun", "case": "RES-08", "system": "B0"}
+{"at": "2026-12-31T16:40:28+00:00", "event": "call", "case": "RES-08", "system": "B0"}
+{"at": "2026-12-31T16:40:33+00:00", "event": "finished", "case": "RES-08", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:40:33+00:00", "event": "begun", "case": "RES-09", "system": "B0"}
+{"at": "2026-12-31T16:40:33+00:00", "event": "call", "case": "RES-09", "system": "B0"}
+{"at": "2026-12-31T16:40:38+00:00", "event": "finished", "case": "RES-09", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:40:38+00:00", "event": "begun", "case": "RES-09", "system": "F1"}
+{"at": "2026-12-31T16:40:38+00:00", "event": "call", "case": "RES-09", "system": "F1"}
+{"at": "2026-12-31T16:40:41+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:40:41+00:00", "event": "call_failed", "case": "RES-09", "system": "F1", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:40:41+00:00", "event": "finished", "case": "RES-09", "system": "F1", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:40:42+00:00", "event": "begun", "case": "RES-10", "system": "F1"}
+{"at": "2026-12-31T16:40:42+00:00", "event": "call", "case": "RES-10", "system": "F1"}
+{"at": "2026-12-31T16:40:45+00:00", "event": "call", "case": "RES-10", "system": "F1"}
+{"at": "2026-12-31T16:40:47+00:00", "event": "finished", "case": "RES-10", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:40:48+00:00", "event": "begun", "case": "RES-10", "system": "B0"}
+{"at": "2026-12-31T16:40:48+00:00", "event": "call", "case": "RES-10", "system": "B0"}
+{"at": "2026-12-31T16:40:51+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:40:51+00:00", "event": "call_failed", "case": "RES-10", "system": "B0", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:40:51+00:00", "event": "finished", "case": "RES-10", "system": "B0", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:41:12+00:00", "event": "begun", "case": "RES-11", "system": "B0"}
+{"at": "2026-12-31T16:41:12+00:00", "event": "call", "case": "RES-11", "system": "B0"}
+{"at": "2026-12-31T16:41:17+00:00", "event": "finished", "case": "RES-11", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:41:22+00:00", "event": "begun", "case": "RES-11", "system": "F1"}
+{"at": "2026-12-31T16:41:22+00:00", "event": "call", "case": "RES-11", "system": "F1"}
+{"at": "2026-12-31T16:41:28+00:00", "event": "call", "case": "RES-11", "system": "F1"}
+{"at": "2026-12-31T16:41:33+00:00", "event": "finished", "case": "RES-11", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:41:33+00:00", "event": "begun", "case": "RES-12", "system": "F1"}
+{"at": "2026-12-31T16:41:33+00:00", "event": "call", "case": "RES-12", "system": "F1"}
+{"at": "2026-12-31T16:41:36+00:00", "event": "call", "case": "RES-12", "system": "F1"}
+{"at": "2026-12-31T16:41:37+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:41:37+00:00", "event": "call_failed", "case": "RES-12", "system": "F1", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:41:37+00:00", "event": "finished", "case": "RES-12", "system": "F1", "state": "partial", "error": null}
+{"at": "2026-12-31T16:41:37+00:00", "event": "begun", "case": "RES-12", "system": "B0"}
+{"at": "2026-12-31T16:41:37+00:00", "event": "call", "case": "RES-12", "system": "B0"}
+{"at": "2026-12-31T16:41:44+00:00", "event": "finished", "case": "RES-12", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:41:44+00:00", "event": "begun", "case": "RES-13", "system": "B0"}
+{"at": "2026-12-31T16:41:44+00:00", "event": "call", "case": "RES-13", "system": "B0"}
+{"at": "2026-12-31T16:41:46+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:41:46+00:00", "event": "call_failed", "case": "RES-13", "system": "B0", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:41:46+00:00", "event": "finished", "case": "RES-13", "system": "B0", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:41:46+00:00", "event": "begun", "case": "RES-13", "system": "F1"}
+{"at": "2026-12-31T16:41:46+00:00", "event": "call", "case": "RES-13", "system": "F1"}
+{"at": "2026-12-31T16:41:49+00:00", "event": "call", "case": "RES-13", "system": "F1"}
+{"at": "2026-12-31T16:41:55+00:00", "event": "finished", "case": "RES-13", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:42:12+00:00", "event": "begun", "case": "RES-14", "system": "F1"}
+{"at": "2026-12-31T16:42:12+00:00", "event": "call", "case": "RES-14", "system": "F1"}
+{"at": "2026-12-31T16:42:14+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:42:14+00:00", "event": "call_failed", "case": "RES-14", "system": "F1", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:42:14+00:00", "event": "finished", "case": "RES-14", "system": "F1", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:42:14+00:00", "event": "begun", "case": "RES-14", "system": "B0"}
+{"at": "2026-12-31T16:42:14+00:00", "event": "call", "case": "RES-14", "system": "B0"}
+{"at": "2026-12-31T16:42:20+00:00", "event": "finished", "case": "RES-14", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:42:22+00:00", "event": "begun", "case": "RES-15", "system": "B0"}
+{"at": "2026-12-31T16:42:22+00:00", "event": "call", "case": "RES-15", "system": "B0"}
+{"at": "2026-12-31T16:42:25+00:00", "event": "finished", "case": "RES-15", "system": "B0", "state": "complete", "error": null}
+{"at": "2026-12-31T16:42:33+00:00", "event": "begun", "case": "RES-15", "system": "F1"}
+{"at": "2026-12-31T16:42:33+00:00", "event": "call", "case": "RES-15", "system": "F1"}
+{"at": "2026-12-31T16:42:39+00:00", "event": "call", "case": "RES-15", "system": "F1"}
+{"at": "2026-12-31T16:42:43+00:00", "event": "finished", "case": "RES-15", "system": "F1", "state": "complete", "error": null}
+{"at": "2026-12-31T16:42:43+00:00", "event": "begun", "case": "RES-16", "system": "F1"}
+{"at": "2026-12-31T16:42:43+00:00", "event": "call", "case": "RES-16", "system": "F1"}
+{"at": "2026-12-31T16:42:46+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:42:46+00:00", "event": "call_failed", "case": "RES-16", "system": "F1", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:42:46+00:00", "event": "finished", "case": "RES-16", "system": "F1", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:42:46+00:00", "event": "begun", "case": "RES-16", "system": "B0"}
+{"at": "2026-12-31T16:42:46+00:00", "event": "call", "case": "RES-16", "system": "B0"}
+{"at": "2026-12-31T16:42:50+00:00", "event": "log", "logger": "uvicorn.error", "level": "WARNING", "message": "Gemini error: code=503 status=UNAVAILABLE"}
+{"at": "2026-12-31T16:42:50+00:00", "event": "call_failed", "case": "RES-16", "system": "B0", "category": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:42:50+00:00", "event": "finished", "case": "RES-16", "system": "B0", "state": "failed", "error": "PROVIDER_UNAVAILABLE"}
+{"at": "2026-12-31T16:44:19+00:00", "event": "unreviewed", "reason": "No human spot-check yet. submission must not be delayed for it."}

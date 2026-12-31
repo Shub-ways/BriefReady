@@ -1,0 +1,245 @@
+{
+ "case": "RES-10",
+ "system": "F1",
+ "at": "2026-12-31T16:40:42+00:00",
+ "seconds": 5.109,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "Jobs for the flat we let out: repaint the hallway white, replace the kitchen tap, and take new photos for the listing. The tenant is still living there until 30 September, so nothing can happen before then. You don't need to touch the bathroom. Send one quote for everything.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "Repaint the hallway white",
+    "reason": "The client explicitly requests repainting the hallway white.",
+    "evidence": [
+     {
+      "quote": "repaint the hallway white",
+      "start": 30,
+      "end": 55
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "Replace the kitchen tap",
+    "reason": "The client explicitly asks to replace the kitchen tap.",
+    "evidence": [
+     {
+      "quote": "replace the kitchen tap",
+      "start": 57,
+      "end": 80
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "Take new photos for the listing",
+    "reason": "The client explicitly asks for new photos for the listing.",
+    "evidence": [
+     {
+      "quote": "take new photos for the listing",
+      "start": 86,
+      "end": 117
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "timeline",
+    "claim": "Nothing can happen before 30 September if the tenant is still living there until 30 September",
+    "reason": "The client states a strict timeline condition based on the tenant's residency.",
+    "evidence": [
+     {
+      "quote": "nothing can happen before then",
+      "start": 175,
+      "end": 205
+     }
+    ],
+    "condition": "The tenant is still living there until 30 September",
+    "status": "confirmed",
+    "modality": "conditional"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "Do not touch the bathroom",
+    "reason": "The client explicitly excludes the bathroom from the work.",
+    "evidence": [
+     {
+      "quote": "You don't need to touch the bathroom",
+      "start": 207,
+      "end": 243
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-006",
+    "category": "budget",
+    "claim": "Send one quote for everything",
+    "reason": "The client specifies the quoting format.",
+    "evidence": [
+     {
+      "quote": "Send one quote for everything",
+      "start": 245,
+      "end": 274
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "technical",
+    "claim": "Which paint brand, finish, and number of coats must be used for the hallway",
+    "reason": "Without knowing the paint specifications, the cost of materials and labor cannot be accurately determined.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "technical",
+    "claim": "Which specific replacement kitchen tap model must be provided or installed",
+    "reason": "Without knowing the tap model or price range, the cost cannot be quoted accurately.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P2",
+    "question": "What specific paint brand, finish, and number of coats should be used for the hallway?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "Do you have a specific kitchen tap model in mind, or should we select a standard replacement?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "Repaint the hallway white",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "Replace the kitchen tap",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "Take new photos for the listing",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Send one quote for everything",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "text": "Do not touch the bathroom",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ],
+   "conditional": [
+    {
+     "text": "Nothing can happen before 30 September if the tenant is still living there until 30 September",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: Which paint brand, finish, and number of coats must be used for the hallway",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: Which specific replacement kitchen tap model must be provided or installed",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "Repaint the hallway white",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "Replace the kitchen tap",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "Take new photos for the listing",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Repaint the hallway white\",\n      \"reason\": \"The client explicitly requests repainting the hallway white.\",\n      \"evidence\": [\n        {\n          \"quote\": \"repaint the hallway white\",\n          \"context_before\": \"e let out: \",\n          \"context_after\": \", replace the\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Replace the kitchen tap\",\n      \"reason\": \"The client explicitly asks to replace the kitchen tap.\",\n      \"evidence\": [\n        {\n          \"quote\": \"replace the kitchen tap\",\n          \"context_before\": \"white, \",\n          \"context_after\": \", and take n\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Take new photos for the listing\",\n      \"reason\": \"The client explicitly asks for new photos for the listing.\",\n      \"evidence\": [\n        {\n          \"quote\": \"take new photos for the listing\",\n          \"context_before\": \"p, and \",\n          \"context_after\": \". The tenant\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"timeline\",\n      \"modality\": \"conditional\",\n      \"condition\": \"The tenant is still living there until 30 September\",\n      \"claim\": \"Nothing can happen before 30 September if the tenant is still living there until 30 September\",\n      \"reason\": \"The client states a strict timeline condition based on the tenant's residency.\",\n      \"evidence\": [\n        {\n          \"quote\": \"nothing can happen before then\",\n          \"context_before\": \"30 September, so \",\n          \"context_after\": \". You don't \"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"excluded\",\n      \"condition\": \"\",\n      \"claim\": \"Do not touch the bathroom\",\n      \"reason\": \"The client explicitly excludes the bathroom from the work.\",\n      \"evidence\": [\n        {\n          \"quote\": \"You don't need to touch the bathroom\",\n          \"context_before\": \"before then. \",\n          \"context_after\": \". Send one q\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"budget\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Send one quote for everything\",\n      \"reason\": \"The client specifies the quoting format.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Send one quote for everything\",\n          \"context_before\": \"the bathroom. \",\n          \"context_after\": \".\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"technical\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"Which paint brand, finish, and number of coats must be used for the hallway\",\n      \"reason\": \"Without knowing the paint specifications, the cost of materials and labor cannot be accurately determined.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What specific paint brand, finish, and number of coats should be used for the hallway?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"technical\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"Which specific replacement kitchen tap model must be provided or installed\",\n      \"reason\": \"Without knowing the tap model or price range, the cost cannot be quoted accurately.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you have a specific kitchen tap model in mind, or should we select a standard replacement?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 2.5
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request explicitly asks to repaint the hallway white.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request explicitly asks to replace the kitchen tap.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request explicitly asks to take new photos for the listing.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"supported\",\n      \"modality\": \"conditional\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request explicitly sets the condition that nothing can happen before 30 September.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"supported\",\n      \"modality\": \"excluded\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request explicitly states that the bathroom should not be touched.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request explicitly asks to send one quote for everything.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-007\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"Paint details are not specified in the request, which matters for providing an accurate quote.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What specific paint brand, finish, and number of coats should be used for the hallway?\"\n      }\n    },\n    {\n      \"id\": \"REQ-008\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The specific model of the kitchen tap is not provided, which matters for quoting.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Do you have a specific kitchen tap model in mind, or should we select a standard replacement?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 2.593
+  }
+ ]
+}

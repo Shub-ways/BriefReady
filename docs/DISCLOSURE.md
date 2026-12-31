@@ -12,8 +12,10 @@
 | 2D audit, 31 December 2026 | Claude Code (Claude Opus 5.6) | Audited the web interface against the entrant's checklist, fixed the gaps found, added regression tests and retook the fixture screenshots |
 | 2E-A, 31 December 2026 | Claude Code (Claude Opus 5.6) | Wrote the production image, limits, Render and CI configuration, tests and deployment guide from the entrant's written specification, and tested them locally |
 | 2F-A, 31 December 2026 | Claude Code (Claude Opus 5.6) | Refined the extraction prompt, and wrote the evaluation protocol, baseline, tools, tests, and all synthetic cases with their annotations. The same assistant wrote the prompt and the cases, so they are not independent of each other |
+| 2F-B, 31 December 2026 | Claude Code (Claude Opus 5.6) | Ran the reserved evaluation, gave all 244 verdicts on meaning, wrote the reporting script and the text about the results. **The semantic results are AI-reviewed, not human-validated** |
 
-The entrant set the purpose, architecture, contract requirements and phase limits.
+The entrant set the purpose, architecture, contract requirements and phase limits, and accepted
+the evaluation protocol and the reserved cases. The entrant has not checked the AI's verdicts.
 Update this table in each later phase.
 
 BriefReady itself uses AI. Each analysis makes up to two calls to Google's Gemini API

@@ -1,0 +1,128 @@
+{
+ "case": "RES-14",
+ "system": "B0",
+ "at": "2026-12-31T16:42:14+00:00",
+ "seconds": 6.219,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The project involves 210 pages of handwritten letters in English.",
+    "reason": "The client explicitly states the volume, format, and language of the letters.",
+    "evidence": [
+     {
+      "quote": "210 pages, handwritten, in English.",
+      "context_before": " grandfather's letters: ",
+      "context_after": " Scan them and type them up. "
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Scan the letters and type them up.",
+    "reason": "The client explicitly requests scanning and typing the letters.",
+    "evidence": [
+     {
+      "quote": "Scan them and type them up.",
+      "context_before": " in English. ",
+      "context_after": " If a word can't be read, mark it with [?]. "
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "conditional",
+    "condition": "If a word can't be read",
+    "claim": "If a word can't be read, mark it with [?].",
+    "reason": "The client gives a clear conditional instruction for unreadable words.",
+    "evidence": [
+     {
+      "quote": "If a word can't be read, mark it with [?].",
+      "context_before": " and type them up. ",
+      "context_after": " Don't correct his spelling. "
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "content",
+    "modality": "excluded",
+    "condition": "",
+    "claim": "Do not correct his spelling.",
+    "reason": "The client explicitly forbids correcting spelling.",
+    "evidence": [
+     {
+      "quote": "Don't correct his spelling.",
+      "context_before": " mark it with [?]. ",
+      "context_after": " Keep the paper letters safe and post them back."
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Keep the paper letters safe and post them back.",
+    "reason": "The client explicitly requires keeping the letters safe and posting them back.",
+    "evidence": [
+     {
+      "quote": "Keep the paper letters safe and post them back.",
+      "context_before": " Don't correct his spelling. ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "technical",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The desired digital file format for the typed letters.",
+    "reason": "Without knowing the preferred file format, the typed output might not match the client's needs.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "What digital file format do you prefer for the typed letters, such as Word, PDF, or plain text?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "other",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The shipping address for returning the paper letters.",
+    "reason": "Without a return address, the physical letters cannot be posted back after processing.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What is the return shipping address for posting the paper letters back?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The project involves 210 pages of handwritten letters in English.\",\n      \"reason\": \"The client explicitly states the volume, format, and language of the letters.\",\n      \"evidence\": [\n        {\n          \"quote\": \"210 pages, handwritten, in English.\",\n          \"context_before\": \" grandfather's letters: \",\n          \"context_after\": \" Scan them and type them up. \"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Scan the letters and type them up.\",\n      \"reason\": \"The client explicitly requests scanning and typing the letters.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Scan them and type them up.\",\n          \"context_before\": \" in English. \",\n          \"context_after\": \" If a word can't be read, mark it with [?]. \"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"conditional\",\n      \"condition\": \"If a word can't be read\",\n      \"claim\": \"If a word can't be read, mark it with [?].\",\n      \"reason\": \"The client gives a clear conditional instruction for unreadable words.\",\n      \"evidence\": [\n        {\n          \"quote\": \"If a word can't be read, mark it with [?].\",\n          \"context_before\": \" and type them up. \",\n          \"context_after\": \" Don't correct his spelling. \"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"content\",\n      \"modality\": \"excluded\",\n      \"condition\": \"\",\n      \"claim\": \"Do not correct his spelling.\",\n      \"reason\": \"The client explicitly forbids correcting spelling.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Don't correct his spelling.\",\n          \"context_before\": \" mark it with [?]. \",\n          \"context_after\": \" Keep the paper letters safe and post them back.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Keep the paper letters safe and post them back.\",\n      \"reason\": \"The client explicitly requires keeping the letters safe and posting them back.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Keep the paper letters safe and post them back.\",\n          \"context_before\": \" Don't correct his spelling. \",\n          \"context_after\": \"\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"technical\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The desired digital file format for the typed letters.\",\n      \"reason\": \"Without knowing the preferred file format, the typed output might not match the client's needs.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What digital file format do you prefer for the typed letters, such as Word, PDF, or plain text?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"other\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The shipping address for returning the paper letters.\",\n      \"reason\": \"Without a return address, the physical letters cannot be posted back after processing.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What is the return shipping address for posting the paper letters back?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 6.219
+  }
+ ]
+}

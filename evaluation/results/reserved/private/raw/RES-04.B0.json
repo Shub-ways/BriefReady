@@ -1,0 +1,182 @@
+{
+ "case": "RES-04",
+ "system": "B0",
+ "at": "2026-12-31T16:39:14+00:00",
+ "seconds": 4.813,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The project includes making wedding stationery.",
+    "reason": "The client directly asks for wedding stationery.",
+    "evidence": [
+     {
+      "quote": "wedding stationery?",
+      "context_before": "Could you make our ",
+      "context_after": " Invitations and match"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The wedding stationery includes invitations.",
+    "reason": "The client explicitly asks for invitations.",
+    "evidence": [
+     {
+      "quote": "Invitations",
+      "context_before": "ry? Invitations ",
+      "context_after": " and matching place "
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The wedding stationery includes matching place cards for 85 guests.",
+    "reason": "The client states the need for matching place cards for 85 guests.",
+    "evidence": [
+     {
+      "quote": "matching place cards for 85 guests.",
+      "context_before": "nd Invitations and ",
+      "context_after": " We love letterpress "
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "unclear",
+    "category": "design",
+    "modality": "required",
+    "condition": "",
+    "claim": "The printing method is letterpress.",
+    "reason": "The client expresses a preference for letterpress but also states digital printing is okay, making the final choice unclear.",
+    "evidence": [
+     {
+      "quote": "We love letterpress",
+      "context_before": "or 85 guests. ",
+      "context_after": " but digital printing "
+     }
+    ],
+    "question": {
+     "priority": "P2",
+     "text": "Do you want the stationery printed using letterpress or digital printing?"
+    }
+   },
+   {
+    "status": "unclear",
+    "category": "design",
+    "modality": "required",
+    "condition": "",
+    "claim": "The printing method is digital printing.",
+    "reason": "The client states digital printing is okay after mentioning they love letterpress, leaving the final choice unclear.",
+    "evidence": [
+     {
+      "quote": "digital printing is okay.",
+      "context_before": "letterpress but ",
+      "context_after": " A wax seal would b"
+     }
+    ],
+    "question": {
+     "priority": "P2",
+     "text": "Do you want the stationery printed using letterpress or digital printing?"
+    }
+   },
+   {
+    "status": "confirmed",
+    "category": "design",
+    "modality": "optional",
+    "condition": "",
+    "claim": "A wax seal is included as a sweet extra.",
+    "reason": "The client describes a wax seal as a sweet extra.",
+    "evidence": [
+     {
+      "quote": "A wax seal would be a sweet extra.",
+      "context_before": "digital printing is okay. ",
+      "context_after": " Envelopes should h"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "Envelopes have the addresses printed on them.",
+    "reason": "The client specifies that envelopes should have the addresses printed on them.",
+    "evidence": [
+     {
+      "quote": "Envelopes should have the addresses printed on them",
+      "context_before": "be a sweet extra. ",
+      "context_after": ", we'll send you a lis"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "content",
+    "modality": "required",
+    "condition": "",
+    "claim": "The client sends a list of addresses for the envelopes.",
+    "reason": "The client states they will send a list of addresses.",
+    "evidence": [
+     {
+      "quote": "we'll send you a list.",
+      "context_before": "ed on them, ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "timeline",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "There is a target delivery date or wedding date.",
+    "reason": "Without a deadline, it is impossible to schedule production and delivery.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What is the target delivery date or when is the wedding?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "content",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The wording and text content for the invitations and place cards are provided.",
+    "reason": "The specific text to be printed on the stationery is required to execute the design.",
+    "evidence": [],
+    "question": {
+     "priority": "P1",
+     "text": "What exact wording and text do you want on the invitations and place cards?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\": [{\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The project includes making wedding stationery.\", \"reason\": \"The client directly asks for wedding stationery.\", \"evidence\": [{\"quote\": \"wedding stationery?\", \"context_before\": \"Could you make our \", \"context_after\": \" Invitations and match\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The wedding stationery includes invitations.\", \"reason\": \"The client explicitly asks for invitations.\", \"evidence\": [{\"quote\": \"Invitations\", \"context_before\": \"ry? Invitations \", \"context_after\": \" and matching place \"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The wedding stationery includes matching place cards for 85 guests.\", \"reason\": \"The client states the need for matching place cards for 85 guests.\", \"evidence\": [{\"quote\": \"matching place cards for 85 guests.\", \"context_before\": \"nd Invitations and \", \"context_after\": \" We love letterpress \"}], \"question\": null}, {\"status\": \"unclear\", \"category\": \"design\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The printing method is letterpress.\", \"reason\": \"The client expresses a preference for letterpress but also states digital printing is okay, making the final choice unclear.\", \"evidence\": [{\"quote\": \"We love letterpress\", \"context_before\": \"or 85 guests. \", \"context_after\": \" but digital printing \"}], \"question\": {\"priority\": \"P2\", \"text\": \"Do you want the stationery printed using letterpress or digital printing?\"}}, {\"status\": \"unclear\", \"category\": \"design\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The printing method is digital printing.\", \"reason\": \"The client states digital printing is okay after mentioning they love letterpress, leaving the final choice unclear.\", \"evidence\": [{\"quote\": \"digital printing is okay.\", \"context_before\": \"letterpress but \", \"context_after\": \" A wax seal would b\"}], \"question\": {\"priority\": \"P2\", \"text\": \"Do you want the stationery printed using letterpress or digital printing?\"}}, {\"status\": \"confirmed\", \"category\": \"design\", \"modality\": \"optional\", \"condition\": \"\", \"claim\": \"A wax seal is included as a sweet extra.\", \"reason\": \"The client describes a wax seal as a sweet extra.\", \"evidence\": [{\"quote\": \"A wax seal would be a sweet extra.\", \"context_before\": \"digital printing is okay. \", \"context_after\": \" Envelopes should h\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"functional\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"Envelopes have the addresses printed on them.\", \"reason\": \"The client specifies that envelopes should have the addresses printed on them.\", \"evidence\": [{\"quote\": \"Envelopes should have the addresses printed on them\", \"context_before\": \"be a sweet extra. \", \"context_after\": \", we'll send you a lis\"}], \"question\": null}, {\"status\": \"confirmed\", \"category\": \"content\", \"modality\": \"required\", \"condition\": \"\", \"claim\": \"The client sends a list of addresses for the envelopes.\", \"reason\": \"The client states they will send a list of addresses.\", \"evidence\": [{\"quote\": \"we'll send you a list.\", \"context_before\": \"ed on them, \", \"context_after\": \"\"}], \"question\": null}, {\"status\": \"missing\", \"category\": \"timeline\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"There is a target delivery date or wedding date.\", \"reason\": \"Without a deadline, it is impossible to schedule production and delivery.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What is the target delivery date or when is the wedding?\"}}, {\"status\": \"missing\", \"category\": \"content\", \"modality\": \"undetermined\", \"condition\": \"\", \"claim\": \"The wording and text content for the invitations and place cards are provided.\", \"reason\": \"The specific text to be printed on the stationery is required to execute the design.\", \"evidence\": [], \"question\": {\"priority\": \"P1\", \"text\": \"What exact wording and text do you want on the invitations and place cards?\"}}]}",
+   "error": null,
+   "seconds": 4.813
+  }
+ ]
+}

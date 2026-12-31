@@ -1,0 +1,234 @@
+{
+ "case": "RES-13",
+ "system": "F1",
+ "at": "2026-12-31T16:41:46+00:00",
+ "seconds": 9.187,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "Our website is slow and a bit of a mess. Customers complain. Can you sort it out properly this time? The last person made it worse. Ideally it just works.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The website is slow and a bit of a mess.",
+    "reason": "The client states this plainly as the current state of their website.",
+    "evidence": [
+     {
+      "quote": "Our website is slow and a bit of a mess.",
+      "start": 0,
+      "end": 40
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "context",
+    "claim": "Customers complain.",
+    "reason": "The client explicitly states that customers are complaining.",
+    "evidence": [
+     {
+      "quote": "Customers complain.",
+      "start": 41,
+      "end": 60
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "The website needs to be sorted out properly.",
+    "reason": "The phrase 'sort it out properly' is subjective and vague.",
+    "evidence": [
+     {
+      "quote": "Can you sort it out properly this time?",
+      "start": 61,
+      "end": 100
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "context",
+    "claim": "The last person made the website worse.",
+    "reason": "The client states as a fact that the previous person worsened the site.",
+    "evidence": [
+     {
+      "quote": "The last person made it worse.",
+      "start": 101,
+      "end": 131
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "other",
+    "claim": "Ideally the website just works.",
+    "reason": "'Just works' is a subjective wish and vague.",
+    "evidence": [
+     {
+      "quote": "Ideally it just works.",
+      "start": 132,
+      "end": 154
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-006",
+    "category": "technical",
+    "claim": "Which platform or technology stack the website is built on",
+    "reason": "Without knowing the underlying technology, the feasibility and scope cannot be determined.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-007",
+    "category": "budget",
+    "claim": "The budget for the project",
+    "reason": "Without a budget, it is impossible to know the extent of work expected to fix the site.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "timeline",
+    "claim": "The deadline or target timeline for completion",
+    "reason": "Without a timeline, resource planning and agreement on completion are blocked.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What specific improvements or fixes are required to sort out the website?",
+    "requirement_ids": [
+     "REQ-003"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "What platform, CMS, or technology stack is your website currently built on?",
+    "requirement_ids": [
+     "REQ-006"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "What is your budget range for fixing the website?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "By when do you need these fixes completed?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   },
+   {
+    "id": "Q-005",
+    "priority": "P3",
+    "question": "What specific performance or functional criteria define 'just works' for you?",
+    "requirement_ids": [
+     "REQ-005"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The website is slow and a bit of a mess.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "Customers complain.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The last person made the website worse.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: The website needs to be sorted out properly.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Unclear: Ideally the website just works.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "Not decided: Which platform or technology stack the website is built on",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    },
+    {
+     "text": "Not decided: The budget for the project",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: The deadline or target timeline for completion",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": []
+  }
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\":[{\"status\":\"confirmed\",\"category\":\"context\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The website is slow and a bit of a mess.\",\"reason\":\"The client states this plainly as the current state of their website.\",\"evidence\":[{\"quote\":\"Our website is slow and a bit of a mess.\",\"context_before\":\"\",\"context_after\":\" Customers complain. Can you\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"context\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Customers complain.\",\"reason\":\"The client explicitly states that customers are complaining.\",\"evidence\":[{\"quote\":\"Customers complain.\",\"context_before\":\"slow and a bit of a mess. \",\"context_after\":\" Can you sort it out properl\"}],\"question\":null},{\"status\":\"unclear\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The website needs to be sorted out properly.\",\"reason\":\"The phrase 'sort it out properly' is subjective and vague.\",\"evidence\":[{\"quote\":\"Can you sort it out properly this time?\",\"context_before\":\"Customers complain. \",\"context_after\":\" The last person made it wo\"}],\"question\":{\"priority\":\"P1\",\"text\":\"What specific improvements or fixes are required to sort out the website?\"}},{\"status\":\"confirmed\",\"category\":\"context\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The last person made the website worse.\",\"reason\":\"The client states as a fact that the previous person worsened the site.\",\"evidence\":[{\"quote\":\"The last person made it worse.\",\"context_before\":\"sort it out properly this time? \",\"context_after\":\" Ideally it just works.\"}],\"question\":null},{\"status\":\"unclear\",\"category\":\"other\",\"modality\":\"optional\",\"condition\":\"\",\"claim\":\"Ideally the website just works.\",\"reason\":\"'Just works' is a subjective wish and vague.\",\"evidence\":[{\"quote\":\"Ideally it just works.\",\"context_before\":\"last person made it worse. \",\"context_after\":\"\"}], \"question\":{\"priority\":\"P3\",\"text\":\"What specific performance or functional criteria define 'just works' for you?\"}},{\"status\":\"missing\",\"category\":\"technical\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"Which platform or technology stack the website is built on\",\"reason\":\"Without knowing the underlying technology, the feasibility and scope cannot be determined.\",\"evidence\":[],\"question\":{\"priority\":\"P1\",\"text\":\"What platform, CMS, or technology stack is your website currently built on?\"}},{\"status\":\"missing\",\"category\":\"budget\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"The budget for the project\",\"reason\":\"Without a budget, it is impossible to know the extent of work expected to fix the site.\",\"evidence\":[],\"question\":{\"priority\":\"P2\",\"text\":\"What is your budget range for fixing the website?\"}},{\"status\":\"missing\",\"category\":\"timeline\",\"modality\":\"undetermined\",\"condition\":\"\",\"claim\":\"The deadline or target timeline for completion\",\"reason\":\"Without a timeline, resource planning and agreement on completion are blocked.\",\"evidence\":[],\"question\":{\"priority\":\"P2\",\"text\":\"By when do you need these fixes completed?\"}}]}",
+   "error": null,
+   "seconds": 2.922
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client explicitly states that the website is slow and messy.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client confirms that customers are complaining.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"unclear\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"Sorting it out properly is a subjective goal without specific deliverables.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What specific improvements or fixes are required to sort out the website?\"\n      }\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client mentions that the previous person made the website worse.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"unclear\",\n      \"modality\": \"optional\",\n      \"conflicts_with\": [],\n      \"reason\": \"Wanting the site to just work is an informal wish rather than a clear requirement.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P3\",\n        \"text\": \"What specific performance or functional criteria define 'just works' for you?\"\n      }\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The technology stack is not mentioned in the request and is necessary to plan the work.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What platform, CMS, or technology stack is your website currently built on?\"\n      }\n    },\n    {\n      \"id\": \"REQ-007\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The budget is not mentioned in the request and is important for scoping.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What is your budget range for fixing the website?\"\n      }\n    },\n    {\n      \"id\": \"REQ-008\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"No timeline or deadline is provided in the request.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"By when do you need these fixes completed?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 6.25
+  }
+ ]
+}

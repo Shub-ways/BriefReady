@@ -1,0 +1,124 @@
+{
+ "case": "RES-11",
+ "system": "B0",
+ "at": "2026-12-31T16:41:12+00:00",
+ "seconds": 4.75,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The project includes writing twelve monthly blog posts for a bike shop.",
+    "reason": "The client plainly asks for twelve monthly blog posts to be written.",
+    "evidence": [
+     {
+      "quote": "Please write twelve monthly blog posts for our bike shop.",
+      "context_before": "",
+      "context_after": " Each should be 800 to 1"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "unclear",
+    "category": "content",
+    "modality": "required",
+    "condition": "",
+    "claim": "Each blog post should be 800 to 1,000 words.",
+    "reason": "The client states a length of 800 to 1,000 words here, but directly contradicts it afterwards by stating nothing over 300 words.",
+    "evidence": [
+     {
+      "quote": "Each should be 800 to 1,000 words.",
+      "context_before": "for our bike shop. ",
+      "context_after": " Our readers have no pat"
+     }
+    ],
+    "question": {
+     "priority": "P1",
+     "text": "What is the exact target word count for each blog post, given the contradiction between 800-1,000 words and under 300 words?"
+    }
+   },
+   {
+    "status": "unclear",
+    "category": "content",
+    "modality": "required",
+    "condition": "",
+    "claim": "Nothing should be over 300 words.",
+    "reason": "The client states this word limit, but it directly contradicts the earlier instruction for 800 to 1,000 words.",
+    "evidence": [
+     {
+      "quote": "nothing over 300 words.",
+      "context_before": "no patience, so ",
+      "context_after": " Topics: repairs, route"
+     }
+    ],
+    "question": {
+     "priority": "P1",
+     "text": "What is the exact target word count for each blog post, given the contradiction between 800-1,000 words and under 300 words?"
+    }
+   },
+   {
+    "status": "confirmed",
+    "category": "content",
+    "modality": "required",
+    "condition": "",
+    "claim": "Topics include repairs, routes, and safety.",
+    "reason": "The client explicitly lists the required topics for the blog posts.",
+    "evidence": [
+     {
+      "quote": "Topics: repairs, routes, safety.",
+      "context_before": "no over 300 words. ",
+      "context_after": " Never mention compet"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "legal",
+    "modality": "excluded",
+    "condition": "",
+    "claim": "Competitors are never mentioned by name.",
+    "reason": "The client explicitly instructs never to mention competitors by name.",
+    "evidence": [
+     {
+      "quote": "Never mention competitors by name.",
+      "context_before": "epairs, routes, safety. ",
+      "context_after": " We'd want to approve e"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "support",
+    "modality": "required",
+    "condition": "",
+    "claim": "Each post is approved before it goes live.",
+    "reason": "The client plainly states their requirement to approve each post before publication.",
+    "evidence": [
+     {
+      "quote": "We'd want to approve each post before it goes live.",
+      "context_before": "competitors by name. ",
+      "context_after": ""
+     }
+    ],
+    "question": null
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\"candidates\":[{\"status\":\"confirmed\",\"category\":\"functional\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"The project includes writing twelve monthly blog posts for a bike shop.\",\"reason\":\"The client plainly asks for twelve monthly blog posts to be written.\",\"evidence\":[{\"quote\":\"Please write twelve monthly blog posts for our bike shop.\",\"context_before\":\"\",\"context_after\":\" Each should be 800 to 1\"}],\"question\":null},{\"status\":\"unclear\",\"category\":\"content\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Each blog post should be 800 to 1,000 words.\",\"reason\":\"The client states a length of 800 to 1,000 words here, but directly contradicts it afterwards by stating nothing over 300 words.\",\"evidence\":[{\"quote\":\"Each should be 800 to 1,000 words.\",\"context_before\":\"for our bike shop. \",\"context_after\":\" Our readers have no pat\"}],\"question\":{\"priority\":\"P1\",\"text\":\"What is the exact target word count for each blog post, given the contradiction between 800-1,000 words and under 300 words?\"}},{\"status\":\"unclear\",\"category\":\"content\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Nothing should be over 300 words.\",\"reason\":\"The client states this word limit, but it directly contradicts the earlier instruction for 800 to 1,000 words.\",\"evidence\":[{\"quote\":\"nothing over 300 words.\",\"context_before\":\"no patience, so \",\"context_after\":\" Topics: repairs, route\"}],\"question\":{\"priority\":\"P1\",\"text\":\"What is the exact target word count for each blog post, given the contradiction between 800-1,000 words and under 300 words?\"}},{\"status\":\"confirmed\",\"category\":\"content\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Topics include repairs, routes, and safety.\",\"reason\":\"The client explicitly lists the required topics for the blog posts.\",\"evidence\":[{\"quote\":\"Topics: repairs, routes, safety.\",\"context_before\":\"no over 300 words. \",\"context_after\":\" Never mention compet\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"legal\",\"modality\":\"excluded\",\"condition\":\"\",\"claim\":\"Competitors are never mentioned by name.\",\"reason\":\"The client explicitly instructs never to mention competitors by name.\",\"evidence\":[{\"quote\":\"Never mention competitors by name.\",\"context_before\":\"epairs, routes, safety. \",\"context_after\":\" We'd want to approve e\"}],\"question\":null},{\"status\":\"confirmed\",\"category\":\"support\",\"modality\":\"required\",\"condition\":\"\",\"claim\":\"Each post is approved before it goes live.\",\"reason\":\"The client plainly states their requirement to approve each post before publication.\",\"evidence\":[{\"quote\":\"We'd want to approve each post before it goes live.\",\"context_before\":\"competitors by name. \",\"context_after\":\"\"}],\"question\":null}]}",
+   "error": null,
+   "seconds": 4.75
+  }
+ ]
+}
