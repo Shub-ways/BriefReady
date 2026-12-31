@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.contracts import MAX_ORIGINAL_TEXT_LENGTH, AnalysisRequest, AnalysisResponse, ErrorCode
 from app.errors import ERRORS, install_error_handlers
-from app.main import app
+from app.main import VERSION, app
 
 client = TestClient(app)
 
@@ -17,12 +17,12 @@ def test_health():
     assert response.json() == {
         "status": "ok",
         "service": "briefready-api",
-        "version": "0.1.0",
+        "version": VERSION,
     }
 
 
-def test_analysis_is_not_exposed_before_it_exists():
-    response = client.post("/api/analyses", json={"original_text": "Build a site"})
+def test_unknown_path_uses_the_envelope():
+    response = client.get("/api/nope")
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "NOT_FOUND"
 

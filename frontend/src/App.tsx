@@ -45,7 +45,7 @@ export function App() {
       >
         Check again
       </button>
-      <p className="note">Request analysis is not built yet.</p>
+      <p className="note">The analysis screen is not built yet. The API is ready at /api/analyze.</p>
     </main>
   );
 }

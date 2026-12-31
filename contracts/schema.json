@@ -68,6 +68,7 @@
           "type": "string"
         },
         "state": {
+          "description": "'complete' means every step ran and no issue was recorded. It does not mean that every requirement in the original text was found.",
           "enum": [
             "complete",
             "partial"
@@ -163,7 +164,6 @@
           "type": "string"
         },
         "requirement_ids": {
-          "description": "Confirmed records only",
           "items": {
             "pattern": "^REQ-[0-9]{3}$",
             "type": "string"
@@ -181,6 +181,8 @@
     },
     "Category": {
       "enum": [
+        "objective",
+        "context",
         "functional",
         "design",
         "content",
@@ -266,6 +268,7 @@
     },
     "ConfirmedRequirement": {
       "additionalProperties": false,
+      "description": "The quotes are verified. The interpretation passed an AI review, which can be wrong.",
       "properties": {
         "id": {
           "pattern": "^REQ-[0-9]{3}$",
@@ -329,6 +332,7 @@
     },
     "DeliverablesChecklist": {
       "additionalProperties": false,
+      "description": "Covers every record for which is_deliverable() is true.",
       "properties": {
         "items": {
           "items": {
@@ -348,7 +352,11 @@
       "enum": [
         "INPUT_EMPTY",
         "INPUT_TOO_LONG",
+        "REQUEST_TOO_LARGE",
         "INVALID_REQUEST",
+        "NO_REQUIREMENTS_FOUND",
+        "RATE_LIMITED",
+        "SERVER_BUSY",
         "NOT_FOUND",
         "METHOD_NOT_ALLOWED",
         "PROVIDER_NOT_CONFIGURED",
@@ -448,6 +456,9 @@
     "IssueCode": {
       "enum": [
         "stage_failed",
+        "candidate_rejected",
+        "claim_rejected",
+        "not_reviewed",
         "output_truncated",
         "evidence_rejected",
         "reference_rejected"
@@ -507,17 +518,49 @@
     },
     "Priority": {
       "enum": [
-        "high",
-        "medium",
-        "low"
+        "P1",
+        "P2",
+        "P3"
       ],
       "title": "Priority",
       "type": "string"
     },
     "ProjectBrief": {
       "additionalProperties": false,
+      "description": "Every requirement record appears exactly once, in the section brief_section() names.",
       "properties": {
-        "statements": {
+        "objective": {
+          "items": {
+            "$ref": "#/$defs/BriefStatement"
+          },
+          "type": "array"
+        },
+        "confirmed_requirements": {
+          "items": {
+            "$ref": "#/$defs/BriefStatement"
+          },
+          "type": "array"
+        },
+        "exclusions": {
+          "items": {
+            "$ref": "#/$defs/BriefStatement"
+          },
+          "type": "array"
+        },
+        "conditional": {
+          "items": {
+            "$ref": "#/$defs/BriefStatement"
+          },
+          "type": "array"
+        },
+        "optional": {
+          "items": {
+            "$ref": "#/$defs/BriefStatement"
+          },
+          "type": "array"
+        },
+        "open_decisions": {
+          "description": "Unclear and missing records",
           "items": {
             "$ref": "#/$defs/BriefStatement"
           },
@@ -525,7 +568,12 @@
         }
       },
       "required": [
-        "statements"
+        "objective",
+        "confirmed_requirements",
+        "exclusions",
+        "conditional",
+        "optional",
+        "open_decisions"
       ],
       "title": "ProjectBrief",
       "type": "object"

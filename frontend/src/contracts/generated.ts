@@ -6,18 +6,39 @@
  */
 
 export type AnalysisStage = "extraction" | "review" | "validation";
-export type IssueCode = "stage_failed" | "output_truncated" | "evidence_rejected" | "reference_rejected";
+export type IssueCode =
+  | "stage_failed"
+  | "candidate_rejected"
+  | "claim_rejected"
+  | "not_reviewed"
+  | "output_truncated"
+  | "evidence_rejected"
+  | "reference_rejected";
 export type Category =
-  "functional" | "design" | "content" | "technical" | "timeline" | "budget" | "legal" | "support" | "other";
+  | "objective"
+  | "context"
+  | "functional"
+  | "design"
+  | "content"
+  | "technical"
+  | "timeline"
+  | "budget"
+  | "legal"
+  | "support"
+  | "other";
 export type Modality = "required" | "excluded" | "conditional" | "optional" | "undetermined";
-export type Priority = "high" | "medium" | "low";
+export type Priority = "P1" | "P2" | "P3";
 /**
  * Stable codes: clients branch on these, never on the message.
  */
 export type ErrorCode =
   | "INPUT_EMPTY"
   | "INPUT_TOO_LONG"
+  | "REQUEST_TOO_LARGE"
   | "INVALID_REQUEST"
+  | "NO_REQUIREMENTS_FOUND"
+  | "RATE_LIMITED"
+  | "SERVER_BUSY"
   | "NOT_FOUND"
   | "METHOD_NOT_ALLOWED"
   | "PROVIDER_NOT_CONFIGURED"
@@ -45,6 +66,9 @@ export interface AnalysisRequest {
  */
 export interface AnalysisResponse {
   original_text: string;
+  /**
+   * 'complete' means every step ran and no issue was recorded. It does not mean that every requirement in the original text was found.
+   */
   state: "complete" | "partial";
   /**
    * Empty if and only if state is 'complete'
@@ -69,6 +93,9 @@ export interface AnalysisIssue {
   code: IssueCode;
   message: string;
 }
+/**
+ * The quotes are verified. The interpretation passed an AI review, which can be wrong.
+ */
 export interface ConfirmedRequirement {
   id: string;
   category: Category;
@@ -147,16 +174,27 @@ export interface ClarificationQuestion {
    */
   requirement_ids: [string, ...string[]];
 }
+/**
+ * Every requirement record appears exactly once, in the section brief_section() names.
+ */
 export interface ProjectBrief {
-  statements: BriefStatement[];
+  objective: BriefStatement[];
+  confirmed_requirements: BriefStatement[];
+  exclusions: BriefStatement[];
+  conditional: BriefStatement[];
+  optional: BriefStatement[];
+  /**
+   * Unclear and missing records
+   */
+  open_decisions: BriefStatement[];
 }
 export interface BriefStatement {
   text: string;
-  /**
-   * Confirmed records only
-   */
   requirement_ids: [string, ...string[]];
 }
+/**
+ * Covers every record for which is_deliverable() is true.
+ */
 export interface DeliverablesChecklist {
   items: ChecklistItem[];
 }

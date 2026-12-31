@@ -46,12 +46,24 @@ def payload() -> dict:
             "questions": [
                 {
                     "id": "Q-001",
-                    "priority": "high",
+                    "priority": "P1",
                     "question": "What is the deadline?",
                     "requirement_ids": ["REQ-003", "REQ-004"],
                 }
             ],
-            "brief": {"statements": [{"text": "A shop.", "requirement_ids": ["REQ-001"]}]},
+            "brief": {
+                "objective": [],
+                "confirmed_requirements": [
+                    {"text": "A shop.", "requirement_ids": ["REQ-001"]}
+                ],
+                "exclusions": [{"text": "No blog.", "requirement_ids": ["REQ-002"]}],
+                "conditional": [],
+                "optional": [],
+                "open_decisions": [
+                    {"text": "Modern.", "requirement_ids": ["REQ-003"]},
+                    {"text": "Deadline.", "requirement_ids": ["REQ-004"]},
+                ],
+            },
             "checklist": {
                 "items": [
                     {
@@ -64,6 +76,10 @@ def payload() -> dict:
             },
         }
     )
+
+
+def move_in_brief(payload: dict, source: str, target: str) -> None:
+    payload["brief"][target].append(payload["brief"][source].pop(0))
 
 
 def assert_invalid(payload: dict, match: str) -> None:
@@ -134,6 +150,7 @@ def test_conditional_needs_a_condition(payload):
     assert_invalid(payload, "condition must be set")
     payload["requirements"][0]["condition"] = "If the budget allows"
     payload["checklist"]["items"][0]["modality"] = "conditional"
+    move_in_brief(payload, "confirmed_requirements", "conditional")
     AnalysisResponse.model_validate(payload)
 
 
@@ -153,10 +170,34 @@ def test_questions_reference_unresolved_records(payload, bad_id):
     assert_invalid(payload, "ineligible")
 
 
-@pytest.mark.parametrize("bad_id", ["REQ-003", "REQ-004", "REQ-999"])
-def test_brief_references_confirmed_records(payload, bad_id):
-    payload["brief"]["statements"][0]["requirement_ids"] = [bad_id]
-    assert_invalid(payload, "ineligible")
+@pytest.mark.parametrize("bad_id", ["REQ-002", "REQ-003", "REQ-004", "REQ-999"])
+def test_brief_sections_hold_only_their_own_records(payload, bad_id):
+    payload["brief"]["confirmed_requirements"][0]["requirement_ids"] = [bad_id]
+    assert_invalid(payload, "'confirmed_requirements' does not match")
+
+
+@pytest.mark.parametrize("section", ["confirmed_requirements", "exclusions", "open_decisions"])
+def test_brief_cannot_omit_a_record(payload, section):
+    payload["brief"][section].pop()
+    assert_invalid(payload, f"'{section}' does not match")
+
+
+def test_brief_cannot_repeat_a_record(payload):
+    payload["brief"]["exclusions"] *= 2
+    assert_invalid(payload, "'exclusions' does not match")
+
+
+def test_checklist_cannot_omit_a_deliverable(payload):
+    payload["checklist"]["items"] = []
+    assert_invalid(payload, "checklist does not match")
+
+
+@pytest.mark.parametrize("category", ["context", "timeline", "budget"])
+def test_non_work_categories_are_not_deliverables(payload, category):
+    payload["requirements"][0]["category"] = category
+    assert_invalid(payload, "checklist does not match")
+    payload["checklist"]["items"] = []
+    AnalysisResponse.model_validate(payload)
 
 
 @pytest.mark.parametrize("bad_id", ["REQ-003", "REQ-004", "REQ-999"])
@@ -182,6 +223,7 @@ def test_checklist_cannot_present_non_mandatory_items_as_required(
     payload["requirements"][0] |= {"modality": modality, "condition": condition}
     assert_invalid(payload, "modality differs")
     payload["checklist"]["items"][0]["modality"] = modality
+    move_in_brief(payload, "confirmed_requirements", modality)
     AnalysisResponse.model_validate(payload)
 
 
@@ -217,8 +259,8 @@ def test_result_without_requirements_is_rejected(payload, state):
         "issues": [issue] if state == "partial" else [],
         "requirements": [],
         "questions": [],
-        "brief": {"statements": []},
-        "checklist": {"items": []},
+        "brief": None if state == "partial" else payload["brief"],
+        "checklist": None if state == "partial" else payload["checklist"],
     }
     assert_invalid(payload, "at least 1 item")
 

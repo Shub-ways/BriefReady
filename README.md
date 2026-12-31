@@ -8,14 +8,29 @@ Team ScopeProof's solo entry for the MeetAndHack Hackathon final round.
 
 ## Status
 
-This is the foundation only. **Request analysis is not built yet**, and no
-endpoint pretends otherwise.
+The analysis API works. **The screen for using it is not built yet**: the web page only
+shows whether the backend is connected.
 
 | Part | State |
 | --- | --- |
 | `GET /api/health` and a page that shows the connection | Working |
-| Typed data contracts with validation rules | Working, tested |
-| AI extraction and review, brief and checklist UI | Not started |
+| `POST /api/analyze`: extraction, quote checks, AI review, brief, checklist | Working, tested |
+| Analysis screen, checklist editing, copy and export | Not started |
+
+The AI can misread a request or miss a requirement. BriefReady checks that every quote is
+real and runs a second AI review, but it cannot detect omissions. A person should compare
+the result with the original request before relying on it.
+
+## Set up the AI provider
+
+1. Create a key at https://aistudio.google.com/apikey.
+2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Git ignores `.env`.
+
+The other settings are optional and explained in that file. Without a key the app still
+starts, and analysis returns `PROVIDER_NOT_CONFIGURED`.
+
+Client text is sent to Google. On the free tier, Google states that content is used to
+improve its products, so do not submit confidential requests.
 
 ## Run with Docker
 
@@ -48,8 +63,14 @@ npm run dev
 
 Open http://localhost:5173. Interactive API docs are at http://127.0.0.1:8000/docs.
 
-No API key is needed yet. `.env.example` lists the variables reserved for the AI
-provider. Keys belong only in the git-ignored `.env`, never in frontend code.
+## Try an analysis
+
+With either setup running (use port 5173 without Docker):
+
+```powershell
+$body = @{ original_text = "We need a booking page for our yoga studio. No online payments." } | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:8080/api/analyze -Method Post -ContentType "application/json; charset=utf-8" -Body $body | ConvertTo-Json -Depth 8
+```
 
 ## Test
 
@@ -60,6 +81,14 @@ cd backend
 cd ..\frontend
 npm test
 npm run build      # type-checks, then builds
+```
+
+These tests are offline and use scripted AI responses. To call the real Gemini API with
+five made-up requests (up to 10 AI calls from your quota), opt in and read the output:
+
+```powershell
+cd backend
+.venv\Scripts\python -m pytest -m live -s
 ```
 
 ## Change a contract
@@ -87,6 +116,7 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 
 ## Documentation
 
+- [Architecture and decision rules](docs/ARCHITECTURE.md)
 - [Data contracts](docs/CONTRACTS.md)
 - [Validation record](docs/VALIDATION.md)
 - [AI assistance and dependencies](docs/DISCLOSURE.md)

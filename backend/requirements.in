@@ -1,3 +1,6 @@
 fastapi
+google-genai
+httpx2
 pydantic
+pydantic-settings
 uvicorn

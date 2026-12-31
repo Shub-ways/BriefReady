@@ -22,12 +22,16 @@ MAX_ORIGINAL_TEXT_LENGTH = 20_000  # Unicode code points
 _INVISIBLE_CATEGORIES = {"Zs", "Zl", "Zp", "Cc", "Cf"}
 
 
+def is_blank(value: str) -> bool:
+    return all(unicodedata.category(char) in _INVISIBLE_CATEGORIES for char in value)
+
+
 def _check_text(value: str) -> str:
     # Checks only. The value is never stripped or normalised.
     if any("\ud800" <= char <= "\udfff" for char in value):
         # JSON can smuggle in lone surrogates, which cannot be encoded as UTF-8.
         raise PydanticCustomError("invalid_unicode", "Text must be valid Unicode")
-    if all(unicodedata.category(char) in _INVISIBLE_CATEGORIES for char in value):
+    if is_blank(value):
         raise PydanticCustomError("blank_text", "Text must contain visible characters")
     return value
 
@@ -74,6 +78,8 @@ class AnalysisRequest(Contract):
 
 
 class Category(StrEnum):
+    OBJECTIVE = "objective"  # why the client wants the project
+    CONTEXT = "context"  # background facts, not work to be done
     FUNCTIONAL = "functional"
     DESIGN = "design"
     CONTENT = "content"
@@ -83,6 +89,12 @@ class Category(StrEnum):
     LEGAL = "legal"
     SUPPORT = "support"
     OTHER = "other"
+
+
+# Confirmed records in these categories inform the project but are not deliverables.
+NON_DELIVERABLE_CATEGORIES = frozenset(
+    {Category.OBJECTIVE, Category.CONTEXT, Category.TIMELINE, Category.BUDGET}
+)
 
 
 class Modality(StrEnum):
@@ -134,6 +146,8 @@ class _EvidencedRequirement(_RequirementBase):
 
 
 class ConfirmedRequirement(_EvidencedRequirement):
+    """The quotes are verified. The interpretation passed an AI review, which can be wrong."""
+
     status: Literal["confirmed"]
     modality: Literal[
         Modality.REQUIRED, Modality.EXCLUDED, Modality.CONDITIONAL, Modality.OPTIONAL
@@ -162,9 +176,9 @@ Requirement = Annotated[
 
 
 class Priority(StrEnum):
-    HIGH = "high"
-    MEDIUM = "medium"
-    LOW = "low"
+    P1 = "P1"  # blocks scope or feasibility
+    P2 = "P2"  # affects implementation or acceptance
+    P3 = "P3"  # preference or refinement
 
 
 class ClarificationQuestion(Contract):
@@ -178,11 +192,40 @@ class ClarificationQuestion(Contract):
 
 class BriefStatement(Contract):
     text: NonBlankText
-    requirement_ids: Annotated[RequirementIds, Field(description="Confirmed records only")]
+    requirement_ids: RequirementIds
 
 
 class ProjectBrief(Contract):
-    statements: list[BriefStatement]
+    """Every requirement record appears exactly once, in the section brief_section() names."""
+
+    objective: list[BriefStatement]
+    confirmed_requirements: list[BriefStatement]
+    exclusions: list[BriefStatement]
+    conditional: list[BriefStatement]
+    optional: list[BriefStatement]
+    open_decisions: Annotated[
+        list[BriefStatement], Field(description="Unclear and missing records")
+    ]
+
+
+def brief_section(record: Requirement) -> str:
+    if record.status != "confirmed":
+        return "open_decisions"
+    if record.modality == Modality.EXCLUDED:
+        return "exclusions"
+    if record.modality in (Modality.CONDITIONAL, Modality.OPTIONAL):
+        return record.modality.value
+    if record.category == Category.OBJECTIVE:
+        return "objective"
+    return "confirmed_requirements"
+
+
+def is_deliverable(record: Requirement) -> bool:
+    return (
+        record.status == "confirmed"
+        and record.modality != Modality.EXCLUDED
+        and record.category not in NON_DELIVERABLE_CATEGORIES
+    )
 
 
 class ChecklistItem(Contract):
@@ -198,6 +241,8 @@ class ChecklistItem(Contract):
 
 
 class DeliverablesChecklist(Contract):
+    """Covers every record for which is_deliverable() is true."""
+
     items: list[ChecklistItem]
 
 
@@ -212,6 +257,9 @@ class AnalysisStage(StrEnum):
 
 class IssueCode(StrEnum):
     STAGE_FAILED = "stage_failed"
+    CANDIDATE_REJECTED = "candidate_rejected"
+    CLAIM_REJECTED = "claim_rejected"
+    NOT_REVIEWED = "not_reviewed"
     OUTPUT_TRUNCATED = "output_truncated"
     EVIDENCE_REJECTED = "evidence_rejected"
     REFERENCE_REJECTED = "reference_rejected"
@@ -227,7 +275,13 @@ class AnalysisResponse(Contract):
     """A usable result. If nothing usable was produced, return ErrorResponse instead."""
 
     original_text: OriginalText
-    state: Literal["complete", "partial"]
+    state: Annotated[
+        Literal["complete", "partial"],
+        Field(
+            description="'complete' means every step ran and no issue was recorded. It does "
+            "not mean that every requirement in the original text was found."
+        ),
+    ]
     issues: Annotated[
         list[AnalysisIssue], Field(description="Empty if and only if state is 'complete'")
     ]
@@ -263,18 +317,34 @@ class AnalysisResponse(Contract):
         _require_unique("question", (q.id for q in self.questions))
         _require_unique("checklist item", (i.id for i in checklist_items))
 
+        by_id = {r.id: r for r in self.requirements}
         confirmed = {r.id for r in self.requirements if r.status == "confirmed"}
         unresolved = {r.id for r in self.requirements if r.status != "confirmed"}
-        modality = {r.id: r.modality for r in self.requirements}
 
         for question in self.questions:
             _require_subset(question.id, question.requirement_ids, unresolved)
-        for statement in self.brief.statements if self.brief else []:
-            _require_subset("brief statement", statement.requirement_ids, confirmed)
         for item in checklist_items:
             _require_subset(item.id, item.requirement_ids, confirmed)
-            if any(modality[id_] != item.modality for id_ in item.requirement_ids):
+            if any(by_id[id_].modality != item.modality for id_ in item.requirement_ids):
                 raise ValueError(f"{item.id}: modality differs from a referenced record")
+        return self
+
+    @model_validator(mode="after")
+    def _nothing_is_omitted(self) -> Self:
+        if self.brief is not None:
+            for section in ProjectBrief.model_fields:
+                listed = [
+                    id_
+                    for statement in getattr(self.brief, section)
+                    for id_ in statement.requirement_ids
+                ]
+                expected = [r.id for r in self.requirements if brief_section(r) == section]
+                if sorted(listed) != sorted(expected):
+                    raise ValueError(f"brief section '{section}' does not match the records")
+        if self.checklist is not None:
+            covered = {id_ for item in self.checklist.items for id_ in item.requirement_ids}
+            if covered != {r.id for r in self.requirements if is_deliverable(r)}:
+                raise ValueError("checklist does not match the deliverable records")
         return self
 
 
@@ -298,7 +368,11 @@ class ErrorCode(StrEnum):
 
     INPUT_EMPTY = "INPUT_EMPTY"
     INPUT_TOO_LONG = "INPUT_TOO_LONG"
+    REQUEST_TOO_LARGE = "REQUEST_TOO_LARGE"
     INVALID_REQUEST = "INVALID_REQUEST"
+    NO_REQUIREMENTS_FOUND = "NO_REQUIREMENTS_FOUND"
+    RATE_LIMITED = "RATE_LIMITED"
+    SERVER_BUSY = "SERVER_BUSY"
     NOT_FOUND = "NOT_FOUND"
     METHOD_NOT_ALLOWED = "METHOD_NOT_ALLOWED"
     PROVIDER_NOT_CONFIGURED = "PROVIDER_NOT_CONFIGURED"

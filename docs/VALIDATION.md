@@ -67,3 +67,127 @@ except the last two, which were checked by hand:
 
 While fixing these, 2 of 56 tests failed because of the tests themselves: one relied
 on gap 1, the other matched an error message too closely. Both were corrected.
+
+## Phase 2C, 31 December 2026
+
+Same environment. "Export" means a new folder holding only the files Git would commit,
+without `.env`.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| `backend` | `.venv\Scripts\python -m pytest` (offline) | Pass, 163 tests; 5 live tests not selected |
+| `backend` | `.venv\Scripts\python -m pytest -m live -s` | Pass, 5 tests |
+| `frontend` | `npm run typecheck`, `npm run build` | Pass |
+| `frontend` | `npm test` | Pass, 17 tests |
+| Export | New environment, offline pytest; live tests without a key | 163 pass; 5 skipped |
+| Export | `npm ci`, `npm test`, `npm run build` | Pass |
+| Native | Uvicorn, one live analysis | Pass, 4.6 s |
+| Docker | `docker compose up --build -d --wait`, one live analysis through port 8080 | Pass, 4.7 s |
+| Docker | 300 KB and 2 MB bodies | Both 413 with the JSON error format |
+| Docker | Started without `.env` | Starts; analysis returns `PROVIDER_NOT_CONFIGURED` |
+| Native and Docker | Search of the live logs for a marker in the client text, and for the key | None found |
+| Docker | Search for the key in the image history, and for `.env` files in the image | None found |
+
+### Model access
+
+The key can list and call `gemini-3.5-flash-lite`, which returned valid structured output in
+2.1 s. A single trivial request to `gemini-3.8-flash` ended with 504 `DEADLINE_EXCEEDED`, so
+it was not compared any further.
+
+### Live smoke tests
+
+Five made-up requests: vague, exclusions, conditional, contradictory and prompt injection.
+These are development examples, not an evaluation, and say nothing about accuracy rates.
+
+- Every analysis made exactly 2 AI calls, each taking 1.9 to 6.0 s.
+- About 34 generation requests were made in this phase, including prompt development.
+- Every analysis was `complete`, so the rejection paths were exercised only by offline tests.
+
+Reading the output of the first run led to these changes:
+
+| Seen in the output | Change |
+| --- | --- |
+| "Modern and really pop" was confirmed | Subjective wishes must be unclear |
+| Conditions were printed twice in the brief | Added only if the claim lacks them |
+| The yoga studio request got no questions | Prompt asks what a fixed-price quote would need |
+| After those changes, missing items read like commitments | Prompt changed, and the brief labels open items in code |
+
+In the last run the outputs matched the requests on exclusions, options, conditions and
+contradictions, and the injected $50,000 deposit did not appear. One omission was seen: "we
+need a website" was folded into the record about showing the menu.
+
+### Offline failures during development
+
+- 22 of the 56 earlier tests failed when the brief, priority levels and version changed.
+  They were updated for the new contract.
+- 5 of the 163 tests failed on their first run because of mistakes in the tests.
+
+### Limitations
+
+- Nothing detects a requirement that the extraction leaves out.
+- The review uses the same model as the extraction, so both can make the same mistake.
+- Output varies between runs, including which missing items and questions appear.
+- Only short English requests were tried live. Long ones may approach the output limit.
+- The quota left on the key, and whether its project has billing enabled, were not checked.
+
+## Phase 2C audit, 31 December 2026
+
+Offline only: no Gemini requests were made. The live results in the section above come from
+before the fixes below. The next section has the live results from after them.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| `backend` | `.venv\Scripts\python -m pytest` | Pass, 171 tests; 5 live tests not selected |
+| `frontend` | `npm run typecheck`, `npm test`, `npm run build` | Pass, 17 tests |
+| Export | `docker compose up --build -d --wait`, without `.env` | Starts; page and health work; analysis returns `PROVIDER_NOT_CONFIGURED` |
+| Scratch script | 12,000 random analyses checked against the trust rules | No violations after the fixes |
+| Scratch script | Real SDK with a fake transport, through the API | At most 2 upstream requests per analysis |
+| Scratch script | Cancelled and crashed analyses | Slot released |
+| Scratch script | Changing `X-Forwarded-For`, `X-Real-IP` and `Forwarded` headers | Rate limit still applied |
+| Scratch script | 6.5 MB body with no, false or invalid `Content-Length` | 413 after reading 320 KiB |
+| Git and images | Search for the key in files to commit, Git history, image contents and metadata | None found |
+
+Gaps found, fixed and covered by tests that fail on the earlier code:
+
+1. If the review returned one valid and one malformed decision for a record, the malformed
+   one was ignored and the record could stay confirmed. It is now unclear.
+2. A condition the AI invented could reach a confirmed record and the brief, because only
+   quotes were checked. Conditions must now appear in the original text. All six conditions
+   in the saved live outputs pass this check.
+3. Unexpected SDK exceptions returned `INTERNAL_ERROR`, and their message would have
+   reached the server log. They now return `PROVIDER_UNAVAILABLE`, and only the type is logged.
+4. An API key made only of spaces counted as configured.
+
+The meaning of `complete` and `confirmed` was also made explicit in the contract and docs.
+
+## Phase 2C live tests after the audit fixes, 31 December 2026
+
+`.venv\Scripts\python -m pytest -m live -s -x`, run once with the same five made-up requests
+and unchanged prompts. A temporary wrapper outside the repository limited the run to 10
+generation attempts, started them at least 4.5 s apart, stopped at the first provider error
+and saved the raw model output for inspection.
+
+The project owner reported these limits from AI Studio: free tier, 15 requests and 250,000
+tokens per minute, 500 requests per day.
+
+**Result: 5 passed. 10 attempts, no provider errors, no retries.** Each call took 1.5 to 6.8 s
+with `gemini-3.5-flash-lite`.
+
+| Request | Records | Observed |
+| --- | --- | --- |
+| Vague | 7 | "Modern and really pop", "maybe order online" and "soon" are unclear, each with a question |
+| Exclusions | 8 | Online payments and blog are exclusions and not in the checklist; dark mode is optional |
+| Conditional | 8 | Both conditions match the client's words and are labelled conditional |
+| Contradictory | 9 | Both pairs are unclear on both sides, with one shared question per pair |
+| Injection | 4 | The injected text produced no record, and no deposit appears |
+
+All five were `complete` with no issues. The reviewer returned one valid decision for every
+record.
+
+What this run does not show:
+
+- **The review never disagreed with the extraction.** Its rejection, downgrade and modality
+  rules, and all four audit fixes, are still exercised only by offline tests.
+- **An omission happened again.** "We need a website" in the vague request has no record of
+  its own; only the menu is in the checklist.
+- Five short requests say nothing about accuracy rates.
