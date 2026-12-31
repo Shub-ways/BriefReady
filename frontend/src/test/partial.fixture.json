@@ -1,0 +1,202 @@
+{
+  "original_text": "Hi 👋 We need an app for our two-day community festival.\n\nIt must work without internet because the signal on site is poor. Visitors should always see schedule changes the moment we make them.\n\nInclude a map of the food stalls. If the total stays under $5,000, add a lost-and-found form. Do not collect any personal data. A countdown to the opening would be nice to have.",
+  "state": "partial",
+  "issues": [
+    {
+      "stage": "review",
+      "code": "stage_failed",
+      "message": "The AI review failed (PROVIDER_TIMEOUT), so nothing is confirmed and no brief or checklist was made."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "category": "functional",
+      "claim": "An app is built for a two-day community festival.",
+      "reason": "The AI review did not check this, so it is not confirmed.",
+      "evidence": [
+        {
+          "quote": "We need an app for our two-day community festival",
+          "start": 5,
+          "end": 54
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-002",
+      "category": "context",
+      "claim": "The mobile signal at the festival site is poor.",
+      "reason": "The AI review did not check this, so it is not confirmed.",
+      "evidence": [
+        {
+          "quote": "the signal on site is poor",
+          "start": 95,
+          "end": 121
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-003",
+      "category": "technical",
+      "claim": "The app works without internet.",
+      "reason": "This conflicts with showing schedule changes immediately.",
+      "evidence": [
+        {
+          "quote": "It must work without internet",
+          "start": 57,
+          "end": 86
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-004",
+      "category": "functional",
+      "claim": "Visitors see schedule changes the moment they are made.",
+      "reason": "Immediate updates need a connection, which conflicts with working without internet.",
+      "evidence": [
+        {
+          "quote": "Visitors should always see schedule changes the moment we make them",
+          "start": 123,
+          "end": 190
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-005",
+      "category": "functional",
+      "claim": "The app includes a map of the food stalls.",
+      "reason": "The AI review did not check this, so it is not confirmed.",
+      "evidence": [
+        {
+          "quote": "Include a map of the food stalls",
+          "start": 193,
+          "end": 225
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-006",
+      "category": "functional",
+      "claim": "A lost-and-found form is added if the total stays under $5,000.",
+      "reason": "The AI review did not check this, so it is not confirmed.",
+      "evidence": [
+        {
+          "quote": "If the total stays under $5,000, add a lost-and-found form",
+          "start": 227,
+          "end": 285
+        }
+      ],
+      "condition": "If the total stays under $5,000",
+      "status": "unclear",
+      "modality": "conditional"
+    },
+    {
+      "id": "REQ-007",
+      "category": "legal",
+      "claim": "The app does not collect any personal data.",
+      "reason": "The AI review did not check this, so it is not confirmed.",
+      "evidence": [
+        {
+          "quote": "Do not collect any personal data",
+          "start": 287,
+          "end": 319
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "excluded"
+    },
+    {
+      "id": "REQ-008",
+      "category": "design",
+      "claim": "A countdown to the opening is shown.",
+      "reason": "The AI review did not check this, so it is not confirmed.",
+      "evidence": [
+        {
+          "quote": "A countdown to the opening would be nice to have",
+          "start": 321,
+          "end": 369
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "optional"
+    },
+    {
+      "id": "REQ-009",
+      "category": "technical",
+      "claim": "Which phones the app must support",
+      "reason": "Supporting iPhone, Android or a web app changes the cost and the approach.",
+      "status": "missing",
+      "modality": "undetermined"
+    },
+    {
+      "id": "REQ-010",
+      "category": "timeline",
+      "claim": "The festival date and the launch date",
+      "reason": "Without a date, the schedule cannot be planned.",
+      "status": "missing",
+      "modality": "undetermined"
+    },
+    {
+      "id": "REQ-011",
+      "category": "support",
+      "claim": "Who updates the schedule during the festival",
+      "reason": "Staff may need an editing screen, which adds work.",
+      "status": "missing",
+      "modality": "undetermined"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-001",
+      "priority": "P1",
+      "question": "Should visitors see live schedule changes, or is it enough for the app to update when it next has a signal?",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
+    },
+    {
+      "id": "Q-002",
+      "priority": "P1",
+      "question": "Should the app run on iPhone, Android, or in a web browser?",
+      "requirement_ids": [
+        "REQ-009"
+      ]
+    },
+    {
+      "id": "Q-003",
+      "priority": "P1",
+      "question": "When is the festival, and when must the app be available?",
+      "requirement_ids": [
+        "REQ-010"
+      ]
+    },
+    {
+      "id": "Q-004",
+      "priority": "P2",
+      "question": "Who will change the schedule during the festival, and what will they use to do it?",
+      "requirement_ids": [
+        "REQ-011"
+      ]
+    }
+  ],
+  "brief": null,
+  "checklist": null
+}

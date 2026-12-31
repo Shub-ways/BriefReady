@@ -156,5 +156,5 @@ Branch on `code`; messages may change. Responses never echo the submitted text.
 ## Privacy and storage
 
 Client requests may be sensitive, so the app does not store them by default. Error
-responses and validation logs leave out the submitted text. Checklist edits will live
-only in browser state, so a refresh loses them; copy and export come in a later phase.
+responses and validation logs leave out the submitted text. Edits to the brief and
+checklist live only in the page, so a refresh loses them unless they are exported.

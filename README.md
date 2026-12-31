@@ -8,18 +8,35 @@ Team ScopeProof's solo entry for the MeetAndHack Hackathon final round.
 
 ## Status
 
-The analysis API works. **The screen for using it is not built yet**: the web page only
-shows whether the backend is connected.
+The app works locally, from request to exported brief. It is not deployed yet.
 
 | Part | State |
 | --- | --- |
-| `GET /api/health` and a page that shows the connection | Working |
+| Web app: request, evidence explorer, questions, editable brief and checklist, export | Working, tested |
 | `POST /api/analyze`: extraction, quote checks, AI review, brief, checklist | Working, tested |
-| Analysis screen, checklist editing, copy and export | Not started |
+| Public deployment | Not started |
 
 The AI can misread a request or miss a requirement. BriefReady checks that every quote is
 real and runs a second AI review, but it cannot detect omissions. A person should compare
 the result with the original request before relying on it.
+
+![Results with a highlighted quote](docs/screenshots/live-results-1440.png)
+
+*A live Gemini analysis of the made-up "Dog groomer" example.
+[More screenshots](docs/screenshots/README.md).*
+
+## Use it
+
+1. Paste a client request, or load one of the synthetic examples.
+2. Agree to send the text to Google Gemini. This is asked before every analysis.
+3. **Requirements:** choose a quote to see it highlighted in the original request. Text
+   quoted by any item is underlined. This is a reading aid, not a check for omissions, so
+   compare the whole request with the results yourself.
+4. **Questions:** copy them, one by one or all together, to send to the client.
+5. **Brief** and **Checklist:** edit your working copy, then copy it or download it as
+   Markdown. Your changes are labelled as unverified, and the analysis itself never changes.
+
+Nothing is saved. Reloading the page clears the request, the results and your edits.
 
 ## Set up the AI provider
 
@@ -63,7 +80,7 @@ npm run dev
 
 Open http://localhost:5173. Interactive API docs are at http://127.0.0.1:8000/docs.
 
-## Try an analysis
+## Call the API directly
 
 With either setup running (use port 5173 without Docker):
 
@@ -118,5 +135,6 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 
 - [Architecture and decision rules](docs/ARCHITECTURE.md)
 - [Data contracts](docs/CONTRACTS.md)
+- [Screenshots](docs/screenshots/README.md)
 - [Validation record](docs/VALIDATION.md)
 - [AI assistance and dependencies](docs/DISCLOSURE.md)

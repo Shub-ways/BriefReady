@@ -8,6 +8,8 @@
 | 2B audit, 31 December 2026 | Claude Code (Claude Opus 5.6) | Audited the scaffold against the entrant's checklist, fixed the gaps found and added regression tests |
 | 2C, 31 December 2026 | Claude Code (Claude Opus 5.6) | Wrote the analysis pipeline, prompts, API, tests and documentation from the entrant's written specification, ran the live tests and adjusted the prompts after reading the output |
 | 2C audit, 31 December 2026 | Claude Code (Claude Opus 5.6) | Audited the pipeline against the entrant's checklist with offline probes, fixed the gaps found, added regression tests and repeated the live tests |
+| 2D, 31 December 2026 | Claude Code (Claude Opus 5.6) | Designed and wrote the web interface, its tests, the synthetic examples and the icons and logo from the entrant's written specification, ran the browser checks and took the screenshots |
+| 2D audit, 31 December 2026 | Claude Code (Claude Opus 5.6) | Audited the web interface against the entrant's checklist, fixed the gaps found, added regression tests and retook the fixture screenshots |
 
 The entrant set the purpose, architecture, contract requirements and phase limits.
 Update this table in each later phase.
@@ -36,6 +38,8 @@ open-source packages, with every transitive package pinned in the lockfiles.
 | TypeScript | 7.1.2 | Apache-2.0 | Type checking |
 | @types/react, @types/react-dom | 19.3.4, 19.3.0 | MIT | Type checking |
 | Vitest | 5.1.2 | MIT | Frontend tests |
+| @testing-library/react, dom, user-event | 16.3.3, 10.4.2, 14.6.15 | MIT | Frontend tests |
+| jsdom | 31.3.0 | MIT | Frontend tests |
 | json-schema-to-typescript | 18.3.0 | MIT | Generates TypeScript contracts |
 
 uv 0.14.0 compiled the Python lockfiles. Docker base images: `python:3.11-slim`,

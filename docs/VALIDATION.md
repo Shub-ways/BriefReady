@@ -191,3 +191,75 @@ What this run does not show:
 - **An omission happened again.** "We need a website" in the vague request has no record of
   its own; only the menu is in the checklist.
 - Five short requests say nothing about accuracy rates.
+
+## Phase 2D, 31 December 2026
+
+| Where | Check | Result |
+| --- | --- | --- |
+| `frontend` | `npm test` | Pass, 59 tests |
+| `frontend` | `npm run typecheck`, `npm run build` | Pass |
+| `backend` | `.venv\Scripts\python -m pytest` | Pass, 173 tests; 5 live tests not selected |
+| Export | `npm ci`, `npm test`, `npm run build` | Pass, 59 tests |
+| Export | `docker compose up --build -d --wait`, without `.env` | Starts; page loads; analysis returns `PROVIDER_NOT_CONFIGURED` |
+| Native | Uvicorn and Vite, driven in Edge at 1440, 1024 and 390 px | 22 of 22 checks pass at each width |
+| Docker | One live Gemini analysis through the web page | Pass |
+
+Backend application code did not change. Its two new tests check that the response fixtures
+used by the frontend tests satisfy the real contract.
+
+### Browser checks (fixture data, not live)
+
+A temporary script outside the repository drove headless Microsoft Edge. The backend was real,
+but its AI responses were scripted. At each width it checked: no horizontal overflow on any
+screen; keyboard consent and submission with a visible focus ring; focus moving to the results;
+quotes highlighted exactly and scrolled into view; moving between questions, requirements and
+evidence; the clipboard; long lines not being cut off; the outdated-source notice; partial and
+quota-error states; button sizes; and no errors in the console.
+
+The first run had one failure: at 1024 px the last quote was not fully in view. Fixed and rerun.
+
+### Live integration check
+
+One analysis of the synthetic "Dog groomer" example, started from the page served by Docker
+(2 AI calls). The page sent one request and showed the result after 12.9 s: `complete`, 8
+records, 5 questions. All 6 quotes were highlighted exactly, including those after an emoji.
+No other live requests were made in this phase.
+
+### Limitations
+
+- Tested only in Microsoft Edge on Windows. The 390 px check is an emulated viewport, not a phone.
+- No screen reader was used. Accessibility checks covered keyboard use, focus, labels and roles.
+- The live check covered one complete result. Partial results and errors were tested only with
+  scripted responses.
+
+## Phase 2D audit, 31 December 2026
+
+No live Gemini requests were made. Backend application code did not change.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| `frontend` | `npm test` | Pass, 67 tests |
+| `frontend` | `npm run typecheck`, `npm run build` | Pass |
+| `backend` | `.venv\Scripts\python -m pytest` | Pass, 173 tests; 5 live tests not selected |
+| Production bundle, scripted AI | Edge at 1440, 1024 and 390 px | 22 of 22 checks pass at each width |
+| Production bundle, extreme text | Edge at the same widths, with 300-character words, a 270-character link and a long request | 13 of 13 checks pass at each width |
+| Production bundle | Search for the API key, key patterns, fixture text and source maps | None found |
+
+Gaps found and fixed. Tests for 1 to 6 failed on the earlier code and are kept in
+`audit.test.tsx`. The seventh was found and rechecked in Edge only, because jsdom has no layout.
+
+1. Lines added before and after switching tabs could share a key, so editing one changed both.
+2. Exports of a partial result did not say that it was partial.
+3. Exports did not mention generated lines that the user had removed or emptied.
+4. A backslash before `<` bypassed the export escaping, and links and images were not escaped.
+5. The brief listed background facts under "Confirmed requirements".
+6. The note under the original request did not say that BriefReady cannot detect omissions.
+7. A long link or word in a brief or checklist line made the page scroll sideways.
+
+Final checks before the commit, on a clean copy of the staged files, without `.env`:
+
+| Check | Result |
+| --- | --- |
+| New Python environment from the lockfile, offline pytest | Pass, 173 tests |
+| `npm ci`, `npm test`, `npm run typecheck`, `npm run build` | Pass, 67 tests |
+| `docker compose up --build -d --wait` | Starts; page and health work; analysis returns `PROVIDER_NOT_CONFIGURED`, and the page says that AI analysis is not set up |

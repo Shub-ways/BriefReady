@@ -77,6 +77,37 @@ The pipeline has one call site per stage and no loops. The Gemini SDK retries fa
 requests up to five times by default, so it is set to one attempt. `attempts=0` would not
 work: the SDK treats it as unset. Tests count the actual HTTP requests.
 
+## Frontend
+
+A React single-page app with no router, state library or UI kit.
+
+| File in `frontend/src` | Responsibility |
+| --- | --- |
+| `useAnalysis.ts` | One request at a time; cancels, and ignores late responses |
+| `api.ts` | Calls the API, maps failures to codes, and discards any result whose text or quotes do not match what was sent |
+| `components/RequestForm.tsx` | Input, limits, consent and examples |
+| `components/Results.tsx` | Tabs, notices, and the state shared between tabs |
+| `components/RequirementsView.tsx`, `SourcePanel.tsx` | Evidence explorer |
+| `components/QuestionsView.tsx` | Questions, linked to their requirements |
+| `components/WorkingCopyView.tsx`, `lib/workingCopy.ts` | Editing for both the brief and the checklist |
+| `lib/exports.ts` | Markdown and plain-text exports |
+
+- **The analysis is read-only.** Edits go to separate working copies, labelled "edited" or
+  "added" on screen and in exports. A new analysis starts new copies.
+- **Background facts have their own brief section.** The API lists confirmed context,
+  timelines and budgets under `confirmed_requirements`. The page shows them under "Background
+  and limits", using the categories of the linked records. The contract is unchanged.
+- **Exports carry their warnings.** They state that the AI can be wrong, that a result is
+  partial and why, and how many generated lines the user removed. Text is escaped so that it
+  cannot become HTML, a link or an image.
+- **Results keep their own source.** Evidence is shown against the response's
+  `original_text`, never the editor. A notice appears when the two differ.
+- **Nothing is retried automatically.** The page stops waiting after 120 seconds. Raise
+  `ANALYSIS_TIMEOUT_MS` if `PROVIDER_TIMEOUT_SECONDS` is set above 55.
+- **Cancelling stops the page from waiting, not the server.** The backend finishes the
+  analysis, so the AI calls may still count towards the quota.
+- **Nothing is persisted.** No cookies, local storage or analytics.
+
 ## Security and privacy
 
 - **Prompt injection:** client text is passed as data inside a tag with a random name,
@@ -105,7 +136,7 @@ worker. The minimal safe setup is:
    `PROVIDER_TIMEOUT_SECONDS` and limits how long a client may take to send its request.
 6. If more than one replica is ever needed, move the counters to a shared store first.
 
-The public demo must also:
+The web app already does the following, and the public demo must keep it:
 
 - Say, before the user submits, that the text is sent to Google Gemini and that on the free
   tier Google uses it to improve its products, and ask for explicit consent.

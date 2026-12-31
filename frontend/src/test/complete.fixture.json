@@ -1,0 +1,309 @@
+{
+  "original_text": "Hi 👋 We need an app for our two-day community festival.\n\nIt must work without internet because the signal on site is poor. Visitors should always see schedule changes the moment we make them.\n\nInclude a map of the food stalls. If the total stays under $5,000, add a lost-and-found form. Do not collect any personal data. A countdown to the opening would be nice to have.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "category": "functional",
+      "claim": "An app is built for a two-day community festival.",
+      "reason": "The client states the main deliverable directly.",
+      "evidence": [
+        {
+          "quote": "We need an app for our two-day community festival",
+          "start": 5,
+          "end": 54
+        }
+      ],
+      "condition": null,
+      "status": "confirmed",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-002",
+      "category": "context",
+      "claim": "The mobile signal at the festival site is poor.",
+      "reason": "The client gives this as a fact about the site.",
+      "evidence": [
+        {
+          "quote": "the signal on site is poor",
+          "start": 95,
+          "end": 121
+        }
+      ],
+      "condition": null,
+      "status": "confirmed",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-003",
+      "category": "technical",
+      "claim": "The app works without internet.",
+      "reason": "This conflicts with showing schedule changes immediately.",
+      "evidence": [
+        {
+          "quote": "It must work without internet",
+          "start": 57,
+          "end": 86
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-004",
+      "category": "functional",
+      "claim": "Visitors see schedule changes the moment they are made.",
+      "reason": "Immediate updates need a connection, which conflicts with working without internet.",
+      "evidence": [
+        {
+          "quote": "Visitors should always see schedule changes the moment we make them",
+          "start": 123,
+          "end": 190
+        }
+      ],
+      "condition": null,
+      "status": "unclear",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-005",
+      "category": "functional",
+      "claim": "The app includes a map of the food stalls.",
+      "reason": "The client asks for it without conditions.",
+      "evidence": [
+        {
+          "quote": "Include a map of the food stalls",
+          "start": 193,
+          "end": 225
+        }
+      ],
+      "condition": null,
+      "status": "confirmed",
+      "modality": "required"
+    },
+    {
+      "id": "REQ-006",
+      "category": "functional",
+      "claim": "A lost-and-found form is added if the total stays under $5,000.",
+      "reason": "The client ties this feature to the total cost.",
+      "evidence": [
+        {
+          "quote": "If the total stays under $5,000, add a lost-and-found form",
+          "start": 227,
+          "end": 285
+        }
+      ],
+      "condition": "If the total stays under $5,000",
+      "status": "confirmed",
+      "modality": "conditional"
+    },
+    {
+      "id": "REQ-007",
+      "category": "legal",
+      "claim": "The app does not collect any personal data.",
+      "reason": "The client rules this out explicitly.",
+      "evidence": [
+        {
+          "quote": "Do not collect any personal data",
+          "start": 287,
+          "end": 319
+        }
+      ],
+      "condition": null,
+      "status": "confirmed",
+      "modality": "excluded"
+    },
+    {
+      "id": "REQ-008",
+      "category": "design",
+      "claim": "A countdown to the opening is shown.",
+      "reason": "The client calls it nice to have.",
+      "evidence": [
+        {
+          "quote": "A countdown to the opening would be nice to have",
+          "start": 321,
+          "end": 369
+        }
+      ],
+      "condition": null,
+      "status": "confirmed",
+      "modality": "optional"
+    },
+    {
+      "id": "REQ-009",
+      "category": "technical",
+      "claim": "Which phones the app must support",
+      "reason": "Supporting iPhone, Android or a web app changes the cost and the approach.",
+      "status": "missing",
+      "modality": "undetermined"
+    },
+    {
+      "id": "REQ-010",
+      "category": "timeline",
+      "claim": "The festival date and the launch date",
+      "reason": "Without a date, the schedule cannot be planned.",
+      "status": "missing",
+      "modality": "undetermined"
+    },
+    {
+      "id": "REQ-011",
+      "category": "support",
+      "claim": "Who updates the schedule during the festival",
+      "reason": "Staff may need an editing screen, which adds work.",
+      "status": "missing",
+      "modality": "undetermined"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-001",
+      "priority": "P1",
+      "question": "Should visitors see live schedule changes, or is it enough for the app to update when it next has a signal?",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004"
+      ]
+    },
+    {
+      "id": "Q-002",
+      "priority": "P1",
+      "question": "Should the app run on iPhone, Android, or in a web browser?",
+      "requirement_ids": [
+        "REQ-009"
+      ]
+    },
+    {
+      "id": "Q-003",
+      "priority": "P1",
+      "question": "When is the festival, and when must the app be available?",
+      "requirement_ids": [
+        "REQ-010"
+      ]
+    },
+    {
+      "id": "Q-004",
+      "priority": "P2",
+      "question": "Who will change the schedule during the festival, and what will they use to do it?",
+      "requirement_ids": [
+        "REQ-011"
+      ]
+    }
+  ],
+  "brief": {
+    "objective": [],
+    "confirmed_requirements": [
+      {
+        "text": "An app is built for a two-day community festival.",
+        "requirement_ids": [
+          "REQ-001"
+        ]
+      },
+      {
+        "text": "The mobile signal at the festival site is poor.",
+        "requirement_ids": [
+          "REQ-002"
+        ]
+      },
+      {
+        "text": "The app includes a map of the food stalls.",
+        "requirement_ids": [
+          "REQ-005"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "text": "The app does not collect any personal data.",
+        "requirement_ids": [
+          "REQ-007"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "text": "A lost-and-found form is added if the total stays under $5,000.",
+        "requirement_ids": [
+          "REQ-006"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "text": "A countdown to the opening is shown.",
+        "requirement_ids": [
+          "REQ-008"
+        ]
+      }
+    ],
+    "open_decisions": [
+      {
+        "text": "Unclear: The app works without internet.",
+        "requirement_ids": [
+          "REQ-003"
+        ]
+      },
+      {
+        "text": "Unclear: Visitors see schedule changes the moment they are made.",
+        "requirement_ids": [
+          "REQ-004"
+        ]
+      },
+      {
+        "text": "Not decided: Which phones the app must support",
+        "requirement_ids": [
+          "REQ-009"
+        ]
+      },
+      {
+        "text": "Not decided: The festival date and the launch date",
+        "requirement_ids": [
+          "REQ-010"
+        ]
+      },
+      {
+        "text": "Not decided: Who updates the schedule during the festival",
+        "requirement_ids": [
+          "REQ-011"
+        ]
+      }
+    ]
+  },
+  "checklist": {
+    "items": [
+      {
+        "id": "DEL-001",
+        "text": "An app is built for a two-day community festival.",
+        "modality": "required",
+        "requirement_ids": [
+          "REQ-001"
+        ]
+      },
+      {
+        "id": "DEL-002",
+        "text": "The app includes a map of the food stalls.",
+        "modality": "required",
+        "requirement_ids": [
+          "REQ-005"
+        ]
+      },
+      {
+        "id": "DEL-003",
+        "text": "A lost-and-found form is added if the total stays under $5,000.",
+        "modality": "conditional",
+        "requirement_ids": [
+          "REQ-006"
+        ]
+      },
+      {
+        "id": "DEL-004",
+        "text": "A countdown to the opening is shown.",
+        "modality": "optional",
+        "requirement_ids": [
+          "REQ-008"
+        ]
+      }
+    ]
+  }
+}
