@@ -8,7 +8,7 @@ import {
   type WorkingItem,
 } from "./workingCopy";
 
-const REVIEW_NOTE =
+export const REVIEW_NOTE =
   "Prepared with BriefReady. The AI may have misread or missed requirements, so check this " +
   "against the client's original request before agreeing to it.";
 const EDIT_NOTE = "Lines marked *edited* or *added* were written by the user and not verified.";

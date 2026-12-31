@@ -525,3 +525,48 @@ the last two.
 | Frozen files against the manifest | No change |
 | Report made again from the saved outputs and verdicts | Same text and scores |
 | Figures in this section and in the README against the scores | All match |
+
+## Interface upgrade, 31 December 2026
+
+**Separate from the evaluation above.** This phase changed only the web interface. The backend,
+prompts, model settings, evidence checks, decision rules, contracts and evaluation files are the
+same as in `a8e6928`, and the manifest is unchanged. The manifest does not cover frontend files.
+The evaluation says nothing about the new interface, and nobody has tested it with users.
+
+No Gemini call was made. All results below use scripted responses.
+
+| Check | Result |
+| --- | --- |
+| Offline pytest on Windows | Pass, 313 tests; 5 live tests not selected |
+| Frontend tests | Pass, 91 tests: the 67 earlier ones, unchanged, and 24 new ones |
+| Type check and production build | Pass |
+| Frozen files against the manifest | No change |
+| Production container without a key | Starts, serves the page under its content security policy, and shows "AI analysis is not set up on this server" at all three widths |
+| Browser checks in headless Edge at 1440, 1024 and 390 px, with some at 320 px | Pass, 302 checks |
+| Printed text of each tab, and leaving the page without changes | Pass, 30 checks |
+
+The browser checks covered every tab and the running, failed, cancelled, partial and long-text
+states:
+
+- no sideways scrolling, clipped elements, or review marks over other text
+- text contrast of at least 4.5:1, and targets of at least 24 by 24 px
+- each of the 8 quotes highlighted exactly, with its item and the highlight both on screen
+- keyboard order and visible focus on the start page, and no transitions with reduced motion
+- the browser's question before a reload that would lose work, and the print layout
+
+They found three faults, now fixed: a review mark covered an ID at 1024 px, checklist boxes were
+too small a target, and printed IDs ran off the page.
+
+A review before the commit found three more, also fixed: printed requirements and questions left
+out the limitations and the partial-result warning, the printed checklist did not say that
+exclusions are not listed, and a blank added line caused a needless question on leaving.
+
+| Production build, compressed | Before | After |
+| --- | --- | --- |
+| JavaScript | 78.96 kB | 82.50 kB |
+| CSS | 2.93 kB | 5.23 kB |
+
+No package was added, and an analysis still sends one request.
+
+**Not checked:** real phones, Firefox, Safari and screen readers. The browser scripts were
+temporary and are not in the repository.

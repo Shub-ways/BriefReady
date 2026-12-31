@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 
-export function Progress({ onCancel }: { onCancel: () => void }) {
+interface Props {
+  onCancel: () => void;
+  /** Earlier results are still on screen. */
+  replacing: boolean;
+}
+
+export function Progress({ onCancel, replacing }: Props) {
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
@@ -17,9 +23,13 @@ export function Progress({ onCancel }: { onCancel: () => void }) {
           <strong>Analyzing the request…</strong>
         </p>
         <p className="hint">
-          One AI step extracts requirements, code checks every quote, and a second AI step reviews
-          the result. This usually takes 5 to 20 seconds. <span aria-hidden="true">{seconds} s</span>
+          This usually takes 5 to 20 seconds. <span aria-hidden="true">{seconds} s</span>
         </p>
+        {replacing && (
+          <p className="hint">
+            When it finishes, it replaces the results below. Changes you make to them now are lost.
+          </p>
+        )}
       </div>
       <button type="button" className="button" onClick={onCancel}>
         Cancel

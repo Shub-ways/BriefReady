@@ -1,7 +1,6 @@
 import { type RefObject, useState } from "react";
 import { EXAMPLES } from "../lib/examples";
 import { countCodePoints, isBlank, MAX_CODE_POINTS } from "../lib/text";
-import { Icon } from "./Icon";
 
 interface Props {
   text: string;
@@ -11,12 +10,14 @@ interface Props {
   /** Returns false if an analysis was already running. */
   onSubmit: (text: string) => boolean;
   inputRef: RefObject<HTMLTextAreaElement | null>;
+  /** Returns to the results without analyzing again. */
+  onClose: () => void;
 }
 
 const format = (value: number) => value.toLocaleString("en");
 
 export function RequestForm(props: Props) {
-  const { text, onTextChange, running, hasResult, onSubmit, inputRef } = props;
+  const { text, onTextChange, running, hasResult, onSubmit, inputRef, onClose } = props;
   const [consent, setConsent] = useState(false);
   const [attempted, setAttempted] = useState(false);
 
@@ -65,6 +66,26 @@ export function RequestForm(props: Props) {
           >
             Clear
           </button>
+        </div>
+        <div className="examples" role="group" aria-labelledby="examples-title">
+          <p id="examples-title" className="hint">
+            <strong>Try an example.</strong> Synthetic requests written for this demo, not from
+            real clients. Choosing one only fills in the text.
+          </p>
+          <ul>
+            {EXAMPLES.map((example) => (
+              <li key={example.title}>
+                <button
+                  type="button"
+                  disabled={running}
+                  aria-pressed={text === example.text}
+                  onClick={() => loadExample(example.text)}
+                >
+                  <strong>{example.title}</strong> <span>{example.summary}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
         <textarea
           id="request"
@@ -116,6 +137,11 @@ export function RequestForm(props: Props) {
             {running ? "Analyzing…" : "Analyze request"}
           </button>
           {hasResult && !running && (
+            <button type="button" className="button" onClick={onClose}>
+              Close editor
+            </button>
+          )}
+          {hasResult && !running && (
             <p className="hint">
               A new analysis replaces the current results and your edits. Export them first if you
               need them.
@@ -124,22 +150,24 @@ export function RequestForm(props: Props) {
         </div>
       </form>
 
-      <aside className="examples" aria-labelledby="examples-title">
-        <h2 id="examples-title">Try an example</h2>
-        <p className="hint">Synthetic requests written for this demo, not from real clients.</p>
-        <ul>
-          {EXAMPLES.map((example) => (
-            <li key={example.title}>
-              <button type="button" disabled={running} onClick={() => loadExample(example.text)}>
-                <strong>{example.title}</strong>
-                <span>{example.summary}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="hint">
-          <Icon name="info" /> This only fills in the text. Nothing is sent until you analyze it.
-        </p>
+      <aside className="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">What happens to your text</h2>
+        <ol>
+          <li>
+            <strong>AI extracts</strong> what the client confirmed, left unclear or did not
+            mention, and quotes the request for it.
+          </li>
+          <li>
+            <strong>Code checks</strong> that every quote is in your text, character for character.
+          </li>
+          <li>
+            <strong>A second AI step reviews</strong> each reading. It can still be wrong.
+          </li>
+          <li>
+            <strong>You review</strong> the items against the client&rsquo;s words, then edit and
+            export the brief.
+          </li>
+        </ol>
       </aside>
     </div>
   );

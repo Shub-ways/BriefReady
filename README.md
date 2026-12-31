@@ -22,10 +22,10 @@ The AI can misread a request or miss a requirement. BriefReady checks that every
 real and runs a second AI review, but it cannot detect omissions. A person should compare
 the result with the original request before relying on it.
 
-![Results with a highlighted quote](docs/screenshots/live-results-1440.png)
+![Requirements beside the original request, with one quote highlighted](docs/screenshots/fixture-evidence-1440.png)
 
-*A live Gemini analysis of the made-up "Dog groomer" example.
-[More screenshots](docs/screenshots/README.md).*
+*The interface with a scripted result for the made-up "Festival app" example, not Gemini output.
+[More screenshots, including a live result](docs/screenshots/README.md).*
 
 ## Evaluation
 
@@ -47,18 +47,24 @@ An AI judged the meaning, and the same AI wrote the cases, so these are **AI-rev
 human validation**. An exact quote does not prove that a claim is right.
 [All metrics, trade-offs and limitations](docs/VALIDATION.md#comparative-evaluation-31-december-2026).
 
+The evaluation covers the AI analysis only. The interface was redesigned afterwards. That changed
+no prompt, model, rule or API, and the evaluation says nothing about the interface.
+
 ## Use it
 
 1. Paste a client request, or load one of the synthetic examples.
 2. Agree to send the text to Google Gemini. This is asked before every analysis.
-3. **Requirements:** choose a quote to see it highlighted in the original request. Text
-   quoted by any item is underlined. This is a reading aid, not a check for omissions, so
-   compare the whole request with the results yourself.
+3. **Requirements:** choose a quote to see it highlighted in the original request, or choose
+   underlined text to find its item. Underlining is a reading aid, not a check for omissions,
+   so compare the whole request with the results yourself. Tick "Reviewed by you" to keep
+   track. That is your own note: it does not verify an item or change its AI status.
 4. **Questions:** copy them, one by one or all together, to send to the client.
-5. **Brief** and **Checklist:** edit your working copy, then copy it or download it as
-   Markdown. Your changes are labelled as unverified, and the analysis itself never changes.
+5. **Brief** and **Checklist:** edit your working copy, then copy it, print it or
+   download it as Markdown. Your changes are labelled as unverified, and the analysis itself
+   never changes. The checklist counts required, conditional and optional items separately.
 
-Nothing is saved. Reloading the page clears the request, the results and your edits.
+Nothing is saved. Reloading the page clears the request, the results, your edits and your review
+marks. The page asks first if you have review marks or changes you have not downloaded.
 
 ## Set up the AI provider
 
