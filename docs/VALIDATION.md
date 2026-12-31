@@ -319,3 +319,76 @@ Final checks before the commit, on a clean copy of the staged files:
 | Production image with the values in `render.yaml`, without a key | Starts; page and health work; analysis returns `PROVIDER_NOT_CONFIGURED` |
 | 121 requests, most with a forged `CF-Connecting-IP` | The header is ignored: all count as one visitor, and the last is refused |
 | Search for secrets in the staged files and all earlier commits (gitleaks, and the exact key) | None found |
+
+## Phase 2F-A, prompt refinement and evaluation setup, 31 December 2026
+
+**The reserved evaluation has not been run, so there are no evaluation results yet.** The setup
+is described in [PROTOCOL.md](../evaluation/PROTOCOL.md).
+
+### Refinement
+
+Problem: "we need a website" was sometimes folded into the record about showing the menu. Raw
+output saved in Phase 2C showed that extraction lost it, not the review. With the prompt used
+since then, the bakery request lost it in 2 of 3 runs.
+
+Change: one rule in the extraction prompt. A thing the client wants made gets its own record, its
+features get separate ones, and none is supplied if the client names none. There is no extra AI
+call.
+
+The cases and the conditions for accepting the change were written before any output was seen.
+
+| Step | Attempts | Result |
+| --- | --- | --- |
+| Old prompt, extraction only, 3 requests | 3 | All three deliverables were recorded: the problem did not appear |
+| New prompt, whole pipeline, 7 requests | 13 | 6 met the conditions. DEV-04 failed with a Gemini 503 |
+| DEV-04 again | 2 | Met the condition: no deliverable was invented |
+| Check of the baseline on DEV-12 | 1 | Works |
+
+That is 19 of the 20 attempts allowed. **This does not prove that the change fixed the problem.**
+The omission comes and goes, and it did not occur with the old prompt in this test. It shows
+only that the new prompt did not break these cases. Raw outputs are in
+`evaluation/results/refinement`.
+
+### Offline checks
+
+| Check | Result |
+| --- | --- |
+| Offline pytest, on Windows and in a Linux container | Pass, 247 tests, 26 of them for the evaluation tools; 5 live tests not selected |
+| Frontend tests, type check and build | Pass, 67 tests |
+| Annotation checks on all 40 cases | Pass |
+
+### Corrections to the evaluation method
+
+Made after the entrant reviewed the protocol, without any AI call and without changing the
+prompts or the application.
+
+| Problem found | Correction |
+| --- | --- |
+| Patterns matched inside other words, such as `log` in "logo" | Whole words only, with written exceptions. On 86 rows of saved development output, 3 false matches disappeared and no correct match was lost |
+| RES-10 had two correct readings, but one counted as an error | Both are accepted |
+| A second reserved run was possible under another name, and the commit check was incomplete | One recorded run, from a fully committed setup, with documented continuation only |
+| An AI review could go unlabelled, and no human check was planned | The reviewer's type is required, and four cases are fixed for a human spot-check |
+| A public seed gave away which system was which | Secure random order, neutral names, and a separate key |
+
+Offline pytest passes on Windows and in a Linux container: 302 tests, 81 of them for the evaluation
+tools, with 5 live tests not selected. The frontend was not changed, so its tests were not rerun.
+
+### Development rehearsal
+
+One run of DEV-14, DEV-16, DEV-17 and DEV-19 on both systems, to test the process. These are
+development cases, so this is **not an evaluation result**.
+
+| | |
+| --- | --- |
+| Generation attempts | 10 of 12 allowed, no retries |
+| Analyses | 4 of 8 returned records. **4 of 8 failed**, all with a Gemini 503 |
+| Blinding | **Incomplete.** Error messages between the progress lines showed the AI assistant, who ran it, which system had failed |
+
+Corrected afterwards, without any AI call and without repeating the rehearsal:
+
+- Nothing is shown while analyses run. Status codes and kinds of failure go to a private journal.
+- The run pauses after two failed analyses in a row if the provider is unavailable. Both stay
+  failed, and only analyses that never began can be run later.
+
+Offline pytest passes on Windows and in a Linux container: 313 tests, 92 of them for the evaluation
+tools, with 5 live tests not selected.

@@ -145,4 +145,5 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 - [Deployment](docs/DEPLOYMENT.md)
 - [Screenshots](docs/screenshots/README.md)
 - [Validation record](docs/VALIDATION.md)
+- [Evaluation protocol](evaluation/PROTOCOL.md) (prepared, not run yet)
 - [AI assistance and dependencies](docs/DISCLOSURE.md)

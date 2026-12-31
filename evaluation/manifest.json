@@ -1,0 +1,123 @@
+{
+  "config": {
+    "model": "gemini-3.5-flash-lite",
+    "provider_timeout_seconds": 45,
+    "generations_per_minute": 10,
+    "runs_per_case": 1,
+    "retries": 0,
+    "bootstrap_seed": 20261231,
+    "bootstrap_samples": 2000,
+    "sampling_parameters": "provider defaults for both systems, as in the product",
+    "splits": {
+      "development": 24,
+      "reserved": 16
+    },
+    "rehearsal": {
+      "cases": [
+        "DEV-14",
+        "DEV-16",
+        "DEV-17",
+        "DEV-19"
+      ],
+      "spot_check": [
+        "DEV-19"
+      ],
+      "most_generation_attempts": 12
+    },
+    "reserved": {
+      "spot_check": [
+        "RES-05",
+        "RES-09",
+        "RES-11",
+        "RES-12"
+      ],
+      "most_generation_attempts": 48
+    }
+  },
+  "prompts": {
+    "f1_extraction": "5ad7a22d2a0637387b472e3a22df072667c391bf323d2ef3355b90a790108508",
+    "f1_review": "d33abab24dee735d65af912a1c5da7690bfe5443354b7643eade33965330bfff",
+    "b0": "4486f71938d7aa45bbae9119eaa41286dd59825a022a0e5005f388c4c24da4ec"
+  },
+  "schemas": {
+    "extraction_and_b0": "1442e713ad8748e18db0be8258fe5ca6c19cecbf0ab80466bce12e2fb238f227",
+    "review": "a45fdd034a046c12a2a7164a20c792cc7822fd6336767b1c42ea29dcf4a006d1"
+  },
+  "packages": {
+    "google-genai": "3.12.0",
+    "pydantic": "2.14.4",
+    "fastapi": "0.170.8"
+  },
+  "case_ids": {
+    "development": [
+      "DEV-01",
+      "DEV-02",
+      "DEV-03",
+      "DEV-04",
+      "DEV-05",
+      "DEV-06",
+      "DEV-07",
+      "DEV-08",
+      "DEV-09",
+      "DEV-10",
+      "DEV-11",
+      "DEV-12",
+      "DEV-13",
+      "DEV-14",
+      "DEV-15",
+      "DEV-16",
+      "DEV-17",
+      "DEV-18",
+      "DEV-19",
+      "DEV-20",
+      "DEV-21",
+      "DEV-22",
+      "DEV-23",
+      "DEV-24"
+    ],
+    "reserved": [
+      "RES-01",
+      "RES-02",
+      "RES-03",
+      "RES-04",
+      "RES-05",
+      "RES-06",
+      "RES-07",
+      "RES-08",
+      "RES-09",
+      "RES-10",
+      "RES-11",
+      "RES-12",
+      "RES-13",
+      "RES-14",
+      "RES-15",
+      "RES-16"
+    ]
+  },
+  "files": {
+    "backend/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/ai_schemas.py": "db3cc72887809d1d68b8e0b31e4414e4abf018cf83ff3efd30d9f9d00d60cf95",
+    "backend/app/brief.py": "b62a1c240c6b7fc0b43b22da75a0718dea22bda3b845bad36656e59864c17222",
+    "backend/app/config.py": "3f4e1ff621714c94a0d3523e0d3008de619accbd77ce542cea9e04ce3a4cbbeb",
+    "backend/app/contracts.py": "ad319f70d01f2f9f390b553a45369cf6b2de00de014a2f5d225c078714e6e0d4",
+    "backend/app/errors.py": "bb19d23344bf8236153b9556c31b8d5eeded1359b97d0a9b508d607edab0fedd",
+    "backend/app/evidence.py": "6ce56a0b9e7386b060033e225ef000f2e95eb035a80f0ebd6f2b17632d2da973",
+    "backend/app/limits.py": "de71da623dbd825b71ea1b38b7e5a32a9cc52b4b52933798e1f37e970f88647a",
+    "backend/app/main.py": "be0f865c21e1c67a650bd0bb1c375dd4302b1c1ee877c92febfdb8e34bd5362f",
+    "backend/app/pipeline.py": "b15108f6a4660304b0cfe420ae37538955b0074bc1c05f781aeb4d45e86ecb1c",
+    "backend/app/prompts.py": "4cf827f7fecaf07df9a8047dc3cc8e82e8fedf8962e1acf9508f6d78b09b6e6f",
+    "backend/app/provider.py": "0e3b6e1aa65c8a27e1d1aef0b355f07ed771b618550097aba5407f93aa98fc4f",
+    "backend/app/web.py": "25e5dd03a74e0058053aac93f275c2bbd168cf88e961ac23fefd0c05e97ce199",
+    "backend/requirements.txt": "77032409a9964ceaabee82ea661e5c4edff3d61cae7e28e6ddaf532cd53a25c2",
+    "evaluation/PROTOCOL.md": "b1d6814f6e9a1f1f0333357933011b248ced0677a6bde4b636dee670389e4ef9",
+    "evaluation/config.json": "1ace210eb7944dd1bcea502ab55d861be2e8a10cf2ec26db9e617e4760fb9e29",
+    "evaluation/__init__.py": "3c2f1500d5ccf1d73fe700b72dcb0524704da4dae0f7be2e1a587bbf6aab6e13",
+    "evaluation/baseline.py": "8f2251d8092108042813851156554a17e890042efc031837b106786c03f7932d",
+    "evaluation/dataset.py": "28cc9be23ed7c89b6debf28ffa93fc45e74a25d460e415f3730df00e9c981c2c",
+    "evaluation/run.py": "695c87031f1934a4baf3be56a5525770eebeb31b6841d6987d110c74b9c3e8b0",
+    "evaluation/score.py": "01ef526587ef4f5ebdb8cc0effd1e7d6d3451acf244e0166c2182c047ea52870",
+    "evaluation/report.py": "27aa3b30abffff396a4abf5c0ba9992919d32c589a2ac1bdf9945d0c16c25f4d",
+    "evaluation/cases/development.json": "519903e4b3617079bc7938c72301582cc6a886b46b5825f569a88041942d844a",
+    "evaluation/cases/reserved.json": "3c2b1fc64edf36775eb081914db4e38f577acb73b21b347b0425e787089cb0d4"
+  }
+}

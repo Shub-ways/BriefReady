@@ -1,0 +1,481 @@
+{
+ "case": "DEV-01",
+ "prompt": "after",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 3.6,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The business is a small bakery called Rosebud",
+      "reason": "The client explicitly states the name and type of their business.",
+      "evidence": [
+       {
+        "quote": "I run a small bakery called Rosebud",
+        "context_before": "Hi! ",
+        "context_after": " and we need a website. "
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The deliverable is a website",
+      "reason": "The client directly asks for a website for their business.",
+      "evidence": [
+       {
+        "quote": "we need a website",
+        "context_before": "alled Rosebud and ",
+        "context_after": ". It should look modern"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "unclear",
+      "category": "design",
+      "modality": "required",
+      "condition": "",
+      "claim": "The website should look modern and really pop",
+      "reason": "The terms modern and really pop are subjective and open to interpretation.",
+      "evidence": [
+       {
+        "quote": "It should look modern and really pop.",
+        "context_before": "need a website. ",
+        "context_after": " People should be able to"
+       }
+      ],
+      "question": {
+       "priority": "P3",
+       "text": "What specific design style or examples do you consider modern and to really pop?"
+      }
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "People should be able to see the menu",
+      "reason": "The client clearly requests menu viewing functionality.",
+      "evidence": [
+       {
+        "quote": "People should be able to see our menu",
+        "context_before": "ly pop. ",
+        "context_after": " and maybe order online?"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "unclear",
+      "category": "functional",
+      "modality": "optional",
+      "condition": "",
+      "claim": "People might be able to order online",
+      "reason": "The client phrases online ordering as a tentative question.",
+      "evidence": [
+       {
+        "quote": "and maybe order online?",
+        "context_before": "e to see our menu and ",
+        "context_after": " Hoping to have it up "
+       }
+      ],
+      "question": {
+       "priority": "P1",
+       "text": "Would you like to include online ordering in this version of the website?"
+      }
+     },
+     {
+      "status": "unclear",
+      "category": "timeline",
+      "modality": "required",
+      "condition": "",
+      "claim": "The website is hoping to be up soon",
+      "reason": "The term soon is vague and does not provide a specific target date.",
+      "evidence": [
+       {
+        "quote": "Hoping to have it up soon.",
+        "context_before": "maybe order online? ",
+        "context_after": " Thanks!"
+       }
+      ],
+      "question": {
+       "priority": "P2",
+       "text": "What is your target launch date for the website?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Which platform or content management system the website must use",
+      "reason": "Without knowing the preferred platform, development approach and hosting requirements cannot be estimated.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Do you have a preferred platform or content management system (such as WordPress, Shopify, or Squarespace) for your website?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "content",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Whether the client will provide text and images or if content creation is required",
+      "reason": "Without knowing who supplies the content, the workload and cost for copywriting and photography remain unknown.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "Will you provide all text and photos for the menu and website, or do you need help creating them?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "review",
+   "seconds": 2.0,
+   "output": {
+    "decisions": [
+     {
+      "id": "REQ-001",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client explicitly states the business type and name.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-002",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client directly requests a website.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-003",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The terms modern and really pop are subjective design preferences.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P3",
+       "text": "What specific design style or examples do you consider modern and to really pop?"
+      }
+     },
+     {
+      "id": "REQ-004",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client clearly requests that users can view the menu.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-005",
+      "verdict": "supported",
+      "modality": "optional",
+      "conflicts_with": [],
+      "reason": "The client phrases online ordering as an uncertain preference.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "Would you like to include online ordering in this version of the website?"
+      }
+     },
+     {
+      "id": "REQ-006",
+      "verdict": "supported",
+      "modality": "optional",
+      "conflicts_with": [],
+      "reason": "The client expresses a desire for a quick launch without a fixed deadline.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "What is your target launch date for the website?"
+      }
+     },
+     {
+      "id": "REQ-007",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request does not mention any preferred technical platform.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "Do you have a preferred platform or content management system for your website?"
+      }
+     },
+     {
+      "id": "REQ-008",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request does not specify who will supply the content and images.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "Will you provide all text and photos for the menu and website, or do you need help creating them?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "original_text": "Hi! I run a small bakery called Rosebud and we need a website. It should look modern and really pop. People should be able to see our menu and maybe order online? Hoping to have it up soon. Thanks!",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The business is a small bakery called Rosebud",
+    "reason": "The client explicitly states the name and type of their business.",
+    "evidence": [
+     {
+      "quote": "I run a small bakery called Rosebud",
+      "start": 4,
+      "end": 39
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "The deliverable is a website",
+    "reason": "The client directly asks for a website for their business.",
+    "evidence": [
+     {
+      "quote": "we need a website",
+      "start": 44,
+      "end": 61
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "design",
+    "claim": "The website should look modern and really pop",
+    "reason": "The terms modern and really pop are subjective and open to interpretation.",
+    "evidence": [
+     {
+      "quote": "It should look modern and really pop.",
+      "start": 63,
+      "end": 100
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "functional",
+    "claim": "People should be able to see the menu",
+    "reason": "The client clearly requests menu viewing functionality.",
+    "evidence": [
+     {
+      "quote": "People should be able to see our menu",
+      "start": 101,
+      "end": 138
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "People might be able to order online",
+    "reason": "The client phrases online ordering as a tentative question.",
+    "evidence": [
+     {
+      "quote": "and maybe order online?",
+      "start": 139,
+      "end": 162
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-006",
+    "category": "timeline",
+    "claim": "The website is hoping to be up soon",
+    "reason": "The term soon is vague and does not provide a specific target date.",
+    "evidence": [
+     {
+      "quote": "Hoping to have it up soon.",
+      "start": 163,
+      "end": 189
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "technical",
+    "claim": "Which platform or content management system the website must use",
+    "reason": "Without knowing the preferred platform, development approach and hosting requirements cannot be estimated.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "content",
+    "claim": "Whether the client will provide text and images or if content creation is required",
+    "reason": "Without knowing who supplies the content, the workload and cost for copywriting and photography remain unknown.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "Would you like to include online ordering in this version of the website?",
+    "requirement_ids": [
+     "REQ-005"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "Will you provide all text and photos for the menu and website, or do you need help creating them?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "What is your target launch date for the website?",
+    "requirement_ids": [
+     "REQ-006"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "Do you have a preferred platform or content management system (such as WordPress, Shopify, or Squarespace) for your website?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-005",
+    "priority": "P3",
+    "question": "What specific design style or examples do you consider modern and to really pop?",
+    "requirement_ids": [
+     "REQ-003"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The business is a small bakery called Rosebud",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The deliverable is a website",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "People should be able to see the menu",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: The website should look modern and really pop",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Unclear: People might be able to order online",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "Unclear: The website is hoping to be up soon",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    },
+    {
+     "text": "Not decided: Which platform or content management system the website must use",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: Whether the client will provide text and images or if content creation is required",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "The deliverable is a website",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "People should be able to see the menu",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ]
+  }
+ }
+}

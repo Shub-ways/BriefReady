@@ -1,0 +1,148 @@
+{
+ "case": "DEV-01",
+ "prompt": "before",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.9,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The business is a small bakery called Rosebud",
+      "reason": "The client states the business type and name plainly.",
+      "evidence": [
+       {
+        "quote": "I run a small bakery called Rosebud",
+        "context_before": "Hi! ",
+        "context_after": " and we need a website. "
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The deliverable is a website",
+      "reason": "The client explicitly states the need for a website.",
+      "evidence": [
+       {
+        "quote": "we need a website",
+        "context_before": "bakery called Rosebud and ",
+        "context_after": ". It should look modern and "
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "unclear",
+      "category": "design",
+      "modality": "required",
+      "condition": "",
+      "claim": "The website should look modern and really pop",
+      "reason": "The terms modern and pop are subjective and vague design directions.",
+      "evidence": [
+       {
+        "quote": "It should look modern and really pop",
+        "context_before": "need a website. ",
+        "context_after": ". People should be able to "
+       }
+      ],
+      "question": {
+       "priority": "P3",
+       "text": "What specific design style, color scheme, or visual references do you have in mind for making the site look modern and pop?"
+      }
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "People should be able to see the menu",
+      "reason": "The client clearly requests the menu to be visible on the site.",
+      "evidence": [
+       {
+        "quote": "see our menu",
+        "context_before": "ple should be able to ",
+        "context_after": " and maybe order online?"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "unclear",
+      "category": "functional",
+      "modality": "optional",
+      "condition": "",
+      "claim": "People should maybe order online",
+      "reason": "The client expresses online ordering as a tentative possibility rather than a firm requirement.",
+      "evidence": [
+       {
+        "quote": "maybe order online",
+        "context_before": "able to see our menu and ",
+        "context_after": "? Hoping to have it up soon."
+       }
+      ],
+      "question": {
+       "priority": "P1",
+       "text": "Should the online ordering feature be included in the initial version of the website?"
+      }
+     },
+     {
+      "status": "unclear",
+      "category": "timeline",
+      "modality": "required",
+      "condition": "",
+      "claim": "The website should be up soon",
+      "reason": "Soon is a subjective and imprecise timeframe.",
+      "evidence": [
+       {
+        "quote": "Hoping to have it up soon",
+        "context_before": "maybe order online? ",
+        "context_after": ". Thanks!"
+       }
+      ],
+      "question": {
+       "priority": "P2",
+       "text": "What is your target launch date for the website?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Which platform or content management system the website must be built on",
+      "reason": "Without knowing the platform, quoting a fixed price and determining compatibility with features like online ordering is impossible.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Do you have a preferred platform or content management system for the website, such as WordPress, Shopify, or Squarespace?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "content",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Who will provide the text content and images for the website",
+      "reason": "If the freelancer must create all copy and menu photography, the scope and pricing will change significantly.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Will you be providing the menu text and photos, or do you need help creating them?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": null
+}

@@ -1,0 +1,169 @@
+{
+ "case": "DEV-16",
+ "system": "B0",
+ "at": "2026-12-31T15:37:54+00:00",
+ "seconds": 5.218,
+ "attempts": 1,
+ "state": "complete",
+ "output": {
+  "state": "complete",
+  "malformed": 0,
+  "excess": 0,
+  "records": [
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "A children's picture book is illustrated.",
+    "reason": "The client explicitly requests a children's picture book to be illustrated.",
+    "evidence": [
+     {
+      "quote": "I want a children's picture book illustrated",
+      "context_before": "<client_request_7b997097b850401a>\n",
+      "context_after": ": 12 full-page pictures in w"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "confirmed",
+    "category": "functional",
+    "modality": "required",
+    "condition": "",
+    "claim": "The work includes 12 full-page pictures in watercolour.",
+    "reason": "The client clearly specifies the exact quantity, format, and medium for the pictures.",
+    "evidence": [
+     {
+      "quote": "12 full-page pictures in watercolour",
+      "context_before": "en's picture book illustrated: ",
+      "context_after": ". Please keep it strictly black a"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "unclear",
+    "category": "design",
+    "modality": "required",
+    "condition": "",
+    "claim": "Please keep it strictly black and white.",
+    "reason": "It contradicts the earlier requirement for watercolour pictures.",
+    "evidence": [
+     {
+      "quote": "Please keep it strictly black and white.",
+      "context_before": "watercolour. ",
+      "context_after": " The main character is Pim, a s"
+     }
+    ],
+    "question": {
+     "priority": "P1",
+     "text": "Should the illustrations be in watercolour or strictly black and white?"
+    }
+   },
+   {
+    "status": "confirmed",
+    "category": "content",
+    "modality": "required",
+    "condition": "",
+    "claim": "The main character is Pim, a shy hedgehog.",
+    "reason": "The client states the main character's name and description plainly.",
+    "evidence": [
+     {
+      "quote": "The main character is Pim, a shy hedgehog.",
+      "context_before": "trictly black and white. ",
+      "context_after": " You have complete freedom with h"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "unclear",
+    "category": "design",
+    "modality": "required",
+    "condition": "",
+    "claim": "You have complete freedom with how Pim looks.",
+    "reason": "It directly contradicts the subsequent instruction that Pim must look exactly like the sketch.",
+    "evidence": [
+     {
+      "quote": "You have complete freedom with how Pim looks.",
+      "context_before": "m, a shy hedgehog. ",
+      "context_after": " Pim must look exactly like the s"
+     }
+    ],
+    "question": {
+     "priority": "P1",
+     "text": "Do you have complete freedom with how Pim looks, or must it match a sketch?"
+    }
+   },
+   {
+    "status": "unclear",
+    "category": "design",
+    "modality": "required",
+    "condition": "",
+    "claim": "Pim must look exactly like the sketch I'll send.",
+    "reason": "It directly contradicts the earlier statement that you have complete freedom with how Pim looks.",
+    "evidence": [
+     {
+      "quote": "Pim must look exactly like the sketch I'll send.",
+      "context_before": "with how Pim looks. ",
+      "context_after": " I need files ready for printing."
+     }
+    ],
+    "question": {
+     "priority": "P1",
+     "text": "Do you have complete freedom with how Pim looks, or must it match a sketch?"
+    }
+   },
+   {
+    "status": "confirmed",
+    "category": "technical",
+    "modality": "required",
+    "condition": "",
+    "claim": "I need files ready for printing.",
+    "reason": "The client plainly states the requirement for print-ready files.",
+    "evidence": [
+     {
+      "quote": "I need files ready for printing.",
+      "context_before": "ctly like the sketch I'll send. ",
+      "context_after": "\n</client_request_7b997097b850401a>"
+     }
+    ],
+    "question": null
+   },
+   {
+    "status": "missing",
+    "category": "technical",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The exact dimensions, bleed, and color profile required for the print-ready files.",
+    "reason": "Without print specifications, the final files may not meet the printer's technical requirements.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "What are the exact trim size, bleed requirements, and color profile for the print-ready files?"
+    }
+   },
+   {
+    "status": "missing",
+    "category": "timeline",
+    "modality": "undetermined",
+    "condition": "",
+    "claim": "The deadline or delivery date for the completed picture book.",
+    "reason": "Without a timeline, it is impossible to schedule the work or agree on a delivery date.",
+    "evidence": [],
+    "question": {
+     "priority": "P2",
+     "text": "What is the deadline or required delivery date for the illustrations?"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"A children's picture book is illustrated.\",\n      \"reason\": \"The client explicitly requests a children's picture book to be illustrated.\",\n      \"evidence\": [\n        {\n          \"quote\": \"I want a children's picture book illustrated\",\n          \"context_before\": \"<client_request_7b997097b850401a>\\n\",\n          \"context_after\": \": 12 full-page pictures in w\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"functional\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The work includes 12 full-page pictures in watercolour.\",\n      \"reason\": \"The client clearly specifies the exact quantity, format, and medium for the pictures.\",\n      \"evidence\": [\n        {\n          \"quote\": \"12 full-page pictures in watercolour\",\n          \"context_before\": \"en's picture book illustrated: \",\n          \"context_after\": \". Please keep it strictly black a\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"design\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Please keep it strictly black and white.\",\n      \"reason\": \"It contradicts the earlier requirement for watercolour pictures.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Please keep it strictly black and white.\",\n          \"context_before\": \"watercolour. \",\n          \"context_after\": \" The main character is Pim, a s\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"Should the illustrations be in watercolour or strictly black and white?\"\n      }\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"content\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The main character is Pim, a shy hedgehog.\",\n      \"reason\": \"The client states the main character's name and description plainly.\",\n      \"evidence\": [\n        {\n          \"quote\": \"The main character is Pim, a shy hedgehog.\",\n          \"context_before\": \"trictly black and white. \",\n          \"context_after\": \" You have complete freedom with h\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"design\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"You have complete freedom with how Pim looks.\",\n      \"reason\": \"It directly contradicts the subsequent instruction that Pim must look exactly like the sketch.\",\n      \"evidence\": [\n        {\n          \"quote\": \"You have complete freedom with how Pim looks.\",\n          \"context_before\": \"m, a shy hedgehog. \",\n          \"context_after\": \" Pim must look exactly like the s\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"Do you have complete freedom with how Pim looks, or must it match a sketch?\"\n      }\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"design\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Pim must look exactly like the sketch I'll send.\",\n      \"reason\": \"It directly contradicts the earlier statement that you have complete freedom with how Pim looks.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Pim must look exactly like the sketch I'll send.\",\n          \"context_before\": \"with how Pim looks. \",\n          \"context_after\": \" I need files ready for printing.\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"Do you have complete freedom with how Pim looks, or must it match a sketch?\"\n      }\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"technical\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"I need files ready for printing.\",\n      \"reason\": \"The client plainly states the requirement for print-ready files.\",\n      \"evidence\": [\n        {\n          \"quote\": \"I need files ready for printing.\",\n          \"context_before\": \"ctly like the sketch I'll send. \",\n          \"context_after\": \"\\n</client_request_7b997097b850401a>\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"technical\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The exact dimensions, bleed, and color profile required for the print-ready files.\",\n      \"reason\": \"Without print specifications, the final files may not meet the printer's technical requirements.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What are the exact trim size, bleed requirements, and color profile for the print-ready files?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"timeline\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"The deadline or delivery date for the completed picture book.\",\n      \"reason\": \"Without a timeline, it is impossible to schedule the work or agree on a delivery date.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"What is the deadline or required delivery date for the illustrations?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 5.218
+  }
+ ]
+}

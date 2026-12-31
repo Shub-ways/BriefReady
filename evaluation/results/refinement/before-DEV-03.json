@@ -1,0 +1,168 @@
+{
+ "case": "DEV-03",
+ "prompt": "before",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.7,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The organization is an animal shelter",
+      "reason": "The client explicitly states what organisation needs the handbook.",
+      "evidence": [
+       {
+        "quote": "Our animal shelter",
+        "context_before": "",
+        "context_after": " needs a printed handbook for new"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The project delivers a printed handbook for new volunteers",
+      "reason": "The client clearly specifies the deliverable format and target audience.",
+      "evidence": [
+       {
+        "quote": "a printed handbook for new volunteers.",
+        "context_before": "needs ",
+        "context_after": " It has to cover feeding times, "
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook covers feeding times",
+      "reason": "The client explicitly lists feeding times as a required topic.",
+      "evidence": [
+       {
+        "quote": "feeding times,",
+        "context_before": "cover ",
+        "context_after": " the cleaning routine and what t"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook covers the cleaning routine",
+      "reason": "The client explicitly lists the cleaning routine as a required topic.",
+      "evidence": [
+       {
+        "quote": "the cleaning routine",
+        "context_before": "s, ",
+        "context_after": " and what to do if an animal bi"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook covers what to do if an animal bites",
+      "reason": "The client explicitly lists bite procedures as a required topic.",
+      "evidence": [
+       {
+        "quote": "what to do if an animal bites.",
+        "context_before": "ine and ",
+        "context_after": " A5 size so it fits in a coat"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "design",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook is A5 size so it fits in a coat pocket",
+      "reason": "The client specifies the physical size requirements.",
+      "evidence": [
+       {
+        "quote": "A5 size so it fits in a coat pocket.",
+        "context_before": "n animal bites. ",
+        "context_after": " We start training on 3 May."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "timeline",
+      "modality": "required",
+      "condition": "",
+      "claim": "Training starts on 3 May",
+      "reason": "The client states the date when training begins.",
+      "evidence": [
+       {
+        "quote": "We start training on 3 May.",
+        "context_before": "in a coat pocket. ",
+        "context_after": ""
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "content",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "What text, images, or branding materials are provided for the handbook content",
+      "reason": "Without knowing if content is provided or needs to be written from scratch, the scope and effort cannot be determined.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "Are you providing all the written text and images for the handbook, or do we need to write and source them?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "design",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "The design style or page count of the printed handbook",
+      "reason": "Printing costs and layout time depend on the page count and design specifications.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Do you have specific brand guidelines, color preferences, or an estimated page count for the handbook?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "budget",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "The print run quantity and delivery location",
+      "reason": "Printing and shipping costs depend entirely on how many copies are needed and where they must be sent.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "How many printed copies of the handbook do you need, and what address should they be delivered to?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": null
+}

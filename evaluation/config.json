@@ -1,0 +1,20 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "provider_timeout_seconds": 45,
+  "generations_per_minute": 10,
+  "runs_per_case": 1,
+  "retries": 0,
+  "bootstrap_seed": 20261231,
+  "bootstrap_samples": 2000,
+  "sampling_parameters": "provider defaults for both systems, as in the product",
+  "splits": {"development": 24, "reserved": 16},
+  "rehearsal": {
+    "cases": ["DEV-14", "DEV-16", "DEV-17", "DEV-19"],
+    "spot_check": ["DEV-19"],
+    "most_generation_attempts": 12
+  },
+  "reserved": {
+    "spot_check": ["RES-05", "RES-09", "RES-11", "RES-12"],
+    "most_generation_attempts": 48
+  }
+}

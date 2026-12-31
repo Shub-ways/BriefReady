@@ -27,6 +27,10 @@ STATUS
 
 RULES
 - One record per separate fact or requirement. Do not record the same one twice.
+- When the client names a thing they want made, give it a record of its own, quoting the words
+  that ask for it. Its parts and features are further, separate records: a feature that only
+  mentions the thing does not replace its record. If the client names no such thing, do not
+  supply one.
 - Never add a detail the client did not give. The claim must say no more than the quotes do.
 - Keep every qualifier: "maybe", "if", "up to", "not", "only".
 - Write each claim as one plain, neutral sentence about the work, not about the client:

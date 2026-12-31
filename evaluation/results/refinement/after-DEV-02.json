@@ -1,0 +1,511 @@
+{
+ "case": "DEV-02",
+ "prompt": "after",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.7,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The business is a wedding photographer.",
+      "reason": "The client states this fact directly.",
+      "evidence": [
+       {
+        "quote": "I'm a wedding photographer",
+        "context_before": "<client_request_12721ac64413fd5a>\n",
+        "context_after": " and I need a portfolio"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "A portfolio site is built.",
+      "reason": "The client explicitly requests a portfolio site.",
+      "evidence": [
+       {
+        "quote": "I need a portfolio site.",
+        "context_before": "and I'm a wedding photographer ",
+        "context_after": " It should have a gallery"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The site has a gallery for each wedding.",
+      "reason": "The client explicitly asks for a gallery for each wedding.",
+      "evidence": [
+       {
+        "quote": "It should have a gallery for each wedding,",
+        "context_before": "a portfolio site. \n",
+        "context_after": " a contact form and a page"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The site has a contact form.",
+      "reason": "The client explicitly requests a contact form.",
+      "evidence": [
+       {
+        "quote": "a contact form",
+        "context_before": "gallery for each wedding,",
+        "context_after": " and a page with my prices."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The site has a page with prices.",
+      "reason": "The client explicitly asks for a page with their prices.",
+      "evidence": [
+       {
+        "quote": "a page with my prices.",
+        "context_before": "a contact form and ",
+        "context_after": " I'll supply the photos."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The photos are supplied by the client.",
+      "reason": "The client states that they will supply the photos.",
+      "evidence": [
+       {
+        "quote": "I'll supply the photos.",
+        "context_before": "page with my prices. \n",
+        "context_after": " Please don't put my h"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "legal",
+      "modality": "excluded",
+      "condition": "",
+      "claim": "The home address is not put anywhere on the site.",
+      "reason": "The client explicitly instructs not to include their home address anywhere on it.",
+      "evidence": [
+       {
+        "quote": "Please don't put my home address anywhere on it.",
+        "context_before": "supply the photos. \n",
+        "context_after": "\n</client_request_12721ac64413fd5a>"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "The hosting provider or platform for the site is chosen.",
+      "reason": "Without knowing the hosting or platform, deployment and setup costs cannot be determined.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Do you have a preferred hosting provider or content management system (CMS) like WordPress or Squarespace for the site?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "design",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "The visual design style or branding guidelines are provided.",
+      "reason": "Without design direction, the visual appearance of the portfolio cannot be estimated accurately.",
+      "evidence": [],
+      "question": {
+       "priority": "P3",
+       "text": "Do you have any existing branding, color preferences, or example websites that you like for the design?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "review",
+   "seconds": 2.2,
+   "output": {
+    "decisions": [
+     {
+      "id": "REQ-001",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The quote directly supports that the client is a wedding photographer.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-002",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The request explicitly asks for a portfolio site.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-003",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text clearly states the requirement for a wedding gallery.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-004",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The request explicitly includes a contact form.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-005",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client clearly requests a page with prices.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-006",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The statement directly confirms the client supplies the photos.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-007",
+      "verdict": "supported",
+      "modality": "excluded",
+      "conflicts_with": [],
+      "reason": "The quote explicitly forbids putting the home address on the site.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-008",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request does not mention hosting or platforms, and this is important for building the site.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "Do you have a preferred hosting provider or content management system (CMS) like WordPress or Squarespace for the site?"
+      }
+     },
+     {
+      "id": "REQ-009",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request lacks any design preferences, which matters for the project styling.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P3",
+       "text": "Do you have any existing branding, color preferences, or example websites that you like for the design?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "original_text": "I'm a wedding photographer and I need a portfolio site. It should have a gallery for each wedding, a contact form and a page with my prices. I'll supply the photos. Please don't put my home address anywhere on it.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The business is a wedding photographer.",
+    "reason": "The client states this fact directly.",
+    "evidence": [
+     {
+      "quote": "I'm a wedding photographer",
+      "start": 0,
+      "end": 26
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "A portfolio site is built.",
+    "reason": "The client explicitly requests a portfolio site.",
+    "evidence": [
+     {
+      "quote": "I need a portfolio site.",
+      "start": 31,
+      "end": 55
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "The site has a gallery for each wedding.",
+    "reason": "The client explicitly asks for a gallery for each wedding.",
+    "evidence": [
+     {
+      "quote": "It should have a gallery for each wedding,",
+      "start": 56,
+      "end": 98
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "functional",
+    "claim": "The site has a contact form.",
+    "reason": "The client explicitly requests a contact form.",
+    "evidence": [
+     {
+      "quote": "a contact form",
+      "start": 99,
+      "end": 113
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "The site has a page with prices.",
+    "reason": "The client explicitly asks for a page with their prices.",
+    "evidence": [
+     {
+      "quote": "a page with my prices.",
+      "start": 118,
+      "end": 140
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "content",
+    "claim": "The photos are supplied by the client.",
+    "reason": "The client states that they will supply the photos.",
+    "evidence": [
+     {
+      "quote": "I'll supply the photos.",
+      "start": 141,
+      "end": 164
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "legal",
+    "claim": "The home address is not put anywhere on the site.",
+    "reason": "The client explicitly instructs not to include their home address anywhere on it.",
+    "evidence": [
+     {
+      "quote": "Please don't put my home address anywhere on it.",
+      "start": 165,
+      "end": 213
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-008",
+    "category": "technical",
+    "claim": "The hosting provider or platform for the site is chosen.",
+    "reason": "Without knowing the hosting or platform, deployment and setup costs cannot be determined.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-009",
+    "category": "design",
+    "claim": "The visual design style or branding guidelines are provided.",
+    "reason": "Without design direction, the visual appearance of the portfolio cannot be estimated accurately.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P2",
+    "question": "Do you have a preferred hosting provider or content management system (CMS) like WordPress or Squarespace for the site?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P3",
+    "question": "Do you have any existing branding, color preferences, or example websites that you like for the design?",
+    "requirement_ids": [
+     "REQ-009"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The business is a wedding photographer.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "A portfolio site is built.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The site has a gallery for each wedding.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "The site has a contact form.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "The site has a page with prices.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "The photos are supplied by the client.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "text": "The home address is not put anywhere on the site.",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    }
+   ],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: The hosting provider or platform for the site is chosen.",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    },
+    {
+     "text": "Not decided: The visual design style or branding guidelines are provided.",
+     "requirement_ids": [
+      "REQ-009"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "A portfolio site is built.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The site has a gallery for each wedding.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "The site has a contact form.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "id": "DEL-004",
+     "text": "The site has a page with prices.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "id": "DEL-005",
+     "text": "The photos are supplied by the client.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ]
+  }
+ }
+}

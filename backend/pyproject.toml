@@ -1,5 +1,5 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", ".."]
 addopts = "-ra -m 'not live'"
 markers = ["live: calls the real Gemini API and uses quota (run with: pytest -m live -s)"]

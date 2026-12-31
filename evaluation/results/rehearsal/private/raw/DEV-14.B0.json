@@ -1,0 +1,18 @@
+{
+ "case": "DEV-14",
+ "system": "B0",
+ "at": "2026-12-31T15:37:37+00:00",
+ "seconds": 2.609,
+ "attempts": 1,
+ "state": "failed",
+ "output": {
+  "error": "PROVIDER_UNAVAILABLE"
+ },
+ "calls": [
+  {
+   "output": null,
+   "error": "PROVIDER_UNAVAILABLE",
+   "seconds": 2.609
+  }
+ ]
+}

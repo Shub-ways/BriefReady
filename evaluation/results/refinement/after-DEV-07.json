@@ -1,0 +1,465 @@
+{
+ "case": "DEV-07",
+ "prompt": "after",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.9,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "Build an inventory tracker for our two warehouses.",
+      "reason": "The client explicitly requests an inventory tracker for two warehouses as the core deliverable.",
+      "evidence": [
+       {
+        "quote": "Build an inventory tracker for our two warehouses.",
+        "context_before": "<client_request_ca2f0a29daaa10bc>\n",
+        "context_after": " Staff need to add stock and mov"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "Staff need to add stock and move it between warehouses.",
+      "reason": "The client states plainly that staff need these capabilities.",
+      "evidence": [
+       {
+        "quote": "Staff need to add stock and move it between warehouses.",
+        "context_before": "er for our two warehouses. ",
+        "context_after": " If the total stays under $4,0"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "conditional",
+      "condition": "If the total stays under $4,000",
+      "claim": "If the total stays under $4,000, also include barcode scanning.",
+      "reason": "The client specifies barcode scanning conditionally based on the total cost.",
+      "evidence": [
+       {
+        "quote": "If the total stays under $4,000, also include barcode scanning.",
+        "context_before": "rehouses. Staff need to add stock and move it between warehouses. ",
+        "context_after": " Only add email alerts if they don't delay the 15 March launch."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "conditional",
+      "condition": "if they don't delay the 15 March launch",
+      "claim": "Only add email alerts if they don't delay the 15 March launch.",
+      "reason": "The client conditions email alerts strictly on not delaying the launch date.",
+      "evidence": [
+       {
+        "quote": "Only add email alerts if they don't delay the 15 March launch.",
+        "context_before": "o include barcode scanning. ",
+        "context_after": " Spreadsheet export is optional.</client_request_ca2f0a29daaa10bc>"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "optional",
+      "condition": "",
+      "claim": "Spreadsheet export is optional.",
+      "reason": "The client designates spreadsheet export as optional.",
+      "evidence": [
+       {
+        "quote": "Spreadsheet export is optional.",
+        "context_before": "on't delay the 15 March launch. ",
+        "context_after": "</client_request_ca2f0a29daaa10bc>"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "timeline",
+      "modality": "required",
+      "condition": "",
+      "claim": "The launch date is 15 March.",
+      "reason": "The client explicitly states the launch date.",
+      "evidence": [
+       {
+        "quote": "15 March launch",
+        "context_before": "they don't delay the ",
+        "context_after": ". Spreadsheet export is optional."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Which technology stack or platform the inventory tracker must be built on",
+      "reason": "Without knowing the preferred technology stack, quoting a fixed price and determining compatibility is impossible.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "What technology stack, framework, or platform should the inventory tracker be built on?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "How authentication and user roles for staff members are handled",
+      "reason": "Without knowing how staff log in or manage permissions, security and access implementation cannot be estimated.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Do you require user authentication, and should there be different permission roles for staff members?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "review",
+   "seconds": 2.1,
+   "output": {
+    "decisions": [
+     {
+      "id": "REQ-001",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text explicitly states the core requirement for an inventory tracker for two warehouses.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-002",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text directly states staff need to add stock and move it between warehouses.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-003",
+      "verdict": "supported",
+      "modality": "conditional",
+      "conflicts_with": [],
+      "reason": "Barcode scanning is explicitly conditioned on the total staying under $4,000.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-004",
+      "verdict": "supported",
+      "modality": "conditional",
+      "conflicts_with": [],
+      "reason": "Email alerts are explicitly conditioned on not delaying the launch date.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-005",
+      "verdict": "supported",
+      "modality": "optional",
+      "conflicts_with": [],
+      "reason": "The text explicitly states that spreadsheet export is optional.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-006",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The launch date is explicitly mentioned as 15 March.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-007",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request does not mention any technology stack, and it matters for feasibility.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "What technology stack or platform should be used for the inventory tracker?"
+      }
+     },
+     {
+      "id": "REQ-008",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request mentions staff needing to perform actions but leaves authentication details unaddressed.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "How should staff authentication and user access roles be handled?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "original_text": "Build an inventory tracker for our two warehouses. Staff need to add stock and move it between warehouses. If the total stays under $4,000, also include barcode scanning. Only add email alerts if they don't delay the 15 March launch. Spreadsheet export is optional.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "Build an inventory tracker for our two warehouses.",
+    "reason": "The client explicitly requests an inventory tracker for two warehouses as the core deliverable.",
+    "evidence": [
+     {
+      "quote": "Build an inventory tracker for our two warehouses.",
+      "start": 0,
+      "end": 50
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "Staff need to add stock and move it between warehouses.",
+    "reason": "The client states plainly that staff need these capabilities.",
+    "evidence": [
+     {
+      "quote": "Staff need to add stock and move it between warehouses.",
+      "start": 51,
+      "end": 106
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "functional",
+    "claim": "If the total stays under $4,000, also include barcode scanning.",
+    "reason": "The client specifies barcode scanning conditionally based on the total cost.",
+    "evidence": [
+     {
+      "quote": "If the total stays under $4,000, also include barcode scanning.",
+      "start": 107,
+      "end": 170
+     }
+    ],
+    "condition": "If the total stays under $4,000",
+    "status": "confirmed",
+    "modality": "conditional"
+   },
+   {
+    "id": "REQ-004",
+    "category": "functional",
+    "claim": "Only add email alerts if they don't delay the 15 March launch.",
+    "reason": "The client conditions email alerts strictly on not delaying the launch date.",
+    "evidence": [
+     {
+      "quote": "Only add email alerts if they don't delay the 15 March launch.",
+      "start": 171,
+      "end": 233
+     }
+    ],
+    "condition": "if they don't delay the 15 March launch",
+    "status": "confirmed",
+    "modality": "conditional"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "Spreadsheet export is optional.",
+    "reason": "The client designates spreadsheet export as optional.",
+    "evidence": [
+     {
+      "quote": "Spreadsheet export is optional.",
+      "start": 234,
+      "end": 265
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-006",
+    "category": "timeline",
+    "claim": "The launch date is 15 March.",
+    "reason": "The client explicitly states the launch date.",
+    "evidence": [
+     {
+      "quote": "15 March launch",
+      "start": 217,
+      "end": 232
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "technical",
+    "claim": "Which technology stack or platform the inventory tracker must be built on",
+    "reason": "Without knowing the preferred technology stack, quoting a fixed price and determining compatibility is impossible.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "technical",
+    "claim": "How authentication and user roles for staff members are handled",
+    "reason": "Without knowing how staff log in or manage permissions, security and access implementation cannot be estimated.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What technology stack, framework, or platform should the inventory tracker be built on?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "Do you require user authentication, and should there be different permission roles for staff members?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "Build an inventory tracker for our two warehouses.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "Staff need to add stock and move it between warehouses.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The launch date is 15 March.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [
+    {
+     "text": "If the total stays under $4,000, also include barcode scanning.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "Only add email alerts if they don't delay the 15 March launch.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "optional": [
+    {
+     "text": "Spreadsheet export is optional.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ],
+   "open_decisions": [
+    {
+     "text": "Not decided: Which technology stack or platform the inventory tracker must be built on",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: How authentication and user roles for staff members are handled",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "Build an inventory tracker for our two warehouses.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "Staff need to add stock and move it between warehouses.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "If the total stays under $4,000, also include barcode scanning.",
+     "modality": "conditional",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-004",
+     "text": "Only add email alerts if they don't delay the 15 March launch.",
+     "modality": "conditional",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "id": "DEL-005",
+     "text": "Spreadsheet export is optional.",
+     "modality": "optional",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  }
+ }
+}

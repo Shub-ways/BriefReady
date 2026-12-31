@@ -1,0 +1,449 @@
+{
+ "case": "DEV-05",
+ "prompt": "after",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.3,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The business is a yoga studio.",
+      "reason": "The client states plainly what their business is.",
+      "evidence": [
+       {
+        "quote": "We're a yoga studio",
+        "context_before": "",
+        "context_after": " and need a booking page"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The project includes a booking page where members can reserve a class.",
+      "reason": "The client explicitly requests a booking page with this functionality.",
+      "evidence": [
+       {
+        "quote": "need a booking page where members can reserve a class.",
+        "context_before": "We're a yoga studio and ",
+        "context_after": " Payments happen at the"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "technical",
+      "modality": "excluded",
+      "condition": "",
+      "claim": "Online payments must NOT be added.",
+      "reason": "The client explicitly excludes online payments.",
+      "evidence": [
+       {
+        "quote": "do NOT add online payments.",
+        "context_before": "front desk, so ",
+        "context_after": " No blog either. Our logo"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "excluded",
+      "condition": "",
+      "claim": "A blog must not be included.",
+      "reason": "The client explicitly states not to include a blog.",
+      "evidence": [
+       {
+        "quote": "No blog either.",
+        "context_before": " online payments. ",
+        "context_after": " Our logo and brand colours"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "design",
+      "modality": "required",
+      "condition": "",
+      "claim": "The provided logo and brand colours must be used.",
+      "reason": "The client states plainly that their logo and brand colours are ready and must be used.",
+      "evidence": [
+       {
+        "quote": "Our logo and brand colours are ready and must be used.",
+        "context_before": "No blog either. ",
+        "context_after": " A dark mode would be"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "design",
+      "modality": "optional",
+      "condition": "",
+      "claim": "A dark mode is included as a nice-to-have preference.",
+      "reason": "The client states clearly that dark mode is a nice-to-have feature.",
+      "evidence": [
+       {
+        "quote": "A dark mode would be nice to have.",
+        "context_before": "must be used. ",
+        "context_after": ""
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Which booking system or software the booking page must integrate with",
+      "reason": "Without knowing what system manages classes and reservations, the booking page cannot be built.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "Which existing booking system, database, or platform should the booking page integrate with?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "design",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "The specific design files or assets for the logo and brand colours",
+      "reason": "Without the actual logo files and colour codes, the design cannot be implemented accurately.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Can you provide the logo files and specific brand colour codes (such as HEX or RGB)?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "review",
+   "seconds": 2.0,
+   "output": {
+    "decisions": [
+     {
+      "id": "REQ-001",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The request explicitly confirms the business is a yoga studio.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-002",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The request explicitly asks for a booking page for class reservations.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-003",
+      "verdict": "supported",
+      "modality": "excluded",
+      "conflicts_with": [],
+      "reason": "The request explicitly states not to add online payments.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-004",
+      "verdict": "supported",
+      "modality": "excluded",
+      "conflicts_with": [],
+      "reason": "The request explicitly excludes a blog.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-005",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The request explicitly states the logo and brand colours must be used.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-006",
+      "verdict": "supported",
+      "modality": "optional",
+      "conflicts_with": [],
+      "reason": "The request describes dark mode as a nice-to-have feature.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-007",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request mentions a booking page but does not specify how reservations are stored or managed.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P1",
+       "text": "Which existing booking system, database, or platform should the booking page integrate with?"
+      }
+     },
+     {
+      "id": "REQ-008",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request mentions that the logo and brand colours are ready but does not provide the actual assets or specifications.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "Can you provide the logo files and specific brand colour codes (such as HEX or RGB)?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "original_text": "We're a yoga studio and need a booking page where members can reserve a class. Payments happen at the front desk, so do NOT add online payments. No blog either. Our logo and brand colours are ready and must be used. A dark mode would be nice to have.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The business is a yoga studio.",
+    "reason": "The client states plainly what their business is.",
+    "evidence": [
+     {
+      "quote": "We're a yoga studio",
+      "start": 0,
+      "end": 19
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "functional",
+    "claim": "The project includes a booking page where members can reserve a class.",
+    "reason": "The client explicitly requests a booking page with this functionality.",
+    "evidence": [
+     {
+      "quote": "need a booking page where members can reserve a class.",
+      "start": 24,
+      "end": 78
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "technical",
+    "claim": "Online payments must NOT be added.",
+    "reason": "The client explicitly excludes online payments.",
+    "evidence": [
+     {
+      "quote": "do NOT add online payments.",
+      "start": 117,
+      "end": 144
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-004",
+    "category": "functional",
+    "claim": "A blog must not be included.",
+    "reason": "The client explicitly states not to include a blog.",
+    "evidence": [
+     {
+      "quote": "No blog either.",
+      "start": 145,
+      "end": 160
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-005",
+    "category": "design",
+    "claim": "The provided logo and brand colours must be used.",
+    "reason": "The client states plainly that their logo and brand colours are ready and must be used.",
+    "evidence": [
+     {
+      "quote": "Our logo and brand colours are ready and must be used.",
+      "start": 161,
+      "end": 215
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "design",
+    "claim": "A dark mode is included as a nice-to-have preference.",
+    "reason": "The client states clearly that dark mode is a nice-to-have feature.",
+    "evidence": [
+     {
+      "quote": "A dark mode would be nice to have.",
+      "start": 216,
+      "end": 250
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-007",
+    "category": "technical",
+    "claim": "Which booking system or software the booking page must integrate with",
+    "reason": "Without knowing what system manages classes and reservations, the booking page cannot be built.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "design",
+    "claim": "The specific design files or assets for the logo and brand colours",
+    "reason": "Without the actual logo files and colour codes, the design cannot be implemented accurately.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "Which existing booking system, database, or platform should the booking page integrate with?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P2",
+    "question": "Can you provide the logo files and specific brand colour codes (such as HEX or RGB)?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The business is a yoga studio.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The project includes a booking page where members can reserve a class.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The provided logo and brand colours must be used.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "text": "Online payments must NOT be added.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "A blog must not be included.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "conditional": [],
+   "optional": [
+    {
+     "text": "A dark mode is included as a nice-to-have preference.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "open_decisions": [
+    {
+     "text": "Not decided: Which booking system or software the booking page must integrate with",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: The specific design files or assets for the logo and brand colours",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "The project includes a booking page where members can reserve a class.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The provided logo and brand colours must be used.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "A dark mode is included as a nice-to-have preference.",
+     "modality": "optional",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ]
+  }
+ }
+}

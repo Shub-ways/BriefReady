@@ -1,0 +1,4 @@
+Type:
+Reviewer:
+
+(Type is Human or AI. Reviewer is a name, a role, or the AI model.)

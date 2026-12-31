@@ -1,0 +1,510 @@
+{
+ "case": "DEV-03",
+ "prompt": "after",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.0,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "A printed handbook for new volunteers is created.",
+      "reason": "The client explicitly requests a printed handbook for new volunteers.",
+      "evidence": [
+       {
+        "quote": "a printed handbook for new volunteers.",
+        "context_before": "Our animal shelter needs ",
+        "context_after": " It has to cover feeding times"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook covers feeding times.",
+      "reason": "The client explicitly states the handbook must cover feeding times.",
+      "evidence": [
+       {
+        "quote": "feeding times,",
+        "context_before": "It has to cover ",
+        "context_after": " the cleaning routine and what"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook covers the cleaning routine.",
+      "reason": "The client explicitly states the handbook must cover the cleaning routine.",
+      "evidence": [
+       {
+        "quote": "the cleaning routine",
+        "context_before": "It has to cover feeding times, ",
+        "context_after": " and what to do if an animal"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook covers what to do if an animal bites.",
+      "reason": "The client explicitly states the handbook must cover what to do if an animal bites.",
+      "evidence": [
+       {
+        "quote": "what to do if an animal bites.",
+        "context_before": "routine and ",
+        "context_after": " A5 size so it fits in a"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "design",
+      "modality": "required",
+      "condition": "",
+      "claim": "The handbook is A5 size so it fits in a coat pocket.",
+      "reason": "The client specifies the A5 size and its purpose.",
+      "evidence": [
+       {
+        "quote": "A5 size so it fits in a coat pocket.",
+        "context_before": "f an animal bites. ",
+        "context_after": " We start training on 3 May."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "timeline",
+      "modality": "required",
+      "condition": "",
+      "claim": "Training starts on 3 May.",
+      "reason": "The client gives the exact date training starts.",
+      "evidence": [
+       {
+        "quote": "We start training on 3 May.",
+        "context_before": "s in a coat pocket. ",
+        "context_after": ""
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "content",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Which shelter policies or contact details must be included",
+      "reason": "Without knowing what additional information is required, the content scope is incomplete.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Are there any specific shelter policies, emergency numbers, or staff contacts that should be included in the handbook alongside the core topics?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "budget",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "What budget is allocated for printing and design",
+      "reason": "Without a budget, it is impossible to determine page counts, print runs, paper quality, or design complexity.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "What is your budget for the design and printing of the handbook?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "other",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "How many copies of the handbook are needed",
+      "reason": "Without knowing the print run quantity, printing costs and logistics cannot be estimated.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "How many printed copies of the handbook do you need?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "review",
+   "seconds": 2.1,
+   "output": {
+    "decisions": [
+     {
+      "id": "REQ-001",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The request explicitly asks for a printed handbook for new volunteers.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-002",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text confirms that feeding times must be included.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-003",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text confirms that the cleaning routine must be included.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-004",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text confirms instructions for animal bites must be included.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-005",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text specifies A5 size for pocket fit.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-006",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The text provides the training start date.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-007",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The client lists specific topics but does not mention other possible policies or contacts, leaving this open.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P2",
+       "text": "Are there any additional policies or contact details that need to be added to the handbook?"
+      }
+     },
+     {
+      "id": "REQ-008",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request does not state a budget for design and printing.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P1",
+       "text": "What is the available budget for printing and producing these handbooks?"
+      }
+     },
+     {
+      "id": "REQ-009",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The request mentions a handbook but does not state the required number of copies.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P1",
+       "text": "How many copies of the printed handbook need to be produced?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "original_text": "Our animal shelter needs a printed handbook for new volunteers. It has to cover feeding times, the cleaning routine and what to do if an animal bites. A5 size so it fits in a coat pocket. We start training on 3 May.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "functional",
+    "claim": "A printed handbook for new volunteers is created.",
+    "reason": "The client explicitly requests a printed handbook for new volunteers.",
+    "evidence": [
+     {
+      "quote": "a printed handbook for new volunteers.",
+      "start": 25,
+      "end": 63
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "content",
+    "claim": "The handbook covers feeding times.",
+    "reason": "The client explicitly states the handbook must cover feeding times.",
+    "evidence": [
+     {
+      "quote": "feeding times,",
+      "start": 80,
+      "end": 94
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "content",
+    "claim": "The handbook covers the cleaning routine.",
+    "reason": "The client explicitly states the handbook must cover the cleaning routine.",
+    "evidence": [
+     {
+      "quote": "the cleaning routine",
+      "start": 95,
+      "end": 115
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "content",
+    "claim": "The handbook covers what to do if an animal bites.",
+    "reason": "The client explicitly states the handbook must cover what to do if an animal bites.",
+    "evidence": [
+     {
+      "quote": "what to do if an animal bites.",
+      "start": 120,
+      "end": 150
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "design",
+    "claim": "The handbook is A5 size so it fits in a coat pocket.",
+    "reason": "The client specifies the A5 size and its purpose.",
+    "evidence": [
+     {
+      "quote": "A5 size so it fits in a coat pocket.",
+      "start": 151,
+      "end": 187
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "timeline",
+    "claim": "Training starts on 3 May.",
+    "reason": "The client gives the exact date training starts.",
+    "evidence": [
+     {
+      "quote": "We start training on 3 May.",
+      "start": 188,
+      "end": 215
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-007",
+    "category": "content",
+    "claim": "Which shelter policies or contact details must be included",
+    "reason": "Without knowing what additional information is required, the content scope is incomplete.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "budget",
+    "claim": "What budget is allocated for printing and design",
+    "reason": "Without a budget, it is impossible to determine page counts, print runs, paper quality, or design complexity.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-009",
+    "category": "other",
+    "claim": "How many copies of the handbook are needed",
+    "reason": "Without knowing the print run quantity, printing costs and logistics cannot be estimated.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What is your budget for the design and printing of the handbook?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "How many printed copies of the handbook do you need?",
+    "requirement_ids": [
+     "REQ-009"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "Are there any specific shelter policies, emergency numbers, or staff contacts that should be included in the handbook alongside the core topics?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "A printed handbook for new volunteers is created.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The handbook covers feeding times.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The handbook covers the cleaning routine.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "text": "The handbook covers what to do if an animal bites.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "The handbook is A5 size so it fits in a coat pocket.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    },
+    {
+     "text": "Training starts on 3 May.",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: Which shelter policies or contact details must be included",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: What budget is allocated for printing and design",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    },
+    {
+     "text": "Not decided: How many copies of the handbook are needed",
+     "requirement_ids": [
+      "REQ-009"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "A printed handbook for new volunteers is created.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "id": "DEL-002",
+     "text": "The handbook covers feeding times.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "id": "DEL-003",
+     "text": "The handbook covers the cleaning routine.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    },
+    {
+     "id": "DEL-004",
+     "text": "The handbook covers what to do if an animal bites.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "id": "DEL-005",
+     "text": "The handbook is A5 size so it fits in a coat pocket.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  }
+ }
+}

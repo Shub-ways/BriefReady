@@ -1,0 +1,155 @@
+{
+ "case": "DEV-02",
+ "prompt": "before",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 2.9,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The business type is a wedding photographer.",
+      "reason": "The client explicitly states their profession.",
+      "evidence": [
+       {
+        "quote": "I'm a wedding photographer",
+        "context_before": "<client_request_ed31d4b6e256e612>\n",
+        "context_after": " and I need a portfolio site. It sh"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The deliverable is a portfolio site.",
+      "reason": "The client directly asks for this deliverable.",
+      "evidence": [
+       {
+        "quote": "I need a portfolio site.",
+        "context_before": "er and I need a portfolio site.",
+        "context_after": " It should have a gallery for each "
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The site has a gallery for each wedding.",
+      "reason": "The client lists this feature as a requirement.",
+      "evidence": [
+       {
+        "quote": "It should have a gallery for each wedding,",
+        "context_before": "need a portfolio site. It should have ",
+        "context_after": " a contact form and a page with my pr"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The site includes a contact form.",
+      "reason": "The client lists this feature as a requirement.",
+      "evidence": [
+       {
+        "quote": "a contact form",
+        "context_before": "ry for each wedding, a contact form",
+        "context_after": " and a page with my prices."
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "functional",
+      "modality": "required",
+      "condition": "",
+      "claim": "The site includes a page with prices.",
+      "reason": "The client specifies this page requirement.",
+      "evidence": [
+       {
+        "quote": "a page with my prices.",
+        "context_before": "orm and a page with my prices.",
+        "context_after": " I'll supply the photos. Please don"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "content",
+      "modality": "required",
+      "condition": "",
+      "claim": "The photos will be supplied by the client.",
+      "reason": "The client states they will provide the photos.",
+      "evidence": [
+       {
+        "quote": "I'll supply the photos.",
+        "context_before": "age with my prices. I'll supply the photos.",
+        "context_after": " Please don't put my home address "
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "legal",
+      "modality": "excluded",
+      "condition": "",
+      "claim": "The home address must not be put anywhere on the site.",
+      "reason": "The client explicitly forbids putting their home address on the site.",
+      "evidence": [
+       {
+        "quote": "Please don't put my home address anywhere on it.",
+        "context_before": "ply the photos. Please don't put my home address anywhere on it.",
+        "context_after": "\n</client_request_ed31d4b6e256e612>"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "design",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Visual design preferences or branding guidelines for the portfolio site.",
+      "reason": "Without design preferences, the visual direction of the site is completely unknown.",
+      "evidence": [],
+      "question": {
+       "priority": "P2",
+       "text": "Do you have any existing branding, color schemes, or design examples you would like us to follow?"
+      }
+     },
+     {
+      "status": "missing",
+      "category": "technical",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "The hosting platform or Content Management System to be used.",
+      "reason": "Without knowing the preferred platform or CMS, deployment and handover requirements cannot be determined.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "Which hosting provider or Content Management System (CMS) would you like the site built on?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": null
+}

@@ -1,0 +1,282 @@
+{
+ "case": "DEV-04",
+ "prompt": "after-rerun",
+ "model": "gemini-3.5-flash-lite",
+ "error": null,
+ "raw": [
+  {
+   "stage": "extraction",
+   "seconds": 1.9,
+   "output": {
+    "candidates": [
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The cafe is located on the high street.",
+      "reason": "The client directly states where the cafe is located.",
+      "evidence": [
+       {
+        "quote": "Our café on the high street",
+        "context_before": "",
+        "context_after": " is dead on weekday after"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "context",
+      "modality": "required",
+      "condition": "",
+      "claim": "The cafe experiences low customer traffic on weekday afternoons.",
+      "reason": "The client explicitly states that the business is dead during this time.",
+      "evidence": [
+       {
+        "quote": "is dead on weekday afternoons",
+        "context_before": "Our café on the high street ",
+        "context_after": " and we'd love to get more"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "objective",
+      "modality": "required",
+      "condition": "",
+      "claim": "The cafe aims to increase customer attendance during weekday afternoons.",
+      "reason": "The client states the goal to get more people in during that time.",
+      "evidence": [
+       {
+        "quote": "we'd love to get more people in then",
+        "context_before": "s dead on weekday afternoons and ",
+        "context_after": ". We've got about £500 to s"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "confirmed",
+      "category": "budget",
+      "modality": "required",
+      "condition": "",
+      "claim": "The budget is approximately £500.",
+      "reason": "The client clearly states the available budget amount.",
+      "evidence": [
+       {
+        "quote": "We've got about £500 to spend.",
+        "context_before": "et more people in then. ",
+        "context_after": " Can you help?"
+       }
+      ],
+      "question": null
+     },
+     {
+      "status": "missing",
+      "category": "functional",
+      "modality": "undetermined",
+      "condition": "",
+      "claim": "Which marketing channels or promotional activities will be used",
+      "reason": "Without knowing what actions to take, the project scope cannot be defined or priced.",
+      "evidence": [],
+      "question": {
+       "priority": "P1",
+       "text": "What kind of marketing or promotional activities would you like to run within your £500 budget?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "review",
+   "seconds": 1.3,
+   "output": {
+    "decisions": [
+     {
+      "id": "REQ-001",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client explicitly states that their cafe is on the high street.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-002",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client confirms low traffic by stating the cafe is dead on weekday afternoons.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-003",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client directly expresses the goal to attract more people during weekday afternoons.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-004",
+      "verdict": "supported",
+      "modality": "required",
+      "conflicts_with": [],
+      "reason": "The client clearly specifies having about £500 to spend.",
+      "question_is_redundant": true,
+      "question": null
+     },
+     {
+      "id": "REQ-005",
+      "verdict": "supported",
+      "modality": "undetermined",
+      "conflicts_with": [],
+      "reason": "The specific channels are not mentioned in the request and are necessary to define the project scope.",
+      "question_is_redundant": false,
+      "question": {
+       "priority": "P1",
+       "text": "What kind of marketing or promotional activities would you like to run within your £500 budget?"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "original_text": "Our café on the high street is dead on weekday afternoons and we'd love to get more people in then. We've got about £500 to spend. Can you help?",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The cafe is located on the high street.",
+    "reason": "The client directly states where the cafe is located.",
+    "evidence": [
+     {
+      "quote": "Our café on the high street",
+      "start": 0,
+      "end": 27
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "context",
+    "claim": "The cafe experiences low customer traffic on weekday afternoons.",
+    "reason": "The client explicitly states that the business is dead during this time.",
+    "evidence": [
+     {
+      "quote": "is dead on weekday afternoons",
+      "start": 28,
+      "end": 57
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "objective",
+    "claim": "The cafe aims to increase customer attendance during weekday afternoons.",
+    "reason": "The client states the goal to get more people in during that time.",
+    "evidence": [
+     {
+      "quote": "we'd love to get more people in then",
+      "start": 62,
+      "end": 98
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-004",
+    "category": "budget",
+    "claim": "The budget is approximately £500.",
+    "reason": "The client clearly states the available budget amount.",
+    "evidence": [
+     {
+      "quote": "We've got about £500 to spend.",
+      "start": 100,
+      "end": 130
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-005",
+    "category": "functional",
+    "claim": "Which marketing channels or promotional activities will be used",
+    "reason": "Without knowing what actions to take, the project scope cannot be defined or priced.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What kind of marketing or promotional activities would you like to run within your £500 budget?",
+    "requirement_ids": [
+     "REQ-005"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [
+    {
+     "text": "The cafe aims to increase customer attendance during weekday afternoons.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    }
+   ],
+   "confirmed_requirements": [
+    {
+     "text": "The cafe is located on the high street.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The cafe experiences low customer traffic on weekday afternoons.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "The budget is approximately £500.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    }
+   ],
+   "exclusions": [],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Not decided: Which marketing channels or promotional activities will be used",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": []
+  }
+ }
+}

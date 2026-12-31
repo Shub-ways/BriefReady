@@ -1,0 +1,236 @@
+{
+ "case": "DEV-14",
+ "system": "F1",
+ "at": "2026-12-31T15:37:39+00:00",
+ "seconds": 12.61,
+ "attempts": 2,
+ "state": "complete",
+ "output": {
+  "original_text": "Hey, our startup's branding feels tired. Can you freshen things up? Nothing crazy, just more us. We were thinking something around the colours maybe. Money's tight.",
+  "state": "complete",
+  "issues": [],
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "category": "context",
+    "claim": "The business is a startup.",
+    "reason": "The client explicitly states they have a startup.",
+    "evidence": [
+     {
+      "quote": "our startup's",
+      "start": 5,
+      "end": 18
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-002",
+    "category": "design",
+    "claim": "The branding needs to be freshened up.",
+    "reason": "The client plainly asks to freshen things up.",
+    "evidence": [
+     {
+      "quote": "Can you freshen things up?",
+      "start": 41,
+      "end": 67
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-003",
+    "category": "design",
+    "claim": "The update must not be crazy.",
+    "reason": "The client explicitly restricts the design approach to not be crazy.",
+    "evidence": [
+     {
+      "quote": "Nothing crazy",
+      "start": 68,
+      "end": 81
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "excluded"
+   },
+   {
+    "id": "REQ-004",
+    "category": "design",
+    "claim": "The update possibly involves the colours.",
+    "reason": "The client expresses a tentative thought about the colours using 'maybe'.",
+    "evidence": [
+     {
+      "quote": "We were thinking something around the colours maybe.",
+      "start": 97,
+      "end": 149
+     }
+    ],
+    "condition": null,
+    "status": "unclear",
+    "modality": "optional"
+   },
+   {
+    "id": "REQ-005",
+    "category": "budget",
+    "claim": "Money is tight.",
+    "reason": "The client states their budget constraint plainly.",
+    "evidence": [
+     {
+      "quote": "Money's tight.",
+      "start": 150,
+      "end": 164
+     }
+    ],
+    "condition": null,
+    "status": "confirmed",
+    "modality": "required"
+   },
+   {
+    "id": "REQ-006",
+    "category": "budget",
+    "claim": "What the specific budget limit is for the branding refresh",
+    "reason": "Without a specific budget or maximum amount, it is impossible to quote fixed pricing for the work.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-007",
+    "category": "design",
+    "claim": "Which specific brand assets need to be updated",
+    "reason": "Without knowing which assets are included, the scope of the design work cannot be determined.",
+    "status": "missing",
+    "modality": "undetermined"
+   },
+   {
+    "id": "REQ-008",
+    "category": "timeline",
+    "claim": "When the project needs to be completed",
+    "reason": "Without a deadline, it is impossible to schedule the work or confirm availability.",
+    "status": "missing",
+    "modality": "undetermined"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q-001",
+    "priority": "P1",
+    "question": "What is your maximum budget for this project?",
+    "requirement_ids": [
+     "REQ-006"
+    ]
+   },
+   {
+    "id": "Q-002",
+    "priority": "P1",
+    "question": "Which brand assets need to be updated (e.g., logo, business cards, brand guidelines)?",
+    "requirement_ids": [
+     "REQ-007"
+    ]
+   },
+   {
+    "id": "Q-003",
+    "priority": "P2",
+    "question": "Would you like us to focus specifically on updating the colour palette?",
+    "requirement_ids": [
+     "REQ-004"
+    ]
+   },
+   {
+    "id": "Q-004",
+    "priority": "P2",
+    "question": "By what date do you need this branding refresh completed?",
+    "requirement_ids": [
+     "REQ-008"
+    ]
+   }
+  ],
+  "brief": {
+   "objective": [],
+   "confirmed_requirements": [
+    {
+     "text": "The business is a startup.",
+     "requirement_ids": [
+      "REQ-001"
+     ]
+    },
+    {
+     "text": "The branding needs to be freshened up.",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    },
+    {
+     "text": "Money is tight.",
+     "requirement_ids": [
+      "REQ-005"
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "text": "The update must not be crazy.",
+     "requirement_ids": [
+      "REQ-003"
+     ]
+    }
+   ],
+   "conditional": [],
+   "optional": [],
+   "open_decisions": [
+    {
+     "text": "Unclear: The update possibly involves the colours.",
+     "requirement_ids": [
+      "REQ-004"
+     ]
+    },
+    {
+     "text": "Not decided: What the specific budget limit is for the branding refresh",
+     "requirement_ids": [
+      "REQ-006"
+     ]
+    },
+    {
+     "text": "Not decided: Which specific brand assets need to be updated",
+     "requirement_ids": [
+      "REQ-007"
+     ]
+    },
+    {
+     "text": "Not decided: When the project needs to be completed",
+     "requirement_ids": [
+      "REQ-008"
+     ]
+    }
+   ]
+  },
+  "checklist": {
+   "items": [
+    {
+     "id": "DEL-001",
+     "text": "The branding needs to be freshened up.",
+     "modality": "required",
+     "requirement_ids": [
+      "REQ-002"
+     ]
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "output": "{\n  \"candidates\": [\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"context\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The business is a startup.\",\n      \"reason\": \"The client explicitly states they have a startup.\",\n      \"evidence\": [\n        {\n          \"quote\": \"our startup's\",\n          \"context_before\": \"Hey, \",\n          \"context_after\": \" branding feels tired.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"design\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"The branding needs to be freshened up.\",\n      \"reason\": \"The client plainly asks to freshen things up.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Can you freshen things up?\",\n          \"context_before\": \"s branding feels tired. \",\n          \"context_after\": \" Nothing crazy, just more us.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"design\",\n      \"modality\": \"excluded\",\n      \"condition\": \"\",\n      \"claim\": \"The update must not be crazy.\",\n      \"reason\": \"The client explicitly restricts the design approach to not be crazy.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Nothing crazy\",\n          \"context_before\": \"freshen things up? \",\n          \"context_after\": \", just more us.\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"unclear\",\n      \"category\": \"design\",\n      \"modality\": \"optional\",\n      \"condition\": \"\",\n      \"claim\": \"The update possibly involves the colours.\",\n      \"reason\": \"The client expresses a tentative thought about the colours using 'maybe'.\",\n      \"evidence\": [\n        {\n          \"quote\": \"We were thinking something around the colours maybe.\",\n          \"context_before\": \"just more us. \",\n          \"context_after\": \" Money's tight.\"\n        }\n      ],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Would you like us to focus specifically on updating the colour palette?\"\n      }\n    },\n    {\n      \"status\": \"confirmed\",\n      \"category\": \"budget\",\n      \"modality\": \"required\",\n      \"condition\": \"\",\n      \"claim\": \"Money is tight.\",\n      \"reason\": \"The client states their budget constraint plainly.\",\n      \"evidence\": [\n        {\n          \"quote\": \"Money's tight.\",\n          \"context_before\": \"around the colours maybe. \",\n          \"context_after\": \"\"\n        }\n      ],\n      \"question\": null\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"budget\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"What the specific budget limit is for the branding refresh\",\n      \"reason\": \"Without a specific budget or maximum amount, it is impossible to quote fixed pricing for the work.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What is your maximum budget for this project?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"design\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"Which specific brand assets need to be updated\",\n      \"reason\": \"Without knowing which assets are included, the scope of the design work cannot be determined.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"Which brand assets need to be updated (e.g., logo, business cards, brand guidelines)?\"\n      }\n    },\n    {\n      \"status\": \"missing\",\n      \"category\": \"timeline\",\n      \"modality\": \"undetermined\",\n      \"condition\": \"\",\n      \"claim\": \"When the project needs to be completed\",\n      \"reason\": \"Without a deadline, it is impossible to schedule the work or confirm availability.\",\n      \"evidence\": [],\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"By what date do you need this branding refresh completed?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 7.187
+  },
+  {
+   "output": "{\n  \"decisions\": [\n    {\n      \"id\": \"REQ-001\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client explicitly mentions their startup.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-002\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The request asks to freshen up the branding.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-003\",\n      \"verdict\": \"supported\",\n      \"modality\": \"excluded\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client states that nothing crazy should be done.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-004\",\n      \"verdict\": \"supported\",\n      \"modality\": \"optional\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client mentions the colors tentatively as a possibility.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P3\",\n        \"text\": \"Would you like us to focus specifically on updating the colour palette?\"\n      }\n    },\n    {\n      \"id\": \"REQ-005\",\n      \"verdict\": \"supported\",\n      \"modality\": \"required\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client states that money is tight.\",\n      \"question_is_redundant\": true,\n      \"question\": null\n    },\n    {\n      \"id\": \"REQ-006\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The exact budget limit is not provided even though money is stated to be tight.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P1\",\n        \"text\": \"What is your maximum budget for this project?\"\n      }\n    },\n    {\n      \"id\": \"REQ-007\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client does not specify which brand assets need to be updated.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"Which brand assets need to be updated (e.g., logo, business cards, brand guidelines)?\"\n      }\n    },\n    {\n      \"id\": \"REQ-008\",\n      \"verdict\": \"supported\",\n      \"modality\": \"undetermined\",\n      \"conflicts_with\": [],\n      \"reason\": \"The client does not mention any deadline for the project.\",\n      \"question_is_redundant\": false,\n      \"question\": {\n        \"priority\": \"P2\",\n        \"text\": \"By what date do you need this branding refresh completed?\"\n      }\n    }\n  ]\n}",
+   "error": null,
+   "seconds": 5.407
+  }
+ ]
+}

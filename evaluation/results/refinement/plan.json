@@ -1,0 +1,17 @@
+{
+  "purpose": "Prompt refinement on development requests. Written before any output was seen.",
+  "problem": "An explicitly requested main deliverable had no record of its own when the client also listed features.",
+  "attempt_limit": 20,
+  "steps": [
+    {"prompt": "before", "calls": "extraction only", "cases": ["DEV-01", "DEV-02", "DEV-03"], "attempts": 3},
+    {"prompt": "after", "calls": "whole pipeline", "cases": ["DEV-01", "DEV-02", "DEV-03", "DEV-04", "DEV-05", "DEV-06", "DEV-07"], "attempts": 14}
+  ],
+  "accept_if": [
+    "DEV-01 to DEV-03: the named deliverable (website, portfolio site, handbook) has its own confirmed required record in the final result, and the listed features still have theirs",
+    "DEV-04 names no deliverable: no confirmed record says that one is to be made",
+    "DEV-05: online payments and blog stay excluded, dark mode stays optional",
+    "DEV-06: both sides of both contradictions stay unclear",
+    "DEV-07: both conditions stay conditional"
+  ],
+  "if_not_accepted": "At most one revision with the attempts that remain. Otherwise keep the old prompt and report the limitation."
+}
