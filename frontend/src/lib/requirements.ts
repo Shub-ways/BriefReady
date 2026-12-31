@@ -11,7 +11,7 @@ export const STATUS_LABELS: Record<Status, string> = {
 };
 
 /** Confirmed records in these categories describe the project; they are not work to deliver. */
-const FACT_CATEGORIES: Category[] = ["objective", "context", "timeline", "budget"];
+export const FACT_CATEGORIES: Category[] = ["objective", "context", "timeline", "budget"];
 
 export const GROUPS = [
   { id: "required", title: "Required", hint: "The client wants these, with no conditions." },

@@ -48,7 +48,7 @@ export function App() {
 
   function submit(submitted: string): boolean {
     const question =
-      "The new results will replace your review marks and the changes you have not downloaded. Analyze anyway?";
+      "The new results will replace your review marks, recorded decisions and the changes you have not downloaded. Analyze anyway?";
     if (unsaved && !running && !window.confirm(question)) return false;
     return analysis.submit(submitted);
   }

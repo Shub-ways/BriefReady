@@ -80,7 +80,8 @@ test("highlights every quote exactly, after emoji and line breaks", async () => 
   expect(complete.original_text).toMatch(/👋[\s\S]*\n/u);
   for (const record of complete.requirements) {
     if (record.status === "missing") {
-      expect(within(card(record.id)).queryByRole("button")).toBeNull();
+      expect(within(card(record.id)).queryByRole("button", { name: /Show in request/ })).toBeNull();
+      expect(card(record.id).querySelector("q")).toBeNull();
       continue;
     }
     await user.click(within(card(record.id)).getByRole("button", { name: /Show in request/ }));

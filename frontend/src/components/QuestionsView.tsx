@@ -1,43 +1,132 @@
-import type { ClarificationQuestion, Priority } from "../contracts/generated";
-import { questionList } from "../lib/exports";
-import { PRIORITIES, type Requirement } from "../lib/requirements";
+import { useState } from "react";
+import type { AnalysisResponse, Priority } from "../contracts/generated";
+import {
+  type DecisionAction,
+  type DecisionState,
+  isOpen,
+  openQuestions,
+  settledIds,
+  type Topic,
+  topicsOf,
+} from "../lib/decisions";
+import {
+  clientMessage,
+  downloadMarkdown,
+  NOTHING_OPEN,
+  openQuestionsMarkdown,
+} from "../lib/exports";
+import { PRIORITIES } from "../lib/requirements";
 import { CopyButton } from "./CopyButton";
+import { Icon } from "./Icon";
+import { TopicCard } from "./TopicCard";
 
 interface Props {
-  questions: ClarificationQuestion[];
-  requirements: readonly Requirement[];
+  result: AnalysisResponse;
+  state: DecisionState;
+  dispatch: (action: DecisionAction) => void;
   onOpenRequirement: (id: string) => void;
+  onDownloadRecord: () => void;
 }
 
-export function QuestionsView({ questions, requirements, onOpenRequirement }: Props) {
-  if (!questions.length) {
-    return (
-      <p className="card empty">
-        The analysis suggested no questions. Check the unclear and missing items yourself before
-        relying on that.
-      </p>
-    );
-  }
-  const claimOf = (id: string) => requirements.find((r) => r.id === id)?.claim;
-  const inPriority = (priority: Priority) => questions.filter((q) => q.priority === priority);
+export function QuestionsView(props: Props) {
+  const { result, state, dispatch, onOpenRequirement, onDownloadRecord } = props;
+  const [withQuotes, setWithQuotes] = useState(false);
+  const topics = topicsOf(result);
+  const settled = settledIds(state.decisions);
+  const open = result.requirements.filter((r) => isOpen(r) && !settled.has(r.id));
+  const message = clientMessage(openQuestions(topics, state), withQuotes);
+
+  const card = (topic: Topic) => (
+    <TopicCard
+      key={topic.id}
+      topic={topic}
+      state={state}
+      result={result}
+      dispatch={dispatch}
+      onOpenRequirement={onOpenRequirement}
+    />
+  );
+  const inPriority = (priority: Priority) =>
+    topics.filter((topic) => topic.question?.priority === priority);
   const priorities = (Object.keys(PRIORITIES) as Priority[]).filter((p) => inPriority(p).length);
+  const unasked = topics.filter((topic) => !topic.question);
 
   return (
     <div className="with-rail">
       <aside className="rail" aria-label="About these questions">
-        <p>Send these to the client to settle what is unclear or missing, most urgent first.</p>
+        <p role="status">
+          {open.length ? (
+            <>
+              <strong>Still to decide:</strong> {open.map((r) => r.id).join(", ")}
+            </>
+          ) : topics.length ? (
+            NOTHING_OPEN
+          ) : (
+            "The analysis found no open items."
+          )}
+        </p>
+        {message && (
+          <>
+            <div className="message">
+              <p id="message-title">
+                <strong>Message to the client</strong>
+              </p>
+              <div
+                className="message-text"
+                role="group"
+                aria-labelledby="message-title"
+                tabIndex={0}
+              >
+                {message}
+              </div>
+              <label className="choice">
+                <input
+                  type="checkbox"
+                  checked={withQuotes}
+                  onChange={(event) => setWithQuotes(event.target.checked)}
+                />
+                <span>Quote the client&rsquo;s own words</span>
+              </label>
+            </div>
+            <div className="rail-actions">
+              <CopyButton
+                className="button primary"
+                text={message}
+                label={settled.size ? "Copy open questions" : "Copy all questions"}
+              />
+            </div>
+            <p className="hint">
+              This is exactly what is copied: plain text without item numbers, priorities or
+              settled questions.
+            </p>
+          </>
+        )}
         <div className="rail-actions">
-          <CopyButton
-            className="button primary"
-            text={questionList(questions)}
-            label="Copy all questions"
-          />
+          <button
+            type="button"
+            className="button"
+            onClick={() =>
+              downloadMarkdown("briefready-open-questions.md", openQuestionsMarkdown(result, state))
+            }
+          >
+            <Icon name="download" /> Open questions .md
+          </button>
+          <button type="button" className="button" onClick={onDownloadRecord}>
+            <Icon name="download" /> Decision record .md
+          </button>
         </div>
         <p className="hint">
-          The copied list is plain text for the client, without item numbers or priorities.
+          Replies and decisions are your own record. They never change the AI findings, and they are
+          gone when you leave the page, so download the record first.
         </p>
       </aside>
       <div className="questions">
+        {!result.questions.length && (
+          <p className="card empty">
+            The analysis suggested no questions. Check the unclear and missing items yourself before
+            relying on that.
+          </p>
+        )}
         {priorities.map((priority) => {
           const { title, hint } = PRIORITIES[priority];
           return (
@@ -48,31 +137,19 @@ export function QuestionsView({ questions, requirements, onOpenRequirement }: Pr
                 </h3>
                 <p className="hint">{hint}</p>
               </div>
-              <ol className="card records">
-                {inPriority(priority).map((question) => (
-                  <li key={question.id} className="question">
-                    <h4>{question.question}</h4>
-                    <CopyButton
-                      className="button quiet"
-                      text={question.question}
-                      label="Copy"
-                      description={`Copy question: ${question.question}`}
-                    />
-                    <ul className="links" aria-label="Settles">
-                      {question.requirement_ids.map((id) => (
-                        <li key={id}>
-                          <button type="button" onClick={() => onOpenRequirement(id)}>
-                            <strong>{id}</strong> {claimOf(id)}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
+              <ol className="card records">{inPriority(priority).map(card)}</ol>
             </section>
           );
         })}
+        {unasked.length > 0 && (
+          <section className="group" aria-labelledby="unasked">
+            <div className="group-header">
+              <h3 id="unasked">Open items without a question</h3>
+              <p className="hint">You can still write a question or record a decision.</p>
+            </div>
+            <ol className="card records">{unasked.map(card)}</ol>
+          </section>
+        )}
       </div>
     </div>
   );

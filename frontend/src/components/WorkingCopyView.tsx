@@ -1,13 +1,25 @@
-import { type Dispatch, type ReactNode, useLayoutEffect, useRef } from "react";
+import type { Dispatch, ReactNode } from "react";
 import type { AnalysisResponse } from "../contracts/generated";
-import { downloadMarkdown, REVIEW_NOTE } from "../lib/exports";
+import { type Decision, decisionOrigin } from "../lib/decisions";
 import {
+  DECISION_NOTE,
+  downloadMarkdown,
+  emptySection,
+  type ListedQuestion,
+  REVIEW_NOTE,
+} from "../lib/exports";
+import {
+  type Conflict,
+  conflictMessage,
   isChanged,
+  OPEN,
   provenance,
+  type ShownLine,
   type WorkingAction,
   type WorkingItem,
 } from "../lib/workingCopy";
 import { CopyButton } from "./CopyButton";
+import { GrowingTextarea } from "./GrowingTextarea";
 import { Icon } from "./Icon";
 
 export type SaveState = "unchanged" | "unsaved" | "downloaded";
@@ -23,7 +35,13 @@ interface Props {
   documentTitle: string;
   intro: string;
   items: WorkingItem[];
+  /** The lines without any edit: the generated ones and those of recorded decisions. */
   generated: WorkingItem[];
+  /** What is left of `items` to show, with conflicts marked. */
+  shown: ShownLine[];
+  removed: number;
+  decisions: readonly Decision[];
+  questions: readonly ListedQuestion[];
   dispatch: Dispatch<WorkingAction>;
   groups: { id: string; title: string }[];
   /** The groups that accept new lines. The others are hidden while empty. */
@@ -34,22 +52,29 @@ interface Props {
   onDownloaded: () => void;
   result: AnalysisResponse;
   onOpenRequirement: (id: string) => void;
+  onOpenDecision: (id: string) => void;
+  /** Shown at the end of the document. */
+  appendix?: ReactNode;
   children?: ReactNode;
 }
 
 /** Outlives the view, which is recreated on each tab switch, so keys never repeat. */
 let addedLines = 0;
+const nextKey = () => `added-${(addedLines += 1)}`;
+
+const lineId = (name: string, item: WorkingItem) => `${name}-line-${item.key}`;
 
 /** An editable list of generated lines, used for both the brief and the checklist. */
 export function WorkingCopyView(props: Props) {
-  const { name, items, generated, dispatch, addTo, markdown, result } = props;
+  const { name, items, generated, shown, removed, dispatch, addTo, markdown, result } = props;
   const changed = isChanged(items, generated);
-  const removed = generated.filter((g) => !items.some((i) => i.key === g.key)).length;
-  const linesIn = (group: string) => items.filter((item) => item.group === group);
+  const conflicts = shown.filter((line) => line.conflict);
+  const linesIn = (group: string) => shown.filter(({ item }) => item.group === group);
   const groups = props.groups.filter((g) => linesIn(g.id).length > 0 || addTo(g.id));
 
   function reset() {
-    if (window.confirm(`Discard your changes and restore the generated ${name}?`)) {
+    const kept = props.decisions.length ? " Recorded decisions stay." : "";
+    if (window.confirm(`Discard your changes and restore the generated ${name}?${kept}`)) {
       dispatch({ type: "reset", items: generated });
     }
   }
@@ -81,6 +106,25 @@ export function WorkingCopyView(props: Props) {
           {SAVE_MESSAGES[props.saveState]}
           {removed > 0 && ` Generated lines removed: ${removed}.`}
         </p>
+        {conflicts.length > 0 && (
+          <div className="notice warning">
+            <Icon name="warning" />
+            <p>
+              Lines that need your choice: {conflicts.length}.{" "}
+              <button
+                type="button"
+                className="link"
+                onClick={() => {
+                  const line = document.getElementById(lineId(name, conflicts[0]!.item));
+                  line?.focus({ preventScroll: true });
+                  line?.scrollIntoView({ block: "center" });
+                }}
+              >
+                Go to the first
+              </button>
+            </p>
+          </div>
+        )}
         <p className="hint">
           {props.intro} This is your working copy: select any line to edit it. Lines you edit or
           add are labelled and have not been checked against the request. Nothing is saved, so
@@ -126,27 +170,32 @@ export function WorkingCopyView(props: Props) {
               </h3>
               {lines.length > 0 && (
                 <ul className="lines">
-                  {lines.map((item) => (
+                  {lines.map(({ item, conflict }) => (
                     <Line
                       key={item.key}
+                      id={lineId(name, item)}
                       item={item}
+                      conflict={conflict}
+                      decision={props.decisions.find((d) => d.id === item.decisionId)}
                       groupTitle={group.title}
                       checkable={name === "checklist"}
                       dispatch={dispatch}
                       onOpenRequirement={props.onOpenRequirement}
+                      onOpenDecision={props.onOpenDecision}
                     />
                   ))}
                 </ul>
               )}
-              {!lines.length && name === "brief" && <p className="empty">None identified.</p>}
+              {!lines.length && name === "brief" && (
+                <p className="empty">{emptySection(group.id, result, props.decisions)}</p>
+              )}
               {addTo(group.id) && (
                 <button
                   type="button"
                   className="button quiet add"
                   aria-label={`Add a line to ${group.title}`}
                   onClick={() => {
-                    addedLines += 1;
-                    dispatch({ type: "add", key: `added-${addedLines}`, group: group.id });
+                    dispatch({ type: "add", key: nextKey(), group: group.id });
                   }}
                 >
                   <Icon name="plus" /> Add a line
@@ -155,14 +204,17 @@ export function WorkingCopyView(props: Props) {
             </section>
           );
         })}
+        {props.appendix}
         <footer className="print-only">
-          {name === "brief" && result.questions.length > 0 && (
+          {name === "brief" && props.questions.length > 0 && (
             <>
               <p className="document-title">Questions for the client</p>
               <ol>
-                {result.questions.map((q) => (
-                  <li key={q.id}>
-                    {q.priority}: {q.question} ({q.requirement_ids.join(", ")})
+                {props.questions.map((q, index) => (
+                  <li key={index}>
+                    {q.priority && `${q.priority}: `}
+                    {q.question} ({q.requirement_ids.join(", ")})
+                    {q.origin && ` (${q.origin} by you)`}
                   </li>
                 ))}
               </ol>
@@ -170,6 +222,7 @@ export function WorkingCopyView(props: Props) {
           )}
           {name === "checklist" && <p>{props.intro}</p>}
           <p>{REVIEW_NOTE}</p>
+          {name === "checklist" && props.decisions.length > 0 && <p>{DECISION_NOTE}</p>}
           {removed > 0 && <p>Generated lines the user removed: {removed}.</p>}
         </footer>
       </article>
@@ -178,29 +231,26 @@ export function WorkingCopyView(props: Props) {
 }
 
 interface LineProps {
+  id: string;
   item: WorkingItem;
+  conflict: Conflict | null;
+  /** The recorded decision this line comes from. */
+  decision: Decision | undefined;
   groupTitle: string;
   checkable: boolean;
   dispatch: Dispatch<WorkingAction>;
   onOpenRequirement: (id: string) => void;
+  onOpenDecision: (id: string) => void;
 }
 
-const growsByItself = () => globalThis.CSS?.supports?.("field-sizing", "content") ?? false;
-
-function Line({ item, groupTitle, checkable, dispatch, onOpenRequirement }: LineProps) {
+function Line(props: LineProps) {
+  const { id, item, conflict, decision, groupTitle, checkable, dispatch, onOpenRequirement } = props;
   const { key, text, original, requirementIds } = item;
   const origin = provenance(item);
   const name = original ?? (text || "new line");
-  const box = useRef<HTMLTextAreaElement>(null);
-
-  useLayoutEffect(() => {
-    if (growsByItself() || !box.current) return;
-    box.current.style.height = "auto";
-    box.current.style.height = `${box.current.scrollHeight + 2}px`;
-  }, [text]);
 
   return (
-    <li className={["line", item.done && "done", !text.trim() && "blank"].filter(Boolean).join(" ")}>
+    <li id={id} tabIndex={-1} className={["line", item.done && "done", !text.trim() && "blank"].filter(Boolean).join(" ")}>
       {checkable && (
         <label className="tick">
           <input
@@ -212,9 +262,7 @@ function Line({ item, groupTitle, checkable, dispatch, onOpenRequirement }: Line
         </label>
       )}
       <div className="line-body">
-        <textarea
-          ref={box}
-          rows={1}
+        <GrowingTextarea
           value={text}
           autoFocus={original === null && text === ""}
           aria-label={`${groupTitle}: ${name}`}
@@ -227,17 +275,30 @@ function Line({ item, groupTitle, checkable, dispatch, onOpenRequirement }: Line
         </p>
         {requirementIds.length > 0 && (
           <p className="traces">
-            {requirementIds.map((id) => (
+            {requirementIds.map((rid) => (
               <button
-                key={id}
+                key={rid}
                 type="button"
                 className="trace"
-                aria-label={`${id}: show the requirement and its evidence`}
-                onClick={() => onOpenRequirement(id)}
+                aria-label={`${rid}: show the requirement and its evidence`}
+                onClick={() => onOpenRequirement(rid)}
               >
-                {id}
+                {rid}
               </button>
             ))}
+          </p>
+        )}
+        {decision && (
+          <p className="line-meta">
+            <button
+              type="button"
+              className="trace"
+              aria-label={`${decision.id}: open the decision`}
+              onClick={() => props.onOpenDecision(decision.id)}
+            >
+              {decision.id}
+            </button>
+            <span className="origin">{decisionOrigin(decision)}</span>
           </p>
         )}
         <p className="line-meta">
@@ -247,7 +308,7 @@ function Line({ item, groupTitle, checkable, dispatch, onOpenRequirement }: Line
               {origin === "added" ? "Added by you" : "Edited by you"}, not verified
             </span>
           )}
-          {origin === "edited" && original !== null && (
+          {origin === "edited" && original !== null && !conflict && (
             <button
               type="button"
               className="link"
@@ -257,6 +318,22 @@ function Line({ item, groupTitle, checkable, dispatch, onOpenRequirement }: Line
             </button>
           )}
         </p>
+        {conflict && (
+          <ConflictNote
+            conflict={conflict}
+            onKeep={() => {
+              const own = { key: nextKey(), group: checkable ? "added" : OPEN };
+              dispatch({ type: "accept", key, conflict, own });
+            }}
+            onAdopt={(line) => dispatch({ type: "adopt", key, line })}
+            onRemove={() =>
+              // An open item that is settled is only hidden, so that reopening brings it back.
+              conflict.kind === "settled" && original !== null
+                ? dispatch({ type: "edit", key, text: original })
+                : dispatch({ type: "remove", key })
+            }
+          />
+        )}
       </div>
       <button
         type="button"
@@ -267,5 +344,41 @@ function Line({ item, groupTitle, checkable, dispatch, onOpenRequirement }: Line
         <Icon name="close" />
       </button>
     </li>
+  );
+}
+
+interface ConflictNoteProps {
+  conflict: Conflict;
+  onKeep: () => void;
+  onAdopt: (line: WorkingItem) => void;
+  onRemove: () => void;
+}
+
+function ConflictNote({ conflict, onKeep, onAdopt, onRemove }: ConflictNoteProps) {
+  const { kind } = conflict;
+  return (
+    <div className="conflict">
+      <p>
+        <Icon name="warning" /> {conflictMessage(conflict)}
+      </p>
+      <div className="actions">
+        {kind === "changed" ? (
+          <button type="button" className="button" onClick={() => onAdopt(conflict.line)}>
+            Use the decision&rsquo;s text
+          </button>
+        ) : (
+          <button type="button" className="button" onClick={onRemove}>
+            {kind === "settled" ? "Use the decision instead" : "Remove this line"}
+          </button>
+        )}
+        <button type="button" className="button" onClick={onKeep}>
+          {kind === "changed"
+            ? "Keep my wording"
+            : kind === "reopened"
+              ? "Keep it as my own line"
+              : "Keep both"}
+        </button>
+      </div>
+    </div>
   );
 }

@@ -8,7 +8,24 @@ import {
   useState,
 } from "react";
 import type { AnalysisResponse } from "../contracts/generated";
-import { briefMarkdown, checklistMarkdown } from "../lib/exports";
+import {
+  type DecisionAction,
+  decisionFor,
+  decisionReducer,
+  hasRecords,
+  isOpen,
+  NO_DECISIONS,
+  settledIds,
+  topicsOf,
+} from "../lib/decisions";
+import {
+  briefMarkdown,
+  checklistMarkdown,
+  downloadMarkdown,
+  listedQuestions,
+  recordMarkdown,
+  removedLines,
+} from "../lib/exports";
 import {
   DEFAULT_VIEW,
   type Filter,
@@ -22,13 +39,20 @@ import {
   briefItems,
   CHECKLIST_GROUPS,
   checklistItems,
+  DECIDED,
+  decidedBriefLines,
+  decidedChecklistLines,
+  shownLines,
+  withDecisions,
   workingCopyReducer,
 } from "../lib/workingCopy";
 import { ChecklistProgress } from "./ChecklistProgress";
+import { DecisionLog } from "./DecisionLog";
 import { Icon } from "./Icon";
 import { QuestionsView } from "./QuestionsView";
 import { requirementElementId, RequirementsView, STATUS_ICONS } from "./RequirementsView";
 import { quotesOf, type Selection, SourcePanel } from "./SourcePanel";
+import { decisionElementId, topicElementId } from "./TopicCard";
 import { type SaveState, WorkingCopyView } from "./WorkingCopyView";
 
 const TABS = [
@@ -71,27 +95,46 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
   const [target, setTarget] = useState<{ id: string } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
+  // The user's record of replies and decisions, also apart from the analysis.
+  const [record, setRecord] = useState(NO_DECISIONS);
+  const { decisions } = record;
+  const [decisionTarget, setDecisionTarget] = useState<{ elementId: string } | null>(null);
+
   const generatedBrief = useMemo(() => briefItems(result), [result]);
   const generatedChecklist = useMemo(() => checklistItems(result), [result]);
   const [brief, editBrief] = useReducer(workingCopyReducer, generatedBrief);
   const [checklist, editChecklist] = useReducer(workingCopyReducer, generatedChecklist);
-  const briefText = briefMarkdown(brief, result.questions, result);
-  const checklistText = checklistMarkdown(checklist, result);
-  const [downloaded, setDownloaded] = useState({ brief: "", checklist: "" });
+  const decided = useMemo(
+    () => ({
+      brief: decidedBriefLines(result, decisions),
+      checklist: decidedChecklistLines(result, decisions),
+    }),
+    [result, decisions],
+  );
+  const questions = listedQuestions(result, record);
+  const briefText = briefMarkdown(brief, questions, result, record);
+  const checklistText = checklistMarkdown(checklist, result, record);
+  const recordText = recordMarkdown(result, record);
+  const [downloaded, setDownloaded] = useState({ brief: "", checklist: "", record: "" });
   // Compares the exports, so that an empty added line does not count as work to lose.
-  const briefState = saveState(
-    briefText,
-    useMemo(() => briefMarkdown(generatedBrief, result.questions, result), [generatedBrief, result]),
-    downloaded.brief,
+  const generated = useMemo(
+    () => ({
+      brief: briefMarkdown(generatedBrief, result.questions, result),
+      checklist: checklistMarkdown(generatedChecklist, result),
+      record: recordMarkdown(result, NO_DECISIONS),
+    }),
+    [generatedBrief, generatedChecklist, result],
   );
-  const checklistState = saveState(
-    checklistText,
-    useMemo(() => checklistMarkdown(generatedChecklist, result), [generatedChecklist, result]),
-    downloaded.checklist,
-  );
+  const briefState = saveState(briefText, generated.brief, downloaded.brief);
+  const checklistState = saveState(checklistText, generated.checklist, downloaded.checklist);
+  const hasDraft = Object.values(record.drafts).some((d) => d.outcome || d.text || d.condition);
 
   const unsaved =
-    briefState === "unsaved" || checklistState === "unsaved" || reviewed.size > 0;
+    briefState === "unsaved" ||
+    checklistState === "unsaved" ||
+    saveState(recordText, generated.record, downloaded.record) === "unsaved" ||
+    hasDraft ||
+    reviewed.size > 0;
   useEffect(() => {
     onUnsavedChange(unsaved);
     return () => onUnsavedChange(false);
@@ -115,6 +158,13 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
   }, [target]);
 
   useEffect(() => {
+    if (!decisionTarget) return;
+    const element = document.getElementById(decisionTarget.elementId);
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "start" });
+  }, [decisionTarget]);
+
+  useEffect(() => {
     if (!selection) return;
     // On narrow screens the source covers the lower part, so the item goes to the top.
     const wide = window.matchMedia("(min-width: 900px)").matches;
@@ -136,6 +186,29 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
     changeTab("requirements");
     showItem(id);
     setTarget({ id });
+  }
+
+  /** Records a reply or decision, and brings the brief and checklist up to date with it. */
+  function decide(action: DecisionAction) {
+    const next = decisionReducer(record, action);
+    setRecord(next);
+    if (next.decisions === decisions) return;
+    editBrief({ type: "sync", lines: decidedBriefLines(result, next.decisions) });
+    editChecklist({ type: "sync", lines: decidedChecklistLines(result, next.decisions) });
+  }
+
+  function openDecision(id: string) {
+    changeTab("questions");
+    setDecisionTarget({ elementId: decisionElementId(id) });
+  }
+
+  /** Goes to where the decision for a requirement is, or can be made. */
+  function openTopic(requirementId: string) {
+    const existing = decisionFor(decisions, requirementId);
+    if (existing) return openDecision(existing.id);
+    const topic = topicsOf(result).find((t) => t.requirements.some((r) => r.id === requirementId));
+    changeTab("questions");
+    if (topic) setDecisionTarget({ elementId: topicElementId(topic.id) });
   }
 
   function select(next: Selection) {
@@ -172,6 +245,8 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
     document.getElementById(`tab-${id}`)?.focus();
   }
 
+  const settled = settledIds(decisions);
+  const undecided = result.requirements.filter((r) => isOpen(r) && !settled.has(r.id)).length;
   const reviewFailed = result.issues.some((issue) => issue.code === "stage_failed");
   const count = (filter: Filter) =>
     filter === "all"
@@ -259,6 +334,15 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
               : "The interpretations are AI-reviewed but can still be wrong, and requirements can be missing. Review the brief yourself before you commit to it."}
           </span>
         </p>
+        {hasRecords(record) && (
+          <p className="limits">
+            <Icon name="edit" />
+            <span>
+              The counts above are the AI findings, and your records never change them. Open items
+              without a recorded outcome: {undecided}.
+            </span>
+          </p>
+        )}
       </div>
 
       <div className="tabs" role="tablist" aria-label="Results" onKeyDown={moveBetweenTabs}>
@@ -290,6 +374,8 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
               onSelect={select}
               reviewed={reviewed}
               onToggleReviewed={toggleReviewed}
+              decisions={decisions}
+              onDecide={openTopic}
             />
             <SourcePanel
               text={result.original_text}
@@ -307,9 +393,14 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
         )}
         {tab === "questions" && (
           <QuestionsView
-            questions={result.questions}
-            requirements={result.requirements}
+            result={result}
+            state={record}
+            dispatch={decide}
             onOpenRequirement={openRequirement}
+            onDownloadRecord={() => {
+              downloadMarkdown("briefready-decision-record.md", recordText);
+              setDownloaded((d) => ({ ...d, record: recordText }));
+            }}
           />
         )}
         {tab === "brief" &&
@@ -319,15 +410,23 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
               documentTitle="Project brief"
               intro="Assembled from the requirements. The export also includes the client questions."
               items={brief}
-              generated={generatedBrief}
+              generated={withDecisions(generatedBrief, decided.brief)}
+              shown={shownLines(brief, decided.brief, decisions)}
+              removed={removedLines(brief, withDecisions(generatedBrief, decided.brief), record)}
+              decisions={decisions}
+              questions={questions}
               dispatch={editBrief}
               groups={BRIEF_SECTIONS}
-              addTo={() => true}
+              addTo={(id) => id !== DECIDED}
               markdown={briefText}
               saveState={briefState}
               onDownloaded={() => setDownloaded((d) => ({ ...d, brief: briefText }))}
               result={result}
               onOpenRequirement={openRequirement}
+              onOpenDecision={openDecision}
+              appendix={
+                <DecisionLog result={result} state={record} onOpenDecision={openDecision} />
+              }
             />
           ) : (
             unavailable
@@ -337,9 +436,21 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
             <WorkingCopyView
               name="checklist"
               documentTitle="Deliverables checklist"
-              intro="What to deliver, based on confirmed requirements only. Exclusions and open decisions are not listed."
+              intro={`What to deliver, based on ${
+                settled.size
+                  ? "confirmed requirements and on decisions you recorded, which are not verified"
+                  : "confirmed requirements only"
+              }. Exclusions and open decisions are not listed.`}
               items={checklist}
-              generated={generatedChecklist}
+              generated={withDecisions(generatedChecklist, decided.checklist)}
+              shown={shownLines(checklist, decided.checklist, decisions)}
+              removed={removedLines(
+                checklist,
+                withDecisions(generatedChecklist, decided.checklist),
+                record,
+              )}
+              decisions={decisions}
+              questions={questions}
               dispatch={editChecklist}
               groups={CHECKLIST_GROUPS}
               addTo={(id) => id === "added"}
@@ -348,8 +459,9 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
               onDownloaded={() => setDownloaded((d) => ({ ...d, checklist: checklistText }))}
               result={result}
               onOpenRequirement={openRequirement}
+              onOpenDecision={openDecision}
             >
-              <ChecklistProgress items={checklist} />
+              <ChecklistProgress lines={shownLines(checklist, decided.checklist, decisions)} />
             </WorkingCopyView>
           ) : (
             unavailable

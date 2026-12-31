@@ -63,13 +63,16 @@ no prompt, model, rule or API, and the evaluation says nothing about the interfa
    underlined text to find its item. Underlining is a reading aid, not a check for omissions,
    so compare the whole request with the results yourself. Tick "Reviewed by you" to keep
    track. That is your own note: it does not verify an item or change its AI status.
-4. **Questions:** copy them, one by one or all together, to send to the client.
-5. **Brief** and **Checklist:** edit your working copy, then copy it, print it or
-   download it as Markdown. Your changes are labelled as unverified, and the analysis itself
-   never changes. The checklist counts required, conditional and optional items separately.
+4. **Questions:** edit them if needed and copy the message for the client. Then paste each reply
+   and record what it settles: required, optional, conditional, excluded or still open. Replies
+   and decisions are your own record, labelled as not verified. They never change an AI finding
+   or make it confirmed, and you can edit or reopen them.
+5. **Brief** and **Checklist:** recorded decisions appear here with their source. Edit your
+   working copy, then copy it, print it or download it as Markdown. Your changes are labelled as
+   unverified, and the analysis itself never changes. The checklist counts required, conditional and optional items separately.
 
-Nothing is saved. Reloading the page clears the request, the results, your edits and your review
-marks. The page asks first if you have review marks or changes you have not downloaded.
+Nothing is saved. Reloading the page clears the request, the results, your edits, replies,
+decisions and review marks. The page asks first if there is something you have not downloaded.
 
 ## Set up the AI provider
 

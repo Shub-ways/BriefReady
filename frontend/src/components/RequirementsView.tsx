@@ -1,3 +1,4 @@
+import { type Decision, decisionFor, isOpen, OUTCOMES } from "../lib/decisions";
 import {
   type GroupBy,
   groupOf,
@@ -33,6 +34,8 @@ interface Props {
   onSelect: (selection: Selection) => void;
   reviewed: ReadonlySet<string>;
   onToggleReviewed: (id: string) => void;
+  decisions: readonly Decision[];
+  onDecide: (id: string) => void;
 }
 
 export const requirementElementId = (id: string) => `requirement-${id}`;
@@ -117,6 +120,8 @@ export function RequirementsView(props: Props) {
                 onSelect={(index) => onSelect({ requirement: record, index })}
                 reviewed={reviewed.has(record.id)}
                 onToggleReviewed={() => onToggleReviewed(record.id)}
+                decision={decisionFor(props.decisions, record.id)}
+                onDecide={() => props.onDecide(record.id)}
               />
             ))}
           </ul>
@@ -132,10 +137,12 @@ interface CardProps {
   onSelect: (index: number) => void;
   reviewed: boolean;
   onToggleReviewed: () => void;
+  decision: Decision | undefined;
+  onDecide: () => void;
 }
 
 function RequirementCard(props: CardProps) {
-  const { record, selectedIndex, onSelect, reviewed, onToggleReviewed } = props;
+  const { record, selectedIndex, onSelect, reviewed, onToggleReviewed, decision, onDecide } = props;
   const isExclusion = record.status === "confirmed" && record.modality === "excluded";
   const classes = ["requirement", record.status, selectedIndex !== null && "active"];
   return (
@@ -178,6 +185,26 @@ function RequirementCard(props: CardProps) {
             </li>
           ))}
         </ul>
+      )}
+      {isOpen(record) && (
+        <p className="decision-state">
+          {decision ? (
+            <span className="origin">
+              Your record {decision.id}: {OUTCOMES[decision.outcome].title.toLowerCase()}, not
+              verified
+            </span>
+          ) : (
+            <span>No decision recorded</span>
+          )}
+          <button
+            type="button"
+            className="link"
+            aria-label={decision ? `Open ${decision.id}` : `Record a decision for ${record.id}`}
+            onClick={onDecide}
+          >
+            {decision ? "Open" : "Record a decision"}
+          </button>
+        </p>
       )}
       <ReviewMark id={record.id} checked={reviewed} onToggle={onToggleReviewed} />
     </li>
