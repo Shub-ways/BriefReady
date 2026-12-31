@@ -1,0 +1,591 @@
+{
+  "title": "BriefReadyContracts",
+  "description": "Index of the top-level contracts. Not itself an API payload.",
+  "type": "object",
+  "properties": {
+    "AnalysisRequest": {
+      "$ref": "#/$defs/AnalysisRequest"
+    },
+    "AnalysisResponse": {
+      "$ref": "#/$defs/AnalysisResponse"
+    },
+    "ErrorResponse": {
+      "$ref": "#/$defs/ErrorResponse"
+    },
+    "HealthResponse": {
+      "$ref": "#/$defs/HealthResponse"
+    }
+  },
+  "required": [
+    "AnalysisRequest",
+    "AnalysisResponse",
+    "ErrorResponse",
+    "HealthResponse"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "AnalysisIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/AnalysisStage"
+        },
+        "code": {
+          "$ref": "#/$defs/IssueCode"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "code",
+        "message"
+      ],
+      "title": "AnalysisIssue",
+      "type": "object"
+    },
+    "AnalysisRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "original_text": {
+          "maxLength": 20000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "original_text"
+      ],
+      "title": "AnalysisRequest",
+      "type": "object"
+    },
+    "AnalysisResponse": {
+      "additionalProperties": false,
+      "description": "A usable result. If nothing usable was produced, return ErrorResponse instead.",
+      "properties": {
+        "original_text": {
+          "maxLength": 20000,
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "complete",
+            "partial"
+          ],
+          "type": "string"
+        },
+        "issues": {
+          "description": "Empty if and only if state is 'complete'",
+          "items": {
+            "$ref": "#/$defs/AnalysisIssue"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "confirmed": "#/$defs/ConfirmedRequirement",
+                "missing": "#/$defs/MissingRequirement",
+                "unclear": "#/$defs/UnclearRequirement"
+              },
+              "propertyName": "status"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ConfirmedRequirement"
+              },
+              {
+                "$ref": "#/$defs/UnclearRequirement"
+              },
+              {
+                "$ref": "#/$defs/MissingRequirement"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/ClarificationQuestion"
+          },
+          "type": "array"
+        },
+        "brief": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectBrief"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null only when partial"
+        },
+        "checklist": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliverablesChecklist"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null only when partial"
+        }
+      },
+      "required": [
+        "original_text",
+        "state",
+        "issues",
+        "requirements",
+        "questions",
+        "brief",
+        "checklist"
+      ],
+      "title": "AnalysisResponse",
+      "type": "object"
+    },
+    "AnalysisStage": {
+      "enum": [
+        "extraction",
+        "review",
+        "validation"
+      ],
+      "title": "AnalysisStage",
+      "type": "string"
+    },
+    "BriefStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "requirement_ids": {
+          "description": "Confirmed records only",
+          "items": {
+            "pattern": "^REQ-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "requirement_ids"
+      ],
+      "title": "BriefStatement",
+      "type": "object"
+    },
+    "Category": {
+      "enum": [
+        "functional",
+        "design",
+        "content",
+        "technical",
+        "timeline",
+        "budget",
+        "legal",
+        "support",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "ChecklistItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^DEL-[0-9]{3}$",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "modality": {
+          "description": "Must equal the modality of every referenced record",
+          "enum": [
+            "required",
+            "conditional",
+            "optional"
+          ],
+          "type": "string"
+        },
+        "requirement_ids": {
+          "description": "Confirmed, non-excluded records only",
+          "items": {
+            "pattern": "^REQ-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "modality",
+        "requirement_ids"
+      ],
+      "title": "ChecklistItem",
+      "type": "object"
+    },
+    "ClarificationQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^Q-[0-9]{3}$",
+          "type": "string"
+        },
+        "priority": {
+          "$ref": "#/$defs/Priority"
+        },
+        "question": {
+          "type": "string"
+        },
+        "requirement_ids": {
+          "description": "Unclear or missing records only",
+          "items": {
+            "pattern": "^REQ-[0-9]{3}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "question",
+        "requirement_ids"
+      ],
+      "title": "ClarificationQuestion",
+      "type": "object"
+    },
+    "ConfirmedRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^REQ-[0-9]{3}$",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "claim": {
+          "description": "One atomic statement, including any negation it carries",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the record has this status",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Set if and only if modality is 'conditional'"
+        },
+        "status": {
+          "const": "confirmed",
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "required",
+            "excluded",
+            "conditional",
+            "optional"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "claim",
+        "reason",
+        "evidence",
+        "condition",
+        "status",
+        "modality"
+      ],
+      "title": "ConfirmedRequirement",
+      "type": "object"
+    },
+    "DeliverablesChecklist": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ChecklistItem"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "DeliverablesChecklist",
+      "type": "object"
+    },
+    "ErrorCode": {
+      "description": "Stable codes: clients branch on these, never on the message.",
+      "enum": [
+        "INPUT_EMPTY",
+        "INPUT_TOO_LONG",
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "METHOD_NOT_ALLOWED",
+        "PROVIDER_NOT_CONFIGURED",
+        "PROVIDER_RATE_LIMITED",
+        "PROVIDER_TIMEOUT",
+        "PROVIDER_UNAVAILABLE",
+        "PROVIDER_REFUSED",
+        "PROVIDER_INVALID_OUTPUT",
+        "INTERNAL_ERROR"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    },
+    "ErrorDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ErrorDetail",
+      "type": "object"
+    },
+    "ErrorResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/ErrorDetail"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorResponse",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "An exact quote. The server, never the AI model, computes the offsets.",
+      "properties": {
+        "quote": {
+          "type": "string"
+        },
+        "start": {
+          "description": "Inclusive code-point offset",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "end": {
+          "description": "Exclusive code-point offset",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "quote",
+        "start",
+        "end"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "HealthResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "ok",
+          "type": "string"
+        },
+        "service": {
+          "const": "briefready-api",
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "service",
+        "version"
+      ],
+      "title": "HealthResponse",
+      "type": "object"
+    },
+    "IssueCode": {
+      "enum": [
+        "stage_failed",
+        "output_truncated",
+        "evidence_rejected",
+        "reference_rejected"
+      ],
+      "title": "IssueCode",
+      "type": "string"
+    },
+    "MissingRequirement": {
+      "additionalProperties": false,
+      "description": "A decision the client never addressed. It has no evidence field to fabricate.",
+      "properties": {
+        "id": {
+          "pattern": "^REQ-[0-9]{3}$",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "claim": {
+          "description": "One atomic statement, including any negation it carries",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the record has this status",
+          "type": "string"
+        },
+        "status": {
+          "const": "missing",
+          "type": "string"
+        },
+        "modality": {
+          "const": "undetermined",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "claim",
+        "reason",
+        "status",
+        "modality"
+      ],
+      "title": "MissingRequirement",
+      "type": "object"
+    },
+    "Modality": {
+      "enum": [
+        "required",
+        "excluded",
+        "conditional",
+        "optional",
+        "undetermined"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "Priority": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "ProjectBrief": {
+      "additionalProperties": false,
+      "properties": {
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/BriefStatement"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "statements"
+      ],
+      "title": "ProjectBrief",
+      "type": "object"
+    },
+    "UnclearRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^REQ-[0-9]{3}$",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "claim": {
+          "description": "One atomic statement, including any negation it carries",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the record has this status",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Set if and only if modality is 'conditional'"
+        },
+        "status": {
+          "const": "unclear",
+          "type": "string"
+        },
+        "modality": {
+          "$ref": "#/$defs/Modality"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "claim",
+        "reason",
+        "evidence",
+        "condition",
+        "status",
+        "modality"
+      ],
+      "title": "UnclearRequirement",
+      "type": "object"
+    }
+  }
+}

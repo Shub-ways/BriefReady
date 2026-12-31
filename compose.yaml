@@ -1,0 +1,11 @@
+# Local use only. The API is reached through the web container's /api proxy.
+services:
+  backend:
+    build: ./backend
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy

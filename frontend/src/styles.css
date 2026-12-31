@@ -1,0 +1,35 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1c2430;
+  background: #f7f8fa;
+}
+
+main {
+  max-width: 36rem;
+  margin: 4rem auto;
+  padding: 0 1.25rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+}
+
+.status {
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid #7a8594;
+  background: #fff;
+}
+
+.status.connected {
+  border-color: #1b7f4b;
+}
+
+.status.failed {
+  border-color: #b3261e;
+}
+
+.note {
+  color: #566171;
+}
