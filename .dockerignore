@@ -1,0 +1,9 @@
+# For the root Dockerfile. Only what is listed here can reach the image.
+*
+!backend/requirements.txt
+!backend/app
+!frontend
+frontend/node_modules
+frontend/dist
+**/.env*
+**/__pycache__

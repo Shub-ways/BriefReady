@@ -36,8 +36,8 @@ const DESCRIPTIONS: Partial<Record<FailureCode, Description>> = {
     advice: "Add what the client wants made or changed, then try again.",
   },
   RATE_LIMITED: {
-    title: "Too many analyses in a short time",
-    advice: "This server limits analyses for everyone who uses it.",
+    title: "The analysis limit was reached",
+    advice: "This server limits how many analyses can run in a given time.",
   },
   SERVER_BUSY: {
     title: "The server is busy with other analyses",

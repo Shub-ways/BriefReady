@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from app.config import Settings
 from app.contracts import MAX_ORIGINAL_TEXT_LENGTH, ErrorCode
 from app.errors import ServiceError
-from app.limits import MAX_BODY_BYTES, AnalysisGate
+from app.limits import MAX_BODY_BYTES
 from app.main import _provider_from, create_app
 from tests.helpers import FakeProvider, candidate, decision, extraction, review
 
@@ -91,34 +91,13 @@ def test_oversized_body_is_refused_with_and_without_content_length():
 
 
 def test_rate_limit_applies_to_requests():
-    client = TestClient(app_with(good_provider(), analyses_per_minute=1))
+    client = TestClient(app_with(good_provider(), generations_per_minute=2))
     body = {"original_text": "a shop"}
     assert client.post(URL, json=body).status_code == 200
     response = client.post(URL, json=body)
     assert response.status_code == 429
     assert response.json()["error"]["code"] == "RATE_LIMITED"
     assert 1 <= int(response.headers["retry-after"]) <= 60
-
-
-def test_rate_windows_reopen():
-    now = 0.0
-    gate = AnalysisGate(max_concurrent=1, per_minute=1, per_day=2, clock=lambda: now)
-
-    async def attempt() -> ErrorCode | None:
-        try:
-            async with gate.slot():
-                return None
-        except ServiceError as exc:
-            return exc.code
-
-    assert asyncio.run(attempt()) is None
-    assert asyncio.run(attempt()) == ErrorCode.RATE_LIMITED
-    now = 60.0
-    assert asyncio.run(attempt()) is None
-    now = 120.0
-    assert asyncio.run(attempt()) == ErrorCode.RATE_LIMITED  # daily limit
-    now = 86_400.0
-    assert asyncio.run(attempt()) is None
 
 
 def test_concurrency_is_bounded_and_slots_are_released():

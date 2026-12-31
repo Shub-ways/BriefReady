@@ -9,10 +9,10 @@ and ordinary code decides what the result may claim. Nothing is stored.
 
 | Step | Where | On failure |
 | --- | --- | --- |
-| 1. Refuse bodies over 256 KiB, before parsing | `limits.py` | 413 |
+| 1. Refuse bodies over 256 KiB or slower than 20 s, before parsing | `limits.py` | 413 |
 | 2. Validate the text (visible characters, 20,000 code points) | `contracts.py` | 422 |
-| 3. Check that a provider key is set | `main.py` | 503 |
-| 4. Take a slot (concurrency, per-minute and per-day limits) | `limits.py` | 503 or 429 |
+| 3. Take a slot (concurrency, AI call budgets, limits per visitor) | `limits.py` | 503 or 429 |
+| 4. Check that a provider key is set | `main.py` | 503 |
 | 5. **AI call 1**: extract candidate records | `prompts.py`, `provider.py` | Error, no result |
 | 6. Drop malformed candidates and find each quote in the text | `pipeline.py`, `evidence.py` | Reported as an issue |
 | 7. **AI call 2**: review the remaining records | `prompts.py`, `provider.py` | Partial result, nothing confirmed |
@@ -117,26 +117,18 @@ A React single-page app with no router, state library or UI kit.
 - **API key:** held on the server as a masked setting and sent to Google in a header.
 - **Third party:** client text is sent to Google. On Gemini's free tier, Google states that
   content is used to improve its products. Do not submit confidential requests there.
-- **Limits:** one set for the whole process, so forwarded or spoofed IP headers make no
-  difference. The cost is that one visitor can use up everyone's allowance.
+- **Limits:** AI calls are budgeted for the whole process, and analyses also for each visitor.
+  `X-Forwarded-For` is never read. A visitor's address comes from a proxy header only if
+  `CLIENT_IP_HEADER` is set. All counts are in memory, so they are not a durable quota.
 
-## Requirements before public deployment (Phase 2E)
+## Production
 
-What exists: `ANALYSES_PER_DAY` caps generation at twice its value in AI calls,
-`ANALYSES_PER_MINUTE` and `MAX_CONCURRENT_ANALYSES` cap bursts. All three are in memory.
-**They are not a durable quota**: they reset on restart and multiply with each replica or
-worker. The minimal safe setup is:
+One container serves the web app and the API. See [DEPLOYMENT.md](DEPLOYMENT.md) for the setup,
+the limits and their gaps. `app/web.py` adds the web app and the security headers, and does
+nothing unless `FRONTEND_DIR` is set. If more than one replica is ever needed, move the
+counters to a shared store first.
 
-1. Run one replica with one worker, and turn off autoscaling.
-2. Set a request quota on the Google project itself. That is the only limit here that
-   survives restarts. Keep billing off, or set a budget alert as well.
-3. Choose `ANALYSES_PER_DAY` so that a few restarts in a day still stay within that quota.
-4. Supply the key through the host's secret store, never in the image.
-5. Serve over HTTPS, and make sure the host's proxy waits at least twice
-   `PROVIDER_TIMEOUT_SECONDS` and limits how long a client may take to send its request.
-6. If more than one replica is ever needed, move the counters to a shared store first.
-
-The web app already does the following, and the public demo must keep it:
+The public demo must keep what the web app already does:
 
 - Say, before the user submits, that the text is sent to Google Gemini and that on the free
   tier Google uses it to improve its products, and ask for explicit consent.

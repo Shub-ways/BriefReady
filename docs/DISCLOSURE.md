@@ -10,6 +10,7 @@
 | 2C audit, 31 December 2026 | Claude Code (Claude Opus 5.6) | Audited the pipeline against the entrant's checklist with offline probes, fixed the gaps found, added regression tests and repeated the live tests |
 | 2D, 31 December 2026 | Claude Code (Claude Opus 5.6) | Designed and wrote the web interface, its tests, the synthetic examples and the icons and logo from the entrant's written specification, ran the browser checks and took the screenshots |
 | 2D audit, 31 December 2026 | Claude Code (Claude Opus 5.6) | Audited the web interface against the entrant's checklist, fixed the gaps found, added regression tests and retook the fixture screenshots |
+| 2E-A, 31 December 2026 | Claude Code (Claude Opus 5.6) | Wrote the production image, limits, Render and CI configuration, tests and deployment guide from the entrant's written specification, and tested them locally |
 
 The entrant set the purpose, architecture, contract requirements and phase limits.
 Update this table in each later phase.

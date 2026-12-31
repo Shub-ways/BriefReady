@@ -1,0 +1,33 @@
+# Render Blueprint. It does nothing until someone connects this repository to Render.
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: briefready
+    runtime: docker
+    plan: free # Never more than one instance, which the in-memory limits rely on.
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off" # Every deploy resets the limits, so deploy by hand.
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Render asks for the value. Never write it here.
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: PROVIDER_TIMEOUT_SECONDS
+        value: "45"
+      - key: MAX_CONCURRENT_ANALYSES
+        value: "2"
+      - key: GENERATIONS_PER_MINUTE
+        value: "10"
+      - key: GENERATIONS_PER_DAY
+        value: "120"
+      # CLIENT_IP_HEADER is left out on purpose, so all visitors share the proxy's address.
+      # These two are therefore set too high to matter, and the limits above apply instead.
+      # See "Identifying visitors" in docs/DEPLOYMENT.md.
+      - key: CLIENT_ANALYSES_PER_HOUR
+        value: "120"
+      - key: CLIENT_ANALYSES_PER_DAY
+        value: "120"

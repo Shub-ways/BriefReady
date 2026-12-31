@@ -263,3 +263,59 @@ Final checks before the commit, on a clean copy of the staged files, without `.e
 | New Python environment from the lockfile, offline pytest | Pass, 173 tests |
 | `npm ci`, `npm test`, `npm run typecheck`, `npm run build` | Pass, 67 tests |
 | `docker compose up --build -d --wait` | Starts; page and health work; analysis returns `PROVIDER_NOT_CONFIGURED`, and the page says that AI analysis is not set up |
+
+## Phase 2E-A, production preparation, 31 December 2026
+
+Nothing was deployed, and no live Gemini requests were made. In the container tests a small
+local server stood in for Gemini, so the real provider code ran. Google's host name was blocked.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| `backend` | Offline pytest, on Windows and in a Linux container | Pass, 221 tests; 5 live tests not selected |
+| `frontend` | Type check, tests and build, in a Linux container | Pass, 67 tests |
+| Compose | Clean copy without `.env` | Starts; page works; analysis returns `PROVIDER_NOT_CONFIGURED` |
+| `render.yaml`, `ci.yml` | Render's published schema; actionlint | No errors. The workflow has not run on GitHub |
+
+The production image, in containers limited to 0.1 CPU and 512 MB:
+
+| Check | Result |
+| --- | --- |
+| Ports 8123, 9999 and 10000 | Served |
+| Page, health, unknown API path, wrong method, `/docs`, `/.env` | 200, 200, JSON 404, JSON 405, 404, 404 |
+| Empty, oversized and non-JSON input | 422, 413, 422 |
+| No key | `PROVIDER_NOT_CONFIGURED` |
+| Analysis | Same result as the contract fixture; 2 AI calls |
+| Review fails; extraction fails with 500 or 429 | Partial result; error. 1 call for each failure, no retry |
+| Three analyses at once | Two run, the third gets `SERVER_BUSY` |
+| Eleventh AI call in a minute | Refused |
+| Eleventh analysis by one visitor, changing `X-Forwarded-For` each time | Refused; another visitor is not |
+| Web page in Edge at 1440, 1024 and 390 px | 23 of 23 checks pass at each width, with no security policy violations |
+| Stop during an analysis | The analysis finishes; exit code 0 after 22 s |
+| `WEB_CONCURRENCY=4` | Still one worker |
+| Logs | No client text, IP addresses or key |
+| Every image layer and the history | No key, neither the real one nor a test value passed to the build |
+
+| Measurement | Value |
+| --- | --- |
+| Image | 279 MB unpacked, about 64 MB compressed |
+| Start | 24 to 27 s in five runs, using about 2.5 s of CPU time |
+| Memory | About 60 MiB idle; 74 MiB at most, with two 20,000-character analyses |
+
+Problems found and fixed:
+
+1. The limit counted analyses, not AI calls. With slow second calls, 12 calls fitted in one
+   minute instead of 10. AI calls are now counted and reserved in advance.
+2. A Docker health check in the image nearly doubled the start time, to over 40 s. Removed:
+   Render makes its own checks.
+
+**Not verified:** anything on Render itself, including cold starts, memory use there, whether
+`CF-Connecting-IP` can be trusted (it is off in the Render settings), and an analysis with real Gemini from this image.
+
+Final checks before the commit, on a clean copy of the staged files:
+
+| Check | Result |
+| --- | --- |
+| Offline pytest; frontend tests, type check and build | Pass, 221 and 67 tests |
+| Production image with the values in `render.yaml`, without a key | Starts; page and health work; analysis returns `PROVIDER_NOT_CONFIGURED` |
+| 121 requests, most with a forged `CF-Connecting-IP` | The header is ignored: all count as one visitor, and the last is refused |
+| Search for secrets in the staged files and all earlier commits (gitleaks, and the exact key) | None found |
