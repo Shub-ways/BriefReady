@@ -17,6 +17,7 @@ import {
   requestBox,
   setUpDom,
   submit,
+  goTo,
 } from "./test/app";
 
 setUpDom();
@@ -63,10 +64,9 @@ test("the title prefers a confirmed goal, and quotes the request if nothing is c
   expect(long.text).toMatch(/^👋 word .*…$/u);
 });
 
-test("a summary card opens the matching items from any tab", async () => {
-  const user = await openResult(complete, "Brief");
+test("a summary card opens the matching items", async () => {
+  const user = await openResult(complete);
   await user.click(screen.getByRole("button", { name: "Missing 3" }));
-  expect(screen.getByRole("tab", { name: "Requirements" }).ariaSelected).toBe("true");
   expect(shown()).toEqual(["REQ-009", "REQ-010", "REQ-011"]);
   expect(screen.getByRole("button", { name: "Missing 3" }).ariaPressed).toBe("true");
 });
@@ -148,6 +148,13 @@ test("the source sheet opens with a quote, and Escape or Back closes it", async 
   expect(toggle().ariaExpanded).toBe("false");
   expect(document.activeElement).toBe(toggle());
 
+  // From the list too, without moving the focus.
+  const quote = within(card("REQ-005")).getByRole("button");
+  await user.click(quote);
+  await user.keyboard("{Escape}");
+  expect(toggle().ariaExpanded).toBe("false");
+  expect(document.activeElement).toBe(quote);
+
   await user.click(toggle());
   await user.click(source().getByRole("button", { name: "Back to REQ-005" }));
   expect(toggle().ariaExpanded).toBe("false");
@@ -173,8 +180,8 @@ test("a review mark is the user's own and changes neither the record nor the net
   expect(sent).toHaveLength(1);
   expect(localStorage.length + sessionStorage.length).toBe(0);
 
-  await user.click(screen.getByRole("tab", { name: "Brief" }));
-  await user.click(screen.getByRole("tab", { name: "Requirements" }));
+  await goTo(user, "Brief");
+  await goTo(user, "Requirements");
   expect(mark("REQ-003").checked).toBe(true);
   await user.click(mark("REQ-003"));
   expect(screen.getByText("1 of 11")).toBeTruthy();
@@ -227,9 +234,9 @@ test("leaving asks first only while there is something to lose", async () => {
   await user.click(screen.getByRole("button", { name: "Reset" }));
   expect(asksBeforeLeaving()).toBe(false);
 
-  await user.click(screen.getByRole("tab", { name: "Checklist" }));
+  await goTo(user, "Checklist");
   await user.click(screen.getAllByRole("checkbox")[0]!);
-  await user.click(screen.getByRole("tab", { name: "Questions" }));
+  await goTo(user, "Questions");
   expect(asksBeforeLeaving()).toBe(true);
   await user.click(screen.getByRole("button", { name: "Start over" }));
   expect(asksBeforeLeaving()).toBe(false);
@@ -246,7 +253,7 @@ test("a blank added line is not work to lose, and leaving stays free without cha
   await user.click(screen.getByRole("button", { name: "Reset" }));
   vi.mocked(window.confirm).mockClear();
   for (const tab of ["Requirements", "Questions", "Checklist", "Brief"]) {
-    await user.click(screen.getByRole("tab", { name: tab }));
+    await goTo(user, tab);
   }
   await user.click(screen.getByRole("button", { name: "Edit request" }));
   await user.click(screen.getByRole("button", { name: "Close editor" }));
@@ -299,15 +306,13 @@ test("the printed page keeps edited text, its label, the questions and the warni
   const user = await openResult(complete, "Brief");
   await user.type(screen.getByDisplayValue("A countdown to the opening is shown."), " Big.");
   const line = screen.getByDisplayValue("A countdown to the opening is shown. Big.").closest("li")!;
-  expect(line.querySelector(".print-only")!.textContent).toBe(
-    "A countdown to the opening is shown. Big.",
-  );
   expect(line.textContent).toContain("Edited by you, not verified");
-  const footer = document.querySelector(".document > footer")!.textContent!;
-  for (const question of complete.questions) expect(footer).toContain(question.question);
-  expect(footer).toContain("may have misread or missed requirements");
+  const paper = document.querySelector(".paper")!.textContent!;
+  expect(paper).toMatch(/A countdown to the opening is shown\. Big\. \[REQ-\d{3}, edited\]/);
+  for (const question of complete.questions) expect(paper).toContain(question.question);
+  expect(paper).toContain("may have misread or missed requirements");
   window.print = vi.fn();
-  await user.click(screen.getByRole("button", { name: "Print" }));
+  await user.click(screen.getByRole("button", { name: "Print or save as PDF" }));
   expect(window.print).toHaveBeenCalledOnce();
 });
 
@@ -347,7 +352,7 @@ test("Home and End move to the first and last tab", async () => {
   await openResult(complete);
   const list = screen.getByRole("tablist");
   fireEvent.keyDown(list, { key: "End" });
-  expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Checklist" }));
+  expect(document.activeElement).toBe(screen.getByRole("tab", { name: /^Deliver/ }));
   fireEvent.keyDown(list, { key: "Home" });
-  expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Requirements" }));
+  expect(document.activeElement).toBe(screen.getByRole("tab", { name: /^Understand/ }));
 });

@@ -1,0 +1,11 @@
+{
+  "name": "briefready-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "4.40.0"
+  }
+}

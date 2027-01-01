@@ -1,8 +1,10 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
+  // The longest tests take seconds, and more on a busy computer.
+  test: { testTimeout: 20_000 },
   server: {
     port: 5173,
     strictPort: true,

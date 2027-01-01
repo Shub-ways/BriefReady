@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { analyze, ApiError } from "./api";
 import type { AnalysisResponse } from "./contracts/generated";
+import { LIVE, type Origin } from "./lib/origin";
+import type { ProjectWork } from "./lib/project";
 
 export interface AnalysisState {
   running: boolean;
@@ -8,6 +10,10 @@ export interface AnalysisState {
   error: ApiError | null;
   /** The latest result. It stays on screen if a later analysis fails or is cancelled. */
   result: AnalysisResponse | null;
+  /** Where the result came from. Only a successful live analysis sets it to LIVE. */
+  origin: Origin;
+  /** What a project file restored. Null for a new result. */
+  work: ProjectWork | null;
   /** Changes with every new result, so edits never carry over to a different analysis. */
   resultId: number;
 }
@@ -17,6 +23,8 @@ const INITIAL: AnalysisState = {
   cancelled: false,
   error: null,
   result: null,
+  origin: LIVE,
+  work: null,
   resultId: 0,
 };
 
@@ -58,6 +66,16 @@ export function useAnalysis() {
     return true;
   }, []);
 
+  /** Shows a saved result without any request. Returns false while an analysis is running. */
+  const open = useCallback(
+    (result: AnalysisResponse, origin: Origin, work: ProjectWork | null): boolean => {
+      if (active.current) return false;
+      setState((s) => ({ ...INITIAL, result, origin, work, resultId: s.resultId + 1 }));
+      return true;
+    },
+    [],
+  );
+
   const cancel = useCallback(() => {
     if (!active.current) return;
     active.current.abort();
@@ -71,5 +89,5 @@ export function useAnalysis() {
     setState((s) => ({ ...INITIAL, resultId: s.resultId }));
   }, []);
 
-  return { ...state, submit, cancel, reset };
+  return { ...state, submit, open, cancel, reset };
 }

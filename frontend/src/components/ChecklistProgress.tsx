@@ -1,4 +1,4 @@
-import type { WorkingItem } from "../lib/workingCopy";
+import type { ShownLine } from "../lib/workingCopy";
 
 const OTHERS = [
   { id: "conditional", title: "Conditional", hint: "only if the condition is met" },
@@ -6,13 +6,23 @@ const OTHERS = [
   { id: "added", title: "Added by you", hint: "not from the request" },
 ];
 
+/** A line that nothing supports any more, or that is listed twice, would distort the counts. */
+const isCounted = ({ conflict }: ShownLine) =>
+  conflict?.kind !== "reopened" && conflict?.kind !== "duplicate";
+
 /** Each group is counted on its own, so optional work never looks like committed work. */
-export function ChecklistProgress({ items }: { items: WorkingItem[] }) {
+export function ChecklistProgress({ lines }: { lines: ShownLine[] }) {
+  const written = lines.filter(({ item }) => item.text.trim());
   const tally = (group: string) => {
-    const lines = items.filter((item) => item.group === group && item.text.trim());
-    return { done: lines.filter((item) => item.done).length, total: lines.length };
+    const counted = written.filter((l) => l.item.group === group && isCounted(l));
+    return {
+      done: counted.filter((l) => l.item.done).length,
+      total: counted.length,
+      decided: counted.filter((l) => l.item.decisionId).length,
+    };
   };
   const required = tally("required");
+  const uncounted = written.filter((l) => !isCounted(l)).length;
   return (
     <div className="tally">
       {required.total > 0 ? (
@@ -24,6 +34,9 @@ export function ChecklistProgress({ items }: { items: WorkingItem[] }) {
             </span>
           </p>
           <progress max={required.total} value={required.done} aria-label="Required items done" />
+          {required.decided > 0 && (
+            <p className="hint">From decisions you recorded, not verified: {required.decided}</p>
+          )}
         </>
       ) : (
         <p>There are no required items.</p>
@@ -45,6 +58,7 @@ export function ChecklistProgress({ items }: { items: WorkingItem[] }) {
           );
         })}
       </ul>
+      {uncounted > 0 && <p className="hint">Not counted until you choose: {uncounted}</p>}
     </div>
   );
 }

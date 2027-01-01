@@ -220,6 +220,8 @@ network share an allowance.
 - Client text passes through Render's proxy and this server to Google. The app does not store
   or log it. The page names Google and asks for consent before each analysis. That consent is
   information for the visitor, not protection against abuse.
+- Replies, decisions, edits and project files stay in the visitor's browser and are never uploaded.
+  Saved project files hold client text unencrypted, so their owner must protect them.
 - The connection's IP address is kept in memory for rate limiting and never logged by the app. Render and
   Cloudflare may keep their own logs.
 - Logs hold counts, durations, error codes and which limit refused a request.

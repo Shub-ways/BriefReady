@@ -19,6 +19,7 @@ reached.
 | Part | State |
 | --- | --- |
 | Web app: request, evidence explorer, questions, editable brief and checklist, export | Working, tested |
+| Client replies, decisions, saved example, project files | Working, tested, not yet deployed |
 | `POST /api/analyze`: extraction, quote checks, AI review, brief, checklist | Working, tested |
 | Production image and Render settings | Working, tested |
 | Public deployment | [Live](https://briefready-0rbe.onrender.com), checked on 31 December 2026 |
@@ -59,17 +60,39 @@ no prompt, model, rule or API, and the evaluation says nothing about the interfa
 
 1. Paste a client request, or load one of the synthetic examples.
 2. Agree to send the text to Google Gemini. This is asked before every analysis.
-3. **Requirements:** choose a quote to see it highlighted in the original request, or choose
-   underlined text to find its item. Underlining is a reading aid, not a check for omissions,
-   so compare the whole request with the results yourself. Tick "Reviewed by you" to keep
+3. **Understand:** read what the AI found. Choose a quote to see it highlighted in the original
+   request, or choose underlined text to find its item. Underlining is a reading aid, not a check
+   for omissions, so compare the whole request with the results yourself. Tick "Reviewed by you" to keep
    track. That is your own note: it does not verify an item or change its AI status.
-4. **Questions:** copy them, one by one or all together, to send to the client.
-5. **Brief** and **Checklist:** edit your working copy, then copy it, print it or
-   download it as Markdown. Your changes are labelled as unverified, and the analysis itself
-   never changes. The checklist counts required, conditional and optional items separately.
+4. **Decide:** edit the questions if needed and copy the message for the client. Then paste each reply
+   and record what it settles: required, optional, conditional, excluded or still open. Replies
+   and decisions are your own record, labelled as not verified. They never change an AI finding
+   or make it confirmed, and you can edit or reopen them.
+5. **Deliver:** the brief and the checklist, with recorded decisions and their source. Edit your
+   working copy and its title, then copy it, download it as Markdown, or choose "Print or save as
+   PDF" for an A4 document. The warnings and labels are always printed. The quotes and the record
+   of decisions behind it are optional. Your changes are labelled as
+   unverified, and the analysis itself never changes. The checklist counts required, conditional
+   and optional items separately.
+6. **Save project** downloads a file with all of this, and **Open project file** restores it.
+   The file contains the client's text and replies, unencrypted.
+   [Format, checks and limits](docs/PROJECT_FILE.md).
 
-Nothing is saved. Reloading the page clears the request, the results, your edits and your review
-marks. The page asks first if you have review marks or changes you have not downloaded.
+Nothing is saved by itself. Reloading the page clears the request, the results, your edits,
+replies, decisions and review marks. The page asks first if there is unsaved work.
+
+### Without a live analysis
+
+**Explore the saved example** shows a stored result and never calls Gemini, so it also works when
+the analysis service is down. It is labelled "Saved example — not live AI analysis" on every
+screen, export and printed page. A failed live request never falls back to it.
+
+- **What it is:** the unedited result of development case DEV-06 on 31 December 2026
+  ([capture](evaluation/results/refinement/after-DEV-06.json)). A test compares the two. The
+  request is made up, and so are the sample client replies.
+- **Why this one:** it has two pairs of statements that pull against each other, which shows the
+  decision steps well. It is one selected case that was also used to refine the prompt. It is not
+  evidence of typical quality. The [evaluation](#evaluation) is.
 
 ## Set up the AI provider
 
@@ -137,6 +160,9 @@ npm test
 npm run build      # type-checks, then builds
 ```
 
+[Browser checks](browser-tests/README.md) run the production build in Chrome and Firefox. They are
+separate, because they need both browsers.
+
 These tests are offline and use scripted AI responses. GitHub Actions is set up to run them, and
 to build the production image, without a key. To call the real Gemini API with
 five made-up requests (up to 10 AI calls from your quota), opt in and read the output:
@@ -173,6 +199,8 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 
 - [Architecture and decision rules](docs/ARCHITECTURE.md)
 - [Data contracts](docs/CONTRACTS.md)
+- [Project files](docs/PROJECT_FILE.md)
+- [Known limitations](docs/VALIDATION.md#known-limitations)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Screenshots](docs/screenshots/README.md)
 - [Validation record](docs/VALIDATION.md)

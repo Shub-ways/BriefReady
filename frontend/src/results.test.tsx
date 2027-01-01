@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import type { AnalysisResponse } from "./contracts/generated";
 import {
@@ -12,6 +12,7 @@ import {
   requestBox,
   setUpDom,
   submit,
+  goTo,
 } from "./test/app";
 
 setUpDom();
@@ -80,7 +81,8 @@ test("highlights every quote exactly, after emoji and line breaks", async () => 
   expect(complete.original_text).toMatch(/👋[\s\S]*\n/u);
   for (const record of complete.requirements) {
     if (record.status === "missing") {
-      expect(within(card(record.id)).queryByRole("button")).toBeNull();
+      expect(within(card(record.id)).queryByRole("button", { name: /Show in request/ })).toBeNull();
+      expect(card(record.id).querySelector("q")).toBeNull();
       continue;
     }
     await user.click(within(card(record.id)).getByRole("button", { name: /Show in request/ }));
@@ -149,7 +151,7 @@ test("a new analysis starts from fresh copies", async () => {
   mockApi(reply(complete));
   await submit(user, complete.original_text);
   await waitFor(() => expect(screen.queryByText("Analyzing the request…")).toBeNull());
-  await user.click(screen.getByRole("tab", { name: "Brief" }));
+  await goTo(user, "Brief");
   expect(screen.getByDisplayValue("The app includes a map of the food stalls.")).toBeTruthy();
 });
 
@@ -175,7 +177,7 @@ test("a failed review is shown as partial, with nothing confirmed", async () => 
   expect(screen.getByText(/were not reviewed/)).toBeTruthy();
   expect(screen.getByRole("button", { name: "Confirmed 0" })).toBeTruthy();
   for (const tab of ["Brief", "Checklist"]) {
-    await user.click(screen.getByRole("tab", { name: tab }));
+    await goTo(user, tab);
     expect(screen.getByText(new RegExp(`There is no ${tab.toLowerCase()}`))).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
   }
@@ -214,14 +216,14 @@ test("questions keep their order, copy, and lead to their requirements", async (
 
   const id = first.requirement_ids[0];
   await user.click(panel.getAllByRole("button", { name: new RegExp(`^${id}`) })[0]!);
-  expect(screen.getByRole("tab", { name: "Requirements" }).ariaSelected).toBe("true");
+  expect(screen.getByRole("tab", { name: /^Understand/ }).ariaSelected).toBe("true");
   expect(document.activeElement).toBe(card(id));
 });
 
 test("opening a requirement clears a filter that would hide it", async () => {
   const user = await openResult(complete);
   await user.click(screen.getByRole("button", { name: /^Confirmed/ }));
-  await user.click(screen.getByRole("tab", { name: "Questions" }));
+  await goTo(user, "Questions");
   await user.click(screen.getByRole("button", { name: /^REQ-011/ }));
   expect(document.activeElement).toBe(card("REQ-011"));
 });
@@ -235,13 +237,57 @@ test("a blocked clipboard is reported", async () => {
 
 test("tabs work with the arrow keys", async () => {
   const user = await openResult(complete);
-  screen.getByRole("tab", { name: "Requirements" }).focus();
+  screen.getByRole("tab", { name: /^Understand/ }).focus();
   await user.keyboard("{ArrowLeft}");
-  expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Checklist" }));
-  expect(screen.getByRole("tabpanel").textContent).toContain("What to deliver");
+  expect(document.activeElement).toBe(screen.getByRole("tab", { name: /^Deliver/ }));
+  expect(screen.getByRole("tabpanel").textContent).toContain("Project brief");
 });
 
 // --- Brief ------------------------------------------------------------------
+
+test.each(["Brief", "Checklist"])("removing lines of the %s never loses the keyboard focus", async (part) => {
+  const user = await openResult(complete, part);
+  const buttons = () => screen.queryAllByRole("button", { name: /^Remove: / });
+  const focused = () => document.activeElement;
+  const section = (button: Element) => button.closest(".group");
+
+  // The next line, and the one before it at the end of a section.
+  const list = buttons();
+  const first = list.findIndex((b, i) => list[i + 1] && section(b) === section(list[i + 1]!));
+  const last = list.findLastIndex((b, i) => section(b) === section(list[first]!) && i > first);
+  list[first]!.focus();
+  await user.keyboard("{Enter}");
+  await waitFor(() => expect(focused()).toBe(list[first + 1]));
+  if (last > first + 1) {
+    list[last]!.focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(focused()).toBe(list[last - 1]));
+  }
+
+  // The last line of a section, whether or not the section stays.
+  while (buttons().length) {
+    const left = buttons().length;
+    buttons()[0]!.focus();
+    await user.keyboard("{Enter}");
+    expect(buttons()).toHaveLength(left - 1);
+    await waitFor(() => expect(focused()!.matches(".remove, .add, .document-title")).toBe(true));
+  }
+});
+
+test("holding Enter removes one line, not the lines after it", async () => {
+  const user = await openResult(complete, "Brief");
+  const count = () => screen.getAllByRole("button", { name: /^Remove: / }).length;
+  const before = count();
+  screen.getAllByRole("button", { name: /^Remove: / })[0]!.focus();
+  await user.keyboard("{Enter}");
+  await waitFor(() => expect(document.activeElement).not.toBe(document.body));
+  await user.keyboard("{Enter>3/}"); // One press that repeats.
+  expect(count()).toBe(before - 2);
+
+  const button = screen.getAllByRole("button", { name: /^Remove: / })[0]!;
+  expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
+  expect(fireEvent.keyDown(button, { key: "Tab", repeat: true })).toBe(true); // Not blocked.
+});
 
 test("the brief can be edited, exported and reset without touching the analysis", async () => {
   const user = await openResult(complete, "Brief");
@@ -266,9 +312,9 @@ test("the brief can be edited, exported and reset without touching the analysis"
   await user.click(screen.getByRole("button", { name: "Copy brief" }));
   expect(await navigator.clipboard.readText()).toBe(text);
 
-  await user.click(screen.getByRole("tab", { name: "Requirements" }));
+  await goTo(user, "Requirements");
   expect(card("REQ-005").textContent).toContain(map);
-  await user.click(screen.getByRole("tab", { name: "Brief" }));
+  await goTo(user, "Brief");
   expect(screen.getByDisplayValue("No ads")).toBeTruthy(); // Edits survive switching tabs.
 
   await user.click(screen.getByRole("button", { name: "Reset" }));

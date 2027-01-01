@@ -1,3 +1,4 @@
+import { type Decision, decisionFor, isOpen, OUTCOMES } from "../lib/decisions";
 import {
   type GroupBy,
   groupOf,
@@ -33,6 +34,16 @@ interface Props {
   onSelect: (selection: Selection) => void;
   reviewed: ReadonlySet<string>;
   onToggleReviewed: (id: string) => void;
+  decisions: readonly Decision[];
+  onDecide: (id: string) => void;
+  cameFrom: CameFrom | null;
+}
+
+/** The way back after a link opened a requirement. */
+export interface CameFrom {
+  id: string;
+  label: string;
+  onReturn: () => void;
 }
 
 export const requirementElementId = (id: string) => `requirement-${id}`;
@@ -81,7 +92,7 @@ export function RequirementsView(props: Props) {
         </label>
         <p className="hint">
           Your marks are personal notes. They do not verify an item or change its AI status, and
-          they are gone when you leave the page.
+          only a saved project keeps them.
         </p>
       </div>
       {groups.length === 0 &&
@@ -117,6 +128,9 @@ export function RequirementsView(props: Props) {
                 onSelect={(index) => onSelect({ requirement: record, index })}
                 reviewed={reviewed.has(record.id)}
                 onToggleReviewed={() => onToggleReviewed(record.id)}
+                decision={decisionFor(props.decisions, record.id)}
+                onDecide={() => props.onDecide(record.id)}
+                cameFrom={props.cameFrom?.id === record.id ? props.cameFrom : null}
               />
             ))}
           </ul>
@@ -132,10 +146,14 @@ interface CardProps {
   onSelect: (index: number) => void;
   reviewed: boolean;
   onToggleReviewed: () => void;
+  decision: Decision | undefined;
+  onDecide: () => void;
+  cameFrom: CameFrom | null;
 }
 
 function RequirementCard(props: CardProps) {
-  const { record, selectedIndex, onSelect, reviewed, onToggleReviewed } = props;
+  const { record, selectedIndex, onSelect, reviewed, onToggleReviewed, decision, onDecide } = props;
+  const { cameFrom } = props;
   const isExclusion = record.status === "confirmed" && record.modality === "excluded";
   const classes = ["requirement", record.status, selectedIndex !== null && "active"];
   return (
@@ -145,6 +163,11 @@ function RequirementCard(props: CardProps) {
       tabIndex={-1}
       aria-labelledby={`${record.id}-claim`}
     >
+      {cameFrom && (
+        <button type="button" className="link return" onClick={cameFrom.onReturn}>
+          <Icon name="previous" /> {cameFrom.label}
+        </button>
+      )}
       <div className="requirement-meta">
         <span className={`status ${record.status}`}>
           <Icon name={STATUS_ICONS[record.status]} />
@@ -178,6 +201,26 @@ function RequirementCard(props: CardProps) {
             </li>
           ))}
         </ul>
+      )}
+      {isOpen(record) && (
+        <p className="decision-state">
+          {decision ? (
+            <span className="origin">
+              Your record {decision.id}: {OUTCOMES[decision.outcome].title.toLowerCase()}, not
+              verified
+            </span>
+          ) : (
+            <span>No decision recorded</span>
+          )}
+          <button
+            type="button"
+            className="link"
+            aria-label={decision ? `Open ${decision.id}` : `Record a decision for ${record.id}`}
+            onClick={onDecide}
+          >
+            {decision ? "Open" : "Record a decision"}
+          </button>
+        </p>
       )}
       <ReviewMark id={record.id} checked={reviewed} onToggle={onToggleReviewed} />
     </li>

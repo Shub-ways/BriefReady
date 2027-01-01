@@ -11,7 +11,7 @@ export const STATUS_LABELS: Record<Status, string> = {
 };
 
 /** Confirmed records in these categories describe the project; they are not work to deliver. */
-const FACT_CATEGORIES: Category[] = ["objective", "context", "timeline", "budget"];
+export const FACT_CATEGORIES: Category[] = ["objective", "context", "timeline", "budget"];
 
 export const GROUPS = [
   { id: "required", title: "Required", hint: "The client wants these, with no conditions." },
@@ -90,11 +90,16 @@ export function visibleGroups(
   return groups.filter((group) => group.records.length > 0);
 }
 
+/** The longest title a user can type. */
+export const MAX_TITLE = 200;
+
 export interface ProjectTitle {
   text: string;
   /** Where the title comes from, because it is never written by this app. */
   source: string;
   isQuote: boolean;
+  /** Typed by the user. */
+  isOwn?: boolean;
 }
 
 /** Reuses text that already exists: a confirmed claim, or else the client's opening words. */
@@ -108,6 +113,12 @@ export function projectTitle(result: AnalysisResponse): ProjectTitle {
   }
   const line = result.original_text.split("\n").find((l) => !isBlank(l)) ?? "";
   return { text: shorten(line.trim(), 90), source: "Opening words of the request", isQuote: true };
+}
+
+/** The user's own title, or the generated one if they left it empty. */
+export function titleOf(result: AnalysisResponse, own: string | null): ProjectTitle {
+  if (own === null || isBlank(own)) return projectTitle(result);
+  return { text: own.trim(), source: "Title written by you", isQuote: false, isOwn: true };
 }
 
 function shorten(text: string, limit: number): string {

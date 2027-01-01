@@ -610,3 +610,62 @@ corrected:
 
 **Not checked:** the app after it has been idle, several users at once, real phones, and browsers
 other than Edge.
+
+## Decisions, project files and new interface, 1 January 2027
+
+**Separate from the evaluation above, and not deployed yet.** These phases (F2 to F5) changed only the
+web interface, its tests and the documentation. The backend, prompts, model settings, contracts and
+evaluation files are unchanged, which was checked by hash, and so is the manifest. The evaluation says
+nothing about these features, and nobody has tested them with users.
+
+No Gemini call was made. Live results in these checks are scripted, and every client reply is made up.
+
+| Check | Result |
+| --- | --- |
+| Frontend tests | Pass, 177 tests |
+| Type check and production build | Pass |
+| Offline pytest on Windows | Pass, 313 tests; 5 live tests not selected |
+| [Browser checks](../browser-tests/README.md), Chrome 159 and Firefox 153 | Pass, 378 checks; 4 notes about Firefox's print labels |
+| Production image without a key | Builds and starts, is healthy, sends its security headers, and answers an analysis with `PROVIDER_NOT_CONFIGURED` |
+| Saved-example workflow against that image, both browsers | Pass, 38 checks |
+| Earlier scripts in headless Edge, repeated for print, PDFs and two workflows at 1440 px | Pass, 185 checks. These scripts are not in the repository |
+
+What the browser checks showed:
+
+- **Without the API:** the saved example works from start to finish, sends no analysis request, stores
+  nothing in the browser and loads nothing from other sites. All 6 quotes highlight exactly.
+- **Project files:** partly and fully decided projects reopen identical in all four parts. Each of 11
+  damaged, hostile or too large files was refused and left the open work unchanged.
+- **Keyboard:** the example, a quote, a decision and the save panel can be used without a mouse, with
+  a visible focus at every stop.
+- **Layout:** no sideways scrolling or cut-off elements, text contrast of at least 4.5:1, and targets of
+  at least 24 by 24 px, at 1440, 1024, 768, 390 and 320 px.
+- **Print:** real PDFs of the brief and checklist contain their labels, warnings and quotes as text.
+
+### Faults found and fixed in the final validation
+
+- **Firefox PDFs had no text to select or search,** because Firefox draws variable fonts as shapes.
+  Printing now uses fixed fonts.
+- **Firefox cut through a line of text at the end of a page.** The printed page no longer uses a grid.
+- **Removing a line of the brief or checklist lost the keyboard focus.** It now moves to the next line,
+  else to the one before it or to what is left of the section. Holding Enter removes only one line.
+- **Three frontend tests exceeded the 5 second limit on a busy computer.** They passed otherwise. The
+  limit is now 20 seconds, and all tests passed twice under the same load.
+
+Some first failures came from the checks themselves: too many browsers at once, a Ctrl key held
+down while typing, a wrong heading, a focus mark in another place, and keys sent after the focus had left
+the page. The checks were corrected, not the app.
+
+### Known limitations
+
+- **Decisions are not verified.** BriefReady cannot tell who wrote a reply, whether the client agreed,
+  or whether a reply supports the decision recorded on it.
+- **Project files can be forged** and are not encrypted. They are limited to 2 MB, and there is no
+  conversion between format versions. See [PROJECT_FILE.md](PROJECT_FILE.md).
+- **Firefox prints no label or page number on each page.** It does not support text in page margins.
+  The label is at the top of the first page only.
+- **Printed pages can end with white space,** because entries are kept together.
+- **Not checked:** real phones, touch, Safari, screen readers, printing on paper, other operating
+  systems, and these features in the public app. Browsers ran without a window on Windows.
+- **The screenshots of the public app show the earlier interface** until the new version is deployed.
+- The limits of the AI analysis itself are under [the evaluation](#comparative-evaluation-31-december-2026).
