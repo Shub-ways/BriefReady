@@ -19,6 +19,9 @@
 | Saved example and project files (F3), 1 January 2027 | Claude Code (Claude Opus 5.6) | Designed and wrote the saved example, the project file format, its checks, tests and documentation, and the made-up sample replies, from the entrant's written criteria. Did not change the evaluated AI pipeline |
 | Interface and documents (F4), 1 January 2027 | Claude Code (Claude Opus 5.6) | Designed and wrote the visual identity, start page, the three steps, the decision screen and the A4 documents, with tests and screenshots, from the entrant's written criteria. Did not change the evaluated AI pipeline |
 | Final validation (F5), 1 January 2027 | Claude Code (Claude Opus 5.6) | Wrote and ran the browser checks, fixed the faults they found in Firefox's print output and in the keyboard focus, and updated the documentation. Did not change the evaluated AI pipeline |
+| Production record, 1 January 2027 | Claude Code (Claude Opus 5.6) | Compared the public app with the release, ran the saved-example checks on it, took the screenshots and wrote up the results |
+| Supplementary smoke test, 1 January 2027 | ChatGPT (OpenAI) | Analyzed three made-up requests in the public app and judged the results ([record](PRODUCTION_SMOKE_TEST.md)). This is an AI's review, not human validation |
+| During development | ChatGPT (OpenAI) | Assisted with development guidance |
 
 The entrant set the purpose, architecture, contract requirements and phase limits, and accepted
 the evaluation protocol and the reserved cases. The entrant has not checked the AI's verdicts.

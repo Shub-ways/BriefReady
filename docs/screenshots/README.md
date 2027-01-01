@@ -2,7 +2,25 @@
 
 All show the real app running in Microsoft Edge. The requests are made up.
 
-## Live results from the public app
+## Current release, public app
+
+**The saved example, not a live analysis.** Captured at https://briefready-0rbe.onrender.com on
+1 January 2027. The analysis is a stored Gemini result for a made-up request, and every client reply in
+these pictures is a made-up sample. No analysis was requested for them. Each has a 1440 px and a
+390 px version, except the printed page.
+
+| File | Shows |
+| --- | --- |
+| `release-start-1440.png`, `-390.png` | Start page |
+| `release-evidence-1440.png`, `-390.png` | Understand: an unclear requirement, with its quote highlighted in the request |
+| `release-decide-1440.png`, `-390.png` | Decide: the sample project [partially resolved](../sample-projects/partially-resolved.json), with 2 of 6 items open |
+| `release-brief-1440.png`, `-390.png` | Deliver: the brief of the sample project [fully addressed](../sample-projects/fully-addressed.json) |
+| `release-checklist-1440.png`, `-390.png` | Deliver: the checklist of the same project |
+| `release-brief-print.png` | First page of the same brief as an A4 PDF |
+
+## Live results from the public app, previous release
+
+**These show the earlier interface.** They are kept because the results are live.
 
 **Real Gemini output.** One analysis of the made-up "Candle shop" example at
 https://briefready-0rbe.onrender.com on 31 December 2026. The app's default model is
@@ -26,6 +44,8 @@ files with a result show that same analysis, unedited unless the table says so.
 | `live-results-1440.png` | The "Dog groomer" example analyzed by `gemini-3.5-flash-lite` through the local Docker setup. **Shows the earlier interface**, from before the upgrade |
 
 ## Fixture results
+
+**These also show the earlier interface,** as it was on 31 December 2026.
 
 **These do not show Gemini output.** The real page was served the scripted "Festival app" result
 that the frontend tests use, so they show the interface, not the quality of the AI.

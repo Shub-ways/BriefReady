@@ -12,26 +12,26 @@ sent to Google Gemini.
 ## Status
 
 The app is deployed on Render and works from request to exported brief. It was
-[checked with one live analysis](docs/VALIDATION.md#production-check-31-december-2026) on
-31 December 2026. It runs on free tiers, so an analysis can fail when Gemini is busy or a limit is
+[checked again after the final release](docs/VALIDATION.md#final-release-in-production-1-january-2027)
+on 1 January 2027. It runs on free tiers, so an analysis can fail when Gemini is busy or a limit is
 reached.
 
 | Part | State |
 | --- | --- |
 | Web app: request, evidence explorer, questions, editable brief and checklist, export | Working, tested |
-| Client replies, decisions, saved example, project files | Working, tested, not yet deployed |
+| Client replies, decisions, saved example, project files | Working, tested |
 | `POST /api/analyze`: extraction, quote checks, AI review, brief, checklist | Working, tested |
 | Production image and Render settings | Working, tested |
-| Public deployment | [Live](https://briefready-0rbe.onrender.com), checked on 31 December 2026 |
+| Public deployment | [Live](https://briefready-0rbe.onrender.com), checked on 1 January 2027 |
 
 The AI can misread a request or miss a requirement. BriefReady checks that every quote is
 real and runs a second AI review, but it cannot detect omissions. A person should compare
 the result with the original request before relying on it.
 
-![Requirements beside the original request, with one quote highlighted](docs/screenshots/production-evidence-1440.png)
+![An unclear requirement beside the original request, with its quote highlighted](docs/screenshots/release-evidence-1440.png)
 
-*A live Gemini analysis of the made-up "Candle shop" example in the public app.
-[More screenshots, live and scripted](docs/screenshots/README.md).*
+*The saved example in the public app: a stored Gemini result for a made-up request, not a live analysis.
+[More screenshots, including live results](docs/screenshots/README.md).*
 
 ## Evaluation
 
@@ -204,6 +204,7 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 - [Deployment](docs/DEPLOYMENT.md)
 - [Screenshots](docs/screenshots/README.md)
 - [Validation record](docs/VALIDATION.md)
+- [Supplementary production smoke test](docs/PRODUCTION_SMOKE_TEST.md), separate from the evaluation
 - [Evaluation protocol](evaluation/PROTOCOL.md) and
   [generated report](evaluation/results/reserved/report.md)
 - [AI assistance and dependencies](docs/DISCLOSURE.md)

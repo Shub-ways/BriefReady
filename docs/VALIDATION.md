@@ -613,7 +613,8 @@ other than Edge.
 
 ## Decisions, project files and new interface, 1 January 2027
 
-**Separate from the evaluation above, and not deployed yet.** These phases (F2 to F5) changed only the
+**Separate from the evaluation above.** These checks ran before the release, which is covered in the
+[next section](#final-release-in-production-1-january-2027). These phases (F2 to F5) changed only the
 web interface, its tests and the documentation. The backend, prompts, model settings, contracts and
 evaluation files are unchanged, which was checked by hash, and so is the manifest. The evaluation says
 nothing about these features, and nobody has tested them with users.
@@ -665,7 +666,48 @@ the page. The checks were corrected, not the app.
 - **Firefox prints no label or page number on each page.** It does not support text in page margins.
   The label is at the top of the first page only.
 - **Printed pages can end with white space,** because entries are kept together.
-- **Not checked:** real phones, touch, Safari, screen readers, printing on paper, other operating
-  systems, and these features in the public app. Browsers ran without a window on Windows.
-- **The screenshots of the public app show the earlier interface** until the new version is deployed.
+- **Background facts can be listed as required work.** This was seen in the production checks of both
+  releases.
+- **Not checked:** real phones, touch, Safari, screen readers, printing on paper, and browsers on other
+  operating systems. The scripted browsers ran without a window on Windows.
 - The limits of the AI analysis itself are under [the evaluation](#comparative-evaluation-31-december-2026).
+
+## Final release in production, 1 January 2027
+
+[Pull request 1](https://github.com/Shub-ways/BriefReady/pull/1) was merged as `0dd0b0a`,
+[CI for it](https://github.com/Shub-ways/BriefReady/actions/runs/53168980780) succeeded, and the entrant
+deployed it from the Render dashboard.
+
+### Checks without Gemini
+
+These used the saved example and sample project files, and sent no analysis request.
+
+| Check | Result |
+| --- | --- |
+| Version | The served script, stylesheet and icon are byte-identical to a local build of the release. The backend reports only its version, 0.2.0, so its commit was not checked |
+| `GET /api/health` and security headers | 200, and the expected headers. The first request got a 502 from Render. A later one succeeded, and the cause was not investigated |
+| Saved-example workflow in Chrome 159 and Firefox 153, with the [browser checks](../browser-tests/README.md) | Pass, 38 checks |
+| Screens at 1440 and 390 px in headless Edge | [Screenshots](screenshots/README.md) taken, without console errors or contact with any other site |
+
+### Supplementary smoke test by ChatGPT
+
+**Observations, not an accuracy benchmark, and not part of the
+[comparative evaluation](#comparative-evaluation-31-december-2026).** ChatGPT, an AI assistant, analyzed
+three new made-up requests in the public app and judged what the page showed. It also gave guidance during
+BriefReady's development, so this is not independent or human validation. Raw API responses were not
+captured. [The requests and all observed findings](PRODUCTION_SMOKE_TEST.md) are in a separate file.
+
+| Observation | Result, as recorded by ChatGPT |
+| --- | --- |
+| Completion | 3 of 3 analyses completed, without retries or visible provider errors |
+| Findings | 23: 16 confirmed, 3 unclear and 4 missing |
+| Evidence | All 19 displayed excerpts matched the submitted text |
+| Contradiction | Both conflicting requirements of the kiosk stayed unclear and shared one question |
+| Project title | Edited successfully |
+| Checklist | Completing a conditional item did not change the progress of the required ones |
+
+**One known fault came back:** existing museum photographs were listed as required work, although they
+are background. The [earlier production check](#production-check-31-december-2026) found the same with a logo
+and product photos. It was not corrected.
+
+Three requests are too few to say how often anything works or fails.
