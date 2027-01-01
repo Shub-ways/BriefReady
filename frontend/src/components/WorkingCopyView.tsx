@@ -1,4 +1,4 @@
-import type { Dispatch, ReactNode } from "react";
+import { type Dispatch, type ReactNode, useRef } from "react";
 import type { AnalysisResponse } from "../contracts/generated";
 import { type Decision, decisionOrigin, type DecisionState } from "../lib/decisions";
 import { emptySection, type ListedQuestion } from "../lib/exports";
@@ -66,6 +66,26 @@ interface Props {
 }
 
 const lineId = (name: string, item: WorkingItem) => `${name}-line-${item.key}`;
+
+/** Once the line is gone, focuses the next one, else the one before it, else what is left of its section. */
+function focusNeighbourOf(line: HTMLElement) {
+  const after: (Element | null | undefined)[] = [];
+  const before: (Element | null | undefined)[] = [];
+  for (const other of line.parentElement!.children) {
+    const isAfter = line.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING;
+    if (other !== line) (isAfter ? after : before).push(other.querySelector(".remove"));
+  }
+  const places = [
+    ...after,
+    ...before.reverse(),
+    line.closest(".group")?.querySelector(".add"),
+    line.closest(".document")?.querySelector(".document-title"),
+  ];
+  setTimeout(() => {
+    if (line.isConnected) return;
+    places.find((place): place is HTMLElement => place instanceof HTMLElement && place.isConnected)?.focus();
+  });
+}
 
 /** An editable list of generated lines, used for both the brief and the checklist. */
 export function WorkingCopyView(props: Props) {
@@ -269,9 +289,15 @@ function Line(props: LineProps) {
   const { key, text, original, requirementIds } = item;
   const origin = provenance(item);
   const name = original ?? (text || "new line");
+  const line = useRef<HTMLLIElement>(null);
+
+  function takeAway(action: WorkingAction) {
+    focusNeighbourOf(line.current!);
+    dispatch(action);
+  }
 
   return (
-    <li id={id} tabIndex={-1} className={["line", item.done && "done", !text.trim() && "blank"].filter(Boolean).join(" ")}>
+    <li ref={line} id={id} tabIndex={-1} className={["line", item.done && "done", !text.trim() && "blank"].filter(Boolean).join(" ")}>
       {checkable && (
         <label className="tick">
           <input
@@ -346,8 +372,8 @@ function Line(props: LineProps) {
             onRemove={() =>
               // An open item that is settled is only hidden, so that reopening brings it back.
               conflict.kind === "settled" && original !== null
-                ? dispatch({ type: "edit", key, text: original })
-                : dispatch({ type: "remove", key })
+                ? takeAway({ type: "edit", key, text: original })
+                : takeAway({ type: "remove", key })
             }
           />
         )}
@@ -356,7 +382,9 @@ function Line(props: LineProps) {
         type="button"
         className="button quiet remove"
         aria-label={`Remove: ${name}`}
-        onClick={() => dispatch({ type: "remove", key })}
+        // Holding Enter must not remove the next line too.
+        onKeyDown={(event) => event.repeat && event.key === "Enter" && event.preventDefault()}
+        onClick={() => takeAway({ type: "remove", key })}
       >
         <Icon name="close" />
       </button>

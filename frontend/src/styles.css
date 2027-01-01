@@ -2786,6 +2786,10 @@ input[type="radio"] {
   }
 
   :root {
+    /* No variable fonts: Firefox prints them as shapes, so a PDF would have no text to select. */
+    --ui: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --display: var(--ui);
+    --client: Cambria, Charter, "Iowan Old Style", Georgia, serif;
     font-size: 11pt;
     background: none;
   }
@@ -2831,7 +2835,10 @@ input[type="radio"] {
     display: none;
   }
 
+  /* Firefox cuts through lines where a page ends inside a grid. */
   main,
+  .results,
+  .with-rail,
   .decide,
   .explorer {
     display: block;

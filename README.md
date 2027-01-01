@@ -160,6 +160,9 @@ npm test
 npm run build      # type-checks, then builds
 ```
 
+[Browser checks](browser-tests/README.md) run the production build in Chrome and Firefox. They are
+separate, because they need both browsers.
+
 These tests are offline and use scripted AI responses. GitHub Actions is set up to run them, and
 to build the production image, without a key. To call the real Gemini API with
 five made-up requests (up to 10 AI calls from your quota), opt in and read the output:
@@ -196,6 +199,8 @@ uv pip compile --universal --python-version 3.11 --generate-hashes requirements-
 
 - [Architecture and decision rules](docs/ARCHITECTURE.md)
 - [Data contracts](docs/CONTRACTS.md)
+- [Project files](docs/PROJECT_FILE.md)
+- [Known limitations](docs/VALIDATION.md#known-limitations)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Screenshots](docs/screenshots/README.md)
 - [Validation record](docs/VALIDATION.md)

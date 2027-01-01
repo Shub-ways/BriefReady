@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import type { AnalysisResponse } from "./contracts/generated";
 import {
@@ -244,6 +244,50 @@ test("tabs work with the arrow keys", async () => {
 });
 
 // --- Brief ------------------------------------------------------------------
+
+test.each(["Brief", "Checklist"])("removing lines of the %s never loses the keyboard focus", async (part) => {
+  const user = await openResult(complete, part);
+  const buttons = () => screen.queryAllByRole("button", { name: /^Remove: / });
+  const focused = () => document.activeElement;
+  const section = (button: Element) => button.closest(".group");
+
+  // The next line, and the one before it at the end of a section.
+  const list = buttons();
+  const first = list.findIndex((b, i) => list[i + 1] && section(b) === section(list[i + 1]!));
+  const last = list.findLastIndex((b, i) => section(b) === section(list[first]!) && i > first);
+  list[first]!.focus();
+  await user.keyboard("{Enter}");
+  await waitFor(() => expect(focused()).toBe(list[first + 1]));
+  if (last > first + 1) {
+    list[last]!.focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(focused()).toBe(list[last - 1]));
+  }
+
+  // The last line of a section, whether or not the section stays.
+  while (buttons().length) {
+    const left = buttons().length;
+    buttons()[0]!.focus();
+    await user.keyboard("{Enter}");
+    expect(buttons()).toHaveLength(left - 1);
+    await waitFor(() => expect(focused()!.matches(".remove, .add, .document-title")).toBe(true));
+  }
+});
+
+test("holding Enter removes one line, not the lines after it", async () => {
+  const user = await openResult(complete, "Brief");
+  const count = () => screen.getAllByRole("button", { name: /^Remove: / }).length;
+  const before = count();
+  screen.getAllByRole("button", { name: /^Remove: / })[0]!.focus();
+  await user.keyboard("{Enter}");
+  await waitFor(() => expect(document.activeElement).not.toBe(document.body));
+  await user.keyboard("{Enter>3/}"); // One press that repeats.
+  expect(count()).toBe(before - 2);
+
+  const button = screen.getAllByRole("button", { name: /^Remove: / })[0]!;
+  expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false);
+  expect(fireEvent.keyDown(button, { key: "Tab", repeat: true })).toBe(true); // Not blocked.
+});
 
 test("the brief can be edited, exported and reset without touching the analysis", async () => {
   const user = await openResult(complete, "Brief");

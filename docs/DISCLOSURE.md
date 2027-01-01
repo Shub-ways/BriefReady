@@ -18,6 +18,7 @@
 | Decision workflow (F2), 1 January 2027 | Claude Code (Claude Opus 5.6) | Audited the product, then designed and wrote the recording of client replies and decisions, its tests and the scripted walkthrough, from the entrant's written criteria. Did not change the evaluated AI pipeline |
 | Saved example and project files (F3), 1 January 2027 | Claude Code (Claude Opus 5.6) | Designed and wrote the saved example, the project file format, its checks, tests and documentation, and the made-up sample replies, from the entrant's written criteria. Did not change the evaluated AI pipeline |
 | Interface and documents (F4), 1 January 2027 | Claude Code (Claude Opus 5.6) | Designed and wrote the visual identity, start page, the three steps, the decision screen and the A4 documents, with tests and screenshots, from the entrant's written criteria. Did not change the evaluated AI pipeline |
+| Final validation (F5), 1 January 2027 | Claude Code (Claude Opus 5.6) | Wrote and ran the browser checks, fixed the faults they found in Firefox's print output and in the keyboard focus, and updated the documentation. Did not change the evaluated AI pipeline |
 
 The entrant set the purpose, architecture, contract requirements and phase limits, and accepted
 the evaluation protocol and the reserved cases. The entrant has not checked the AI's verdicts.
@@ -49,6 +50,7 @@ open-source packages, with every transitive package pinned in the lockfiles.
 | Vitest | 5.1.2 | MIT | Frontend tests |
 | @testing-library/react, dom, user-event | 16.3.3, 10.4.2, 14.6.15 | MIT | Frontend tests |
 | jsdom | 31.3.0 | MIT | Frontend tests |
+| selenium-webdriver | 4.40.0 | Apache-2.0 | Browser checks only, not part of the app |
 | json-schema-to-typescript | 18.3.0 | MIT | Generates TypeScript contracts |
 
 uv 0.14.0 compiled the Python lockfiles. Docker base images: `python:3.11-slim`,

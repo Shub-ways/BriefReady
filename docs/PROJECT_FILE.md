@@ -60,6 +60,9 @@ request. Analyzing its text again is a separate step with the usual consent.
 - **The sample label can be lost.** It depends on the copy built into the app. If a later version ships
   another example, older files of this one open as ordinary project files.
 
+The [browser checks](../browser-tests/README.md) save and reopen projects in Chrome and Firefox, and try
+11 files that must be refused.
+
 ## What the checks do not show
 
 A valid file can still be forged. The checks do not show who made it, whether Gemini really
