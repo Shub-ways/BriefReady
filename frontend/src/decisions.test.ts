@@ -166,7 +166,8 @@ test("reopening restores the documents exactly, and IDs are never used twice", (
 
 test("a reopened conditional decision keeps its condition in the record", () => {
   const state = decide(NO_DECISIONS, "Q-002", { outcome: "conditional", text: "iPhone", condition: "if cheap" });
-  expect(recordMarkdown(complete, state).match(/if cheap/g)).toHaveLength(1);
+  const [log] = recordMarkdown(complete, state).split("## History of decisions");
+  expect(log!.match(/if cheap/g)).toHaveLength(1);
   expect(recordMarkdown(complete, run(state, { type: "reopen", id: "DEC-001" }))).toContain(
     "Reopened. It was conditional before. Earlier wording: iPhone (Condition: if cheap)",
   );
@@ -235,6 +236,7 @@ test("replies and decisions cannot turn into headings, HTML, links or lists", ()
     "## Decisions recorded after the request",
     "### DEC-001: Required",
     "## Still open",
+    "## History of decisions",
   ]);
 });
 

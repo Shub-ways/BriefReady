@@ -98,7 +98,8 @@ export function DecisionForm({ topic, draft, state, result, dispatch, onDone }: 
                 onChange={() => change({ replyIds: toggle(draft.replyIds, reply.id) })}
               />
               <span>
-                <strong>{reply.id}</strong> <q>{reply.text}</q>
+                <strong>{reply.id}</strong>
+                {reply.sample && " (made-up sample)"} <q>{reply.text}</q>
               </span>
             </label>
           ))}

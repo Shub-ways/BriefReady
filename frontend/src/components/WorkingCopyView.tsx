@@ -12,22 +12,25 @@ import {
   type Conflict,
   conflictMessage,
   isChanged,
+  nextKey,
   OPEN,
   provenance,
   type ShownLine,
   type WorkingAction,
   type WorkingItem,
 } from "../lib/workingCopy";
+import { exportName, type Origin } from "../lib/origin";
 import { CopyButton } from "./CopyButton";
 import { GrowingTextarea } from "./GrowingTextarea";
 import { Icon } from "./Icon";
 
-export type SaveState = "unchanged" | "unsaved" | "downloaded";
+export type SaveState = "unchanged" | "unsaved" | "downloaded" | "saved";
 
 const SAVE_MESSAGES: Record<SaveState, string> = {
   unchanged: "Unchanged since it was generated.",
   unsaved: "You have changes that are not downloaded.",
   downloaded: "Your changes are in the downloaded file.",
+  saved: "Your changes are in the project file.",
 };
 
 interface Props {
@@ -51,16 +54,13 @@ interface Props {
   saveState: SaveState;
   onDownloaded: () => void;
   result: AnalysisResponse;
+  origin: Origin;
   onOpenRequirement: (id: string) => void;
   onOpenDecision: (id: string) => void;
   /** Shown at the end of the document. */
   appendix?: ReactNode;
   children?: ReactNode;
 }
-
-/** Outlives the view, which is recreated on each tab switch, so keys never repeat. */
-let addedLines = 0;
-const nextKey = () => `added-${(addedLines += 1)}`;
 
 const lineId = (name: string, item: WorkingItem) => `${name}-line-${item.key}`;
 
@@ -88,7 +88,7 @@ export function WorkingCopyView(props: Props) {
             type="button"
             className="button primary"
             onClick={() => {
-              downloadMarkdown(`briefready-${name}.md`, markdown);
+              downloadMarkdown(exportName(props.origin, `${name}.md`), markdown);
               props.onDownloaded();
             }}
           >
@@ -127,8 +127,8 @@ export function WorkingCopyView(props: Props) {
         )}
         <p className="hint">
           {props.intro} This is your working copy: select any line to edit it. Lines you edit or
-          add are labelled and have not been checked against the request. Nothing is saved, so
-          download it before you leave this page.
+          add are labelled and have not been checked against the request. Nothing is saved
+          by itself, so save the project before you leave this page.
         </p>
         {name === "brief" && (
           <nav className="outline" aria-label="Sections of the brief">
@@ -179,6 +179,7 @@ export function WorkingCopyView(props: Props) {
                       decision={props.decisions.find((d) => d.id === item.decisionId)}
                       groupTitle={group.title}
                       checkable={name === "checklist"}
+                      newKey={nextKey(items)}
                       dispatch={dispatch}
                       onOpenRequirement={props.onOpenRequirement}
                       onOpenDecision={props.onOpenDecision}
@@ -195,7 +196,7 @@ export function WorkingCopyView(props: Props) {
                   className="button quiet add"
                   aria-label={`Add a line to ${group.title}`}
                   onClick={() => {
-                    dispatch({ type: "add", key: nextKey(), group: group.id });
+                    dispatch({ type: "add", key: nextKey(items), group: group.id });
                   }}
                 >
                   <Icon name="plus" /> Add a line
@@ -238,6 +239,8 @@ interface LineProps {
   decision: Decision | undefined;
   groupTitle: string;
   checkable: boolean;
+  /** For a line that becomes the user's own. */
+  newKey: string;
   dispatch: Dispatch<WorkingAction>;
   onOpenRequirement: (id: string) => void;
   onOpenDecision: (id: string) => void;
@@ -322,7 +325,7 @@ function Line(props: LineProps) {
           <ConflictNote
             conflict={conflict}
             onKeep={() => {
-              const own = { key: nextKey(), group: checkable ? "added" : OPEN };
+              const own = { key: props.newKey, group: checkable ? "added" : OPEN };
               dispatch({ type: "accept", key, conflict, own });
             }}
             onAdopt={(line) => dispatch({ type: "adopt", key, line })}

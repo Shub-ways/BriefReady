@@ -1,0 +1,551 @@
+{
+  "format": "briefready-project",
+  "version": 1,
+  "saved_at": "2026-12-31T21:03:26.586Z",
+  "warning": "This file contains the client's original request, and every reply, decision and edit you recorded, as plain text. Anyone who has the file can read them.",
+  "origin": "saved-example",
+  "analysis": {
+    "original_text": "We want a mobile app for our gym members to track workouts 💪. It has to work fully offline. All workout data must always be live from our server with nothing stored on the phone. Keep it to a single screen. There should be separate screens for workouts, progress and profile. Budget is fixed at $3,000.",
+    "state": "complete",
+    "issues": [],
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "category": "functional",
+        "claim": "A mobile app for gym members to track workouts is created.",
+        "reason": "The client states plainly that they want a mobile app for gym members to track workouts.",
+        "evidence": [
+          {
+            "quote": "We want a mobile app for our gym members to track workouts",
+            "start": 0,
+            "end": 58
+          }
+        ],
+        "condition": null,
+        "status": "confirmed",
+        "modality": "required"
+      },
+      {
+        "id": "REQ-002",
+        "category": "technical",
+        "claim": "The mobile app works fully offline.",
+        "reason": "This requirement directly contradicts the requirement that all data must be live from the server with nothing stored on the phone.",
+        "evidence": [
+          {
+            "quote": "It has to work fully offline.",
+            "start": 62,
+            "end": 91
+          }
+        ],
+        "condition": null,
+        "status": "unclear",
+        "modality": "required"
+      },
+      {
+        "id": "REQ-003",
+        "category": "technical",
+        "claim": "All workout data is always live from the server with nothing stored on the phone.",
+        "reason": "This requirement directly contradicts the requirement for the app to work fully offline.",
+        "evidence": [
+          {
+            "quote": "All workout data must always be live from our server with nothing stored on the phone.",
+            "start": 92,
+            "end": 178
+          }
+        ],
+        "condition": null,
+        "status": "unclear",
+        "modality": "required"
+      },
+      {
+        "id": "REQ-004",
+        "category": "design",
+        "claim": "The mobile app is kept to a single screen.",
+        "reason": "This requirement directly contradicts the requirement to have separate screens for workouts, progress, and profile.",
+        "evidence": [
+          {
+            "quote": "Keep it to a single screen.",
+            "start": 179,
+            "end": 206
+          }
+        ],
+        "condition": null,
+        "status": "unclear",
+        "modality": "required"
+      },
+      {
+        "id": "REQ-005",
+        "category": "design",
+        "claim": "There are separate screens for workouts, progress and profile.",
+        "reason": "This requirement directly contradicts the requirement to keep the app to a single screen.",
+        "evidence": [
+          {
+            "quote": "There should be separate screens for workouts, progress and profile.",
+            "start": 207,
+            "end": 275
+          }
+        ],
+        "condition": null,
+        "status": "unclear",
+        "modality": "required"
+      },
+      {
+        "id": "REQ-006",
+        "category": "budget",
+        "claim": "The budget is fixed at $3,000.",
+        "reason": "The client states the budget amount and that it is fixed clearly.",
+        "evidence": [
+          {
+            "quote": "Budget is fixed at $3,000.",
+            "start": 276,
+            "end": 302
+          }
+        ],
+        "condition": null,
+        "status": "confirmed",
+        "modality": "required"
+      },
+      {
+        "id": "REQ-007",
+        "category": "technical",
+        "claim": "Which mobile platforms the app targets",
+        "reason": "Without knowing if the app is for iOS, Android, or both, development effort and feasibility cannot be determined.",
+        "status": "missing",
+        "modality": "undetermined"
+      },
+      {
+        "id": "REQ-008",
+        "category": "timeline",
+        "claim": "The deadline or target delivery date for the mobile app",
+        "reason": "Without a timeline, it is impossible to schedule the work or confirm if the project can be completed within the budget.",
+        "status": "missing",
+        "modality": "undetermined"
+      }
+    ],
+    "questions": [
+      {
+        "id": "Q-001",
+        "priority": "P1",
+        "question": "Do you want the app to work fully offline, or must all data be live from the server with nothing stored on the phone?",
+        "requirement_ids": [
+          "REQ-002",
+          "REQ-003"
+        ]
+      },
+      {
+        "id": "Q-002",
+        "priority": "P1",
+        "question": "Should the app be a single screen or have separate screens for workouts, progress, and profile?",
+        "requirement_ids": [
+          "REQ-004",
+          "REQ-005"
+        ]
+      },
+      {
+        "id": "Q-003",
+        "priority": "P1",
+        "question": "Which mobile platforms (iOS, Android, or both) must the app support?",
+        "requirement_ids": [
+          "REQ-007"
+        ]
+      },
+      {
+        "id": "Q-004",
+        "priority": "P2",
+        "question": "What is the target delivery date or deadline for the mobile app?",
+        "requirement_ids": [
+          "REQ-008"
+        ]
+      }
+    ],
+    "brief": {
+      "objective": [],
+      "confirmed_requirements": [
+        {
+          "text": "A mobile app for gym members to track workouts is created.",
+          "requirement_ids": [
+            "REQ-001"
+          ]
+        },
+        {
+          "text": "The budget is fixed at $3,000.",
+          "requirement_ids": [
+            "REQ-006"
+          ]
+        }
+      ],
+      "exclusions": [],
+      "conditional": [],
+      "optional": [],
+      "open_decisions": [
+        {
+          "text": "Unclear: The mobile app works fully offline.",
+          "requirement_ids": [
+            "REQ-002"
+          ]
+        },
+        {
+          "text": "Unclear: All workout data is always live from the server with nothing stored on the phone.",
+          "requirement_ids": [
+            "REQ-003"
+          ]
+        },
+        {
+          "text": "Unclear: The mobile app is kept to a single screen.",
+          "requirement_ids": [
+            "REQ-004"
+          ]
+        },
+        {
+          "text": "Unclear: There are separate screens for workouts, progress and profile.",
+          "requirement_ids": [
+            "REQ-005"
+          ]
+        },
+        {
+          "text": "Not decided: Which mobile platforms the app targets",
+          "requirement_ids": [
+            "REQ-007"
+          ]
+        },
+        {
+          "text": "Not decided: The deadline or target delivery date for the mobile app",
+          "requirement_ids": [
+            "REQ-008"
+          ]
+        }
+      ]
+    },
+    "checklist": {
+      "items": [
+        {
+          "id": "DEL-001",
+          "text": "A mobile app for gym members to track workouts is created.",
+          "modality": "required",
+          "requirement_ids": [
+            "REQ-001"
+          ]
+        }
+      ]
+    }
+  },
+  "work": {
+    "reviewed": [
+      "REQ-001"
+    ],
+    "questions": [
+      {
+        "topicId": "Q-004",
+        "text": "When exactly do you need the app?"
+      }
+    ],
+    "replies": [
+      {
+        "id": "REPLY-001",
+        "topicId": "Q-001",
+        "text": "Offline matters most, the gym basement has no signal. It can sync later.",
+        "sample": true
+      },
+      {
+        "id": "REPLY-002",
+        "topicId": "Q-002",
+        "text": "One screen, but only if the workout history still fits. Otherwise separate ones.",
+        "sample": true
+      },
+      {
+        "id": "REPLY-003",
+        "topicId": "Q-003",
+        "text": "Not sure yet, I will ask our trainers.",
+        "sample": true
+      }
+    ],
+    "decisions": [
+      {
+        "id": "DEC-001",
+        "requirementIds": [
+          "REQ-002"
+        ],
+        "outcome": "required",
+        "text": "The app works offline and syncs later.",
+        "condition": "",
+        "basis": [
+          {
+            "replyId": "REPLY-001",
+            "text": "Offline matters most, the gym basement has no signal. It can sync later.",
+            "sample": true
+          }
+        ],
+        "reopenedFrom": null
+      },
+      {
+        "id": "DEC-002",
+        "requirementIds": [
+          "REQ-003"
+        ],
+        "outcome": "excluded",
+        "text": "Live-only data with nothing stored on the phone.",
+        "condition": "",
+        "basis": [
+          {
+            "replyId": "REPLY-001",
+            "text": "Offline matters most, the gym basement has no signal. It can sync later.",
+            "sample": true
+          }
+        ],
+        "reopenedFrom": null
+      },
+      {
+        "id": "DEC-003",
+        "requirementIds": [
+          "REQ-004",
+          "REQ-005"
+        ],
+        "outcome": "conditional",
+        "text": "Workouts, progress and profile share one screen.",
+        "condition": "if the workout history still fits",
+        "basis": [
+          {
+            "replyId": "REPLY-002",
+            "text": "One screen, but only if the workout history still fits. Otherwise separate ones.",
+            "sample": true
+          }
+        ],
+        "reopenedFrom": null
+      },
+      {
+        "id": "DEC-004",
+        "requirementIds": [
+          "REQ-007"
+        ],
+        "outcome": "unresolved",
+        "text": "The client is asking the trainers.",
+        "condition": "",
+        "basis": [
+          {
+            "replyId": "REPLY-003",
+            "text": "Not sure yet, I will ask our trainers.",
+            "sample": true
+          }
+        ],
+        "reopenedFrom": null
+      }
+    ],
+    "history": [
+      {
+        "action": "recorded",
+        "decisionId": "DEC-001",
+        "requirementIds": [
+          "REQ-002"
+        ],
+        "outcome": "required",
+        "text": "The app works offline and syncs later.",
+        "condition": "",
+        "replyIds": [
+          "REPLY-001"
+        ]
+      },
+      {
+        "action": "recorded",
+        "decisionId": "DEC-002",
+        "requirementIds": [
+          "REQ-003"
+        ],
+        "outcome": "excluded",
+        "text": "Live-only data with nothing stored on the phone.",
+        "condition": "",
+        "replyIds": [
+          "REPLY-001"
+        ]
+      },
+      {
+        "action": "recorded",
+        "decisionId": "DEC-003",
+        "requirementIds": [
+          "REQ-004",
+          "REQ-005"
+        ],
+        "outcome": "conditional",
+        "text": "Workouts, progress and profile share one screen.",
+        "condition": "if the workout history still fits",
+        "replyIds": [
+          "REPLY-002"
+        ]
+      },
+      {
+        "action": "recorded",
+        "decisionId": "DEC-004",
+        "requirementIds": [
+          "REQ-007"
+        ],
+        "outcome": "unresolved",
+        "text": "The client is asking the trainers.",
+        "condition": "",
+        "replyIds": [
+          "REPLY-003"
+        ]
+      }
+    ],
+    "nextReply": 4,
+    "nextDecision": 5,
+    "drafts": [],
+    "brief": [
+      {
+        "key": "confirmed_requirements-0",
+        "group": "confirmed_requirements",
+        "text": "My own wording of the first line",
+        "original": "A mobile app for gym members to track workouts is created.",
+        "requirementIds": [
+          "REQ-001"
+        ],
+        "done": false
+      },
+      {
+        "key": "confirmed_requirements-1",
+        "group": "background",
+        "text": "The budget is fixed at $3,000.",
+        "original": "The budget is fixed at $3,000.",
+        "requirementIds": [
+          "REQ-006"
+        ],
+        "done": false
+      },
+      {
+        "key": "open_decisions-0",
+        "group": "open_decisions",
+        "text": "Unclear: The mobile app works fully offline.",
+        "original": "Unclear: The mobile app works fully offline.",
+        "requirementIds": [
+          "REQ-002"
+        ],
+        "done": false
+      },
+      {
+        "key": "open_decisions-1",
+        "group": "open_decisions",
+        "text": "Unclear: All workout data is always live from the server with nothing stored on the phone.",
+        "original": "Unclear: All workout data is always live from the server with nothing stored on the phone.",
+        "requirementIds": [
+          "REQ-003"
+        ],
+        "done": false
+      },
+      {
+        "key": "open_decisions-2",
+        "group": "open_decisions",
+        "text": "Unclear: The mobile app is kept to a single screen.",
+        "original": "Unclear: The mobile app is kept to a single screen.",
+        "requirementIds": [
+          "REQ-004"
+        ],
+        "done": false
+      },
+      {
+        "key": "open_decisions-3",
+        "group": "open_decisions",
+        "text": "Unclear: There are separate screens for workouts, progress and profile.",
+        "original": "Unclear: There are separate screens for workouts, progress and profile.",
+        "requirementIds": [
+          "REQ-005"
+        ],
+        "done": false
+      },
+      {
+        "key": "open_decisions-4",
+        "group": "open_decisions",
+        "text": "Not decided: Which mobile platforms the app targets",
+        "original": "Not decided: Which mobile platforms the app targets",
+        "requirementIds": [
+          "REQ-007"
+        ],
+        "done": false
+      },
+      {
+        "key": "open_decisions-5",
+        "group": "open_decisions",
+        "text": "Not decided: The deadline or target delivery date for the mobile app",
+        "original": "Not decided: The deadline or target delivery date for the mobile app",
+        "requirementIds": [
+          "REQ-008"
+        ],
+        "done": false
+      },
+      {
+        "key": "DEC-001",
+        "decisionId": "DEC-001",
+        "group": "decided",
+        "text": "The app works offline and syncs later.",
+        "original": "The app works offline and syncs later.",
+        "requirementIds": [
+          "REQ-002"
+        ],
+        "done": false
+      },
+      {
+        "key": "DEC-002",
+        "decisionId": "DEC-002",
+        "group": "exclusions",
+        "text": "Live-only data with nothing stored on the phone.",
+        "original": "Live-only data with nothing stored on the phone.",
+        "requirementIds": [
+          "REQ-003"
+        ],
+        "done": false
+      },
+      {
+        "key": "DEC-003",
+        "decisionId": "DEC-003",
+        "group": "conditional",
+        "text": "Workouts, progress and profile share one screen. (Condition: if the workout history still fits)",
+        "original": "Workouts, progress and profile share one screen. (Condition: if the workout history still fits)",
+        "requirementIds": [
+          "REQ-004",
+          "REQ-005"
+        ],
+        "done": false
+      }
+    ],
+    "checklist": [
+      {
+        "key": "DEL-001",
+        "group": "required",
+        "text": "A mobile app for gym members to track workouts is created.",
+        "original": "A mobile app for gym members to track workouts is created.",
+        "requirementIds": [
+          "REQ-001"
+        ],
+        "done": true
+      },
+      {
+        "key": "DEC-001",
+        "decisionId": "DEC-001",
+        "group": "required",
+        "text": "The app works offline and syncs later.",
+        "original": "The app works offline and syncs later.",
+        "requirementIds": [
+          "REQ-002"
+        ],
+        "done": false
+      },
+      {
+        "key": "DEC-003",
+        "decisionId": "DEC-003",
+        "group": "conditional",
+        "text": "Workouts, progress and profile share one screen. (Condition: if the workout history still fits)",
+        "original": "Workouts, progress and profile share one screen. (Condition: if the workout history still fits)",
+        "requirementIds": [
+          "REQ-004",
+          "REQ-005"
+        ],
+        "done": false
+      },
+      {
+        "key": "added-1",
+        "group": "added",
+        "text": "Hand over the source code",
+        "original": null,
+        "requirementIds": [],
+        "done": false
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import { type ComponentProps, useLayoutEffect, useRef } from "react";
+import { MAX_CODE_POINTS } from "../lib/text";
 
 const growsByItself = () => globalThis.CSS?.supports?.("field-sizing", "content") ?? false;
 
@@ -12,5 +13,15 @@ export function GrowingTextarea(props: ComponentProps<"textarea"> & { value: str
     box.current.style.height = `${box.current.scrollHeight + 2}px`;
   }, [props.value]);
 
-  return <textarea ref={box} rows={1} {...props} />;
+  return (
+    <>
+      <textarea ref={box} rows={1} maxLength={MAX_CODE_POINTS} {...props} />
+      {props.value.length >= MAX_CODE_POINTS && (
+        <p className="field-error" role="status">
+          This box is full at {MAX_CODE_POINTS.toLocaleString("en")} characters. Anything after that
+          was left out.
+        </p>
+      )}
+    </>
+  );
 }

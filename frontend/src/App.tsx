@@ -1,21 +1,37 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchHealth } from "./api";
 import { Icon } from "./components/Icon";
+import { OpenProject } from "./components/OpenProject";
+import { OriginBar } from "./components/OriginNotice";
 import { Progress } from "./components/Progress";
 import { RequestForm } from "./components/RequestForm";
 import { Results } from "./components/Results";
+import { StartOptions } from "./components/StartOptions";
+import type { AnalysisResponse } from "./contracts/generated";
 import { describeError } from "./lib/errors";
+import { EXAMPLE } from "./lib/example";
+import { EXAMPLES } from "./lib/examples";
+import { type Origin, SAVED_EXAMPLE } from "./lib/origin";
+import { ProjectError, type ProjectWork, readProject } from "./lib/project";
+import { isBlank } from "./lib/text";
 import { useAnalysis } from "./useAnalysis";
+
+const EARLIER_RESULTS: Record<Origin["source"], string> = {
+  live: "The results below are from your earlier analysis.",
+  example: "Below is still the saved example. It is not a result of this request.",
+  file: "Below is still the project file you opened. It is not a result of this request.",
+};
 
 export function App() {
   const [text, setText] = useState("");
   const [editing, setEditing] = useState(true);
   const [offline, setOffline] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
   const status = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const analysis = useAnalysis();
-  const { running, cancelled, error, result, resultId } = analysis;
+  const { running, cancelled, error, result, origin, resultId } = analysis;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -29,14 +45,14 @@ export function App() {
   useEffect(() => {
     if (resultId > 0) {
       setEditing(false);
-      setOffline(false);
+      if (origin.source === "live") setOffline(false);
     }
-  }, [resultId]);
+  }, [resultId, origin]);
 
   // Brings progress and problems into view, because the button is at the end of a long form.
   useEffect(() => {
-    if (running || cancelled || error) status.current?.scrollIntoView({ block: "nearest" });
-  }, [running, cancelled, error]);
+    if (running || cancelled || error || fileError) status.current?.scrollIntoView({ block: "nearest" });
+  }, [running, cancelled, error, fileError]);
 
   // The browser shows its own question before it closes or reloads the page.
   useEffect(() => {
@@ -48,9 +64,44 @@ export function App() {
 
   function submit(submitted: string): boolean {
     const question =
-      "The new results will replace your review marks, recorded decisions and the changes you have not downloaded. Analyze anyway?";
+      "The new results will replace your review marks, recorded decisions and the changes you have not saved. Analyze anyway?";
     if (unsaved && !running && !window.confirm(question)) return false;
+    setFileError(null);
     return analysis.submit(submitted);
+  }
+
+  /** What opening something else would throw away, or null. */
+  function atRisk(): string | null {
+    if (unsaved) return "your unsaved replies, decisions, edits and review marks";
+    // Another analysis would use up quota and could turn out differently.
+    if (result && origin.source === "live") return "the current analysis";
+    const isOwnText =
+      !isBlank(text) && text !== result?.original_text && !EXAMPLES.some((e) => e.text === text);
+    return isOwnText ? "the text in the editor" : null;
+  }
+
+  function openSaved(saved: AnalysisResponse, from: Origin, work: ProjectWork | null) {
+    const loss = atRisk();
+    if (loss && !window.confirm(`Opening this replaces ${loss}. Continue?`)) return;
+    if (!analysis.open(saved, from, work)) return;
+    setText(saved.original_text);
+    setFileError(null);
+  }
+
+  // Reading takes a moment, so the answer must meet the state of the app at that time.
+  const openLatest = useRef(openSaved);
+  openLatest.current = openSaved;
+
+  async function openFile(file: File) {
+    setFileError(null);
+    try {
+      const { result: saved, origin: from, work } = await readProject(file);
+      openLatest.current(saved, from, work);
+    } catch (problem) {
+      setFileError(
+        problem instanceof ProjectError ? problem.message : "The file could not be read.",
+      );
+    }
   }
 
   function edit() {
@@ -61,6 +112,7 @@ export function App() {
   function startOver() {
     if (!window.confirm("Clear the request, the results and your edits?")) return;
     analysis.reset();
+    setFileError(null);
     setText("");
     setEditing(true);
   }
@@ -81,6 +133,8 @@ export function App() {
           <span>by ScopeProof</span>
         </div>
       </header>
+
+      {result && <OriginBar origin={origin} />}
 
       <main>
         {!result && (
@@ -113,6 +167,14 @@ export function App() {
           />
         )}
 
+        {!result && (
+          <StartOptions
+            disabled={running}
+            onExample={() => openSaved(EXAMPLE, SAVED_EXAMPLE, null)}
+            onFile={openFile}
+          />
+        )}
+
         <div ref={status} className="run-status">
           {running && <Progress onCancel={analysis.cancel} replacing={result !== null} />}
           {cancelled && (
@@ -132,17 +194,30 @@ export function App() {
                   <strong>{failure.title}</strong>
                 </p>
                 <p>{failure.advice}</p>
-                {result && <p>The results below are from your earlier analysis.</p>}
+                {result && <p>{EARLIER_RESULTS[origin.source]}</p>}
               </div>
             </div>
           )}
-
+          {fileError && (
+            <div className="notice error" role="alert">
+              <Icon name="warning" />
+              <div>
+                <p>
+                  <strong>The project file was not opened</strong>
+                </p>
+                <p>{fileError}</p>
+                <p>Your current work has not changed.</p>
+              </div>
+            </div>
+          )}
         </div>
 
         {result && (
           <Results
             key={resultId}
             result={result}
+            origin={origin}
+            work={analysis.work}
             outdated={text !== result.original_text}
             onUnsavedChange={setUnsaved}
             actions={
@@ -152,6 +227,7 @@ export function App() {
                   <button type="button" className="button" onClick={edit}>
                     <Icon name="edit" /> Edit request
                   </button>
+                  <OpenProject onFile={openFile} />
                   <button type="button" className="button quiet" onClick={startOver}>
                     Start over
                   </button>

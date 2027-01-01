@@ -19,6 +19,7 @@ reached.
 | Part | State |
 | --- | --- |
 | Web app: request, evidence explorer, questions, editable brief and checklist, export | Working, tested |
+| Client replies, decisions, saved example, project files | Working, tested, not yet deployed |
 | `POST /api/analyze`: extraction, quote checks, AI review, brief, checklist | Working, tested |
 | Production image and Render settings | Working, tested |
 | Public deployment | [Live](https://briefready-0rbe.onrender.com), checked on 31 December 2026 |
@@ -69,10 +70,27 @@ no prompt, model, rule or API, and the evaluation says nothing about the interfa
    or make it confirmed, and you can edit or reopen them.
 5. **Brief** and **Checklist:** recorded decisions appear here with their source. Edit your
    working copy, then copy it, print it or download it as Markdown. Your changes are labelled as
-   unverified, and the analysis itself never changes. The checklist counts required, conditional and optional items separately.
+   unverified, and the analysis itself never changes. The checklist counts required, conditional
+   and optional items separately.
+6. **Save project** downloads a file with all of this, and **Open project file** restores it.
+   The file contains the client's text and replies, unencrypted.
+   [Format, checks and limits](docs/PROJECT_FILE.md).
 
-Nothing is saved. Reloading the page clears the request, the results, your edits, replies,
-decisions and review marks. The page asks first if there is something you have not downloaded.
+Nothing is saved by itself. Reloading the page clears the request, the results, your edits,
+replies, decisions and review marks. The page asks first if there is unsaved work.
+
+### Without a live analysis
+
+**Explore the saved example** shows a stored result and never calls Gemini, so it also works when
+the analysis service is down. It is labelled "Saved example — not live AI analysis" on every
+screen, export and printed page. A failed live request never falls back to it.
+
+- **What it is:** the unedited result of development case DEV-06 on 31 December 2026
+  ([capture](evaluation/results/refinement/after-DEV-06.json)). A test compares the two. The
+  request is made up, and so are the sample client replies.
+- **Why this one:** it has two pairs of statements that pull against each other, which shows the
+  decision steps well. It is one selected case that was also used to refine the prompt. It is not
+  evidence of typical quality. The [evaluation](#evaluation) is.
 
 ## Set up the AI provider
 

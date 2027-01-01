@@ -84,7 +84,7 @@ export function RequirementsView(props: Props) {
         </label>
         <p className="hint">
           Your marks are personal notes. They do not verify an item or change its AI status, and
-          they are gone when you leave the page.
+          only a saved project keeps them.
         </p>
       </div>
       {groups.length === 0 &&

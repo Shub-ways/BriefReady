@@ -22,12 +22,15 @@ export interface Reply {
   topicId: string;
   /** What the user says the client wrote. Nobody has checked it. */
   text: string;
+  /** Written by us for the saved example. No client ever said it, even if the user edits it. */
+  sample: boolean;
 }
 
 /** A reply as it read when a decision was recorded, so later changes to it can be noticed. */
 export interface Basis {
   replyId: string;
   text: string;
+  sample: boolean;
 }
 
 export interface Decision {
@@ -41,6 +44,19 @@ export interface Decision {
   basis: Basis[];
   /** The outcome it had before it was reopened. */
   reopenedFrom: Outcome | null;
+}
+
+export type HistoryAction = "recorded" | "changed" | "reopened" | "deleted";
+
+/** One step in the life of a decision, with its content as it was after that step. */
+export interface HistoryEntry {
+  action: HistoryAction;
+  decisionId: string;
+  requirementIds: string[];
+  outcome: Outcome;
+  text: string;
+  condition: string;
+  replyIds: string[];
 }
 
 /** An unfinished form. It is kept here so that switching tabs does not lose it. */
@@ -58,6 +74,8 @@ export interface DecisionState {
   replies: Reply[];
   decisions: Decision[];
   drafts: Record<string, Draft>;
+  /** Every step in order. Nothing is ever taken out, not even for deleted decisions. */
+  history: HistoryEntry[];
   /** The user's wording of each question, by topic. The generated question is never changed. */
   wording: Record<string, string>;
   /** IDs are never used twice, so an old export cannot point at the wrong entry. */
@@ -69,6 +87,7 @@ export const NO_DECISIONS: DecisionState = {
   replies: [],
   decisions: [],
   drafts: {},
+  history: [],
   wording: {},
   nextReply: 1,
   nextDecision: 1,
@@ -165,7 +184,7 @@ export function draftErrors(draft: Draft): Partial<Record<DraftField, string>> {
 }
 
 export type DecisionAction =
-  | { type: "add-reply"; topicId: string }
+  | { type: "add-reply"; topicId: string; sample?: string }
   | { type: "edit-reply"; id: string; text: string }
   | { type: "remove-reply"; id: string }
   | { type: "draft"; topicId: string; draft: Draft | null }
@@ -177,7 +196,12 @@ export type DecisionAction =
 export function decisionReducer(state: DecisionState, action: DecisionAction): DecisionState {
   switch (action.type) {
     case "add-reply": {
-      const reply = { id: number("REPLY", state.nextReply), topicId: action.topicId, text: "" };
+      const reply = {
+        id: number("REPLY", state.nextReply),
+        topicId: action.topicId,
+        text: action.sample ?? "",
+        sample: action.sample !== undefined,
+      };
       return { ...state, replies: [...state.replies, reply], nextReply: state.nextReply + 1 };
     }
     case "edit-reply":
@@ -188,32 +212,60 @@ export function decisionReducer(state: DecisionState, action: DecisionAction): D
     case "remove-reply":
       // A decision must never point at a reply that is gone.
       if (usedBy(action.id, state.decisions).length) return state;
-      return { ...state, replies: state.replies.filter((r) => r.id !== action.id) };
+      return {
+        ...state,
+        replies: state.replies.filter((r) => r.id !== action.id),
+        drafts: Object.fromEntries(
+          Object.entries(state.drafts).map(([topicId, draft]) => [
+            topicId,
+            { ...draft, replyIds: draft.replyIds.filter((id) => id !== action.id) },
+          ]),
+        ),
+      };
     case "draft":
       return { ...state, drafts: withEntry(state.drafts, action.topicId, action.draft) };
     case "word":
       return { ...state, wording: withEntry(state.wording, action.topicId, action.text) };
     case "record":
       return record(state, action.topicId);
-    case "reopen":
-      return {
-        ...state,
-        decisions: state.decisions.map((d) =>
-          d.id === action.id && isSettled(d)
-            ? { ...d, outcome: "unresolved", reopenedFrom: d.outcome }
-            : d,
-        ),
+    case "reopen": {
+      const decision = state.decisions.find((d) => d.id === action.id);
+      if (!decision || !isSettled(decision)) return state;
+      const reopened: Decision = {
+        ...decision,
+        outcome: "unresolved",
+        reopenedFrom: decision.outcome,
       };
-    case "delete":
       return {
         ...state,
+        decisions: state.decisions.map((d) => (d.id === action.id ? reopened : d)),
+        history: [...state.history, entry("reopened", reopened)],
+      };
+    }
+    case "delete": {
+      const decision = state.decisions.find((d) => d.id === action.id);
+      if (!decision) return state;
+      return {
+        ...state,
+        history: [...state.history, entry("deleted", decision)],
         decisions: state.decisions.filter((d) => d.id !== action.id),
         drafts: Object.fromEntries(
           Object.entries(state.drafts).filter(([, draft]) => draft.decisionId !== action.id),
         ),
       };
+    }
   }
 }
+
+const entry = (action: HistoryAction, decision: Decision): HistoryEntry => ({
+  action,
+  decisionId: decision.id,
+  requirementIds: decision.requirementIds,
+  outcome: decision.outcome,
+  text: decision.text,
+  condition: decision.condition,
+  replyIds: decision.basis.map((b) => b.replyId),
+});
 
 function record(state: DecisionState, topicId: string): DecisionState {
   const draft = state.drafts[topicId];
@@ -231,7 +283,7 @@ function record(state: DecisionState, topicId: string): DecisionState {
     condition: draft.outcome === "conditional" ? draft.condition.trim() : "",
     basis: state.replies
       .filter((r) => draft.replyIds.includes(r.id) && !isBlank(r.text))
-      .map((r) => ({ replyId: r.id, text: r.text })),
+      .map((r) => ({ replyId: r.id, text: r.text, sample: r.sample })),
     reopenedFrom: null,
   };
   const known = state.decisions.some((d) => d.id === decision.id);
@@ -241,6 +293,7 @@ function record(state: DecisionState, topicId: string): DecisionState {
       ? state.decisions.map((d) => (d.id === decision.id ? decision : d))
       : [...state.decisions, decision],
     drafts: withEntry(state.drafts, topicId, null),
+    history: [...state.history, entry(known ? "changed" : "recorded", decision)],
     nextDecision: state.nextDecision + (draft.decisionId ? 0 : 1),
   };
 }
@@ -266,12 +319,22 @@ export function changedReplies(decision: Decision, replies: readonly Reply[]): s
 export function decisionOrigin(decision: Decision): string {
   const ids = decision.basis.map((b) => b.replyId);
   if (!ids.length) return "Recorded by you without a client reply, not verified";
-  const source = ids.length === 1 ? "the client’s reply" : "the client’s replies";
+  const samples = decision.basis.filter((b) => b.sample).length;
+  const [one, many] =
+    samples === 0
+      ? ["the client’s reply", "the client’s replies"]
+      : samples === ids.length
+        ? ["a made-up sample reply", "made-up sample replies"]
+        : ["", "client replies and made-up sample replies"];
+  const source = ids.length === 1 ? one : many;
   return `Recorded by you from ${source} (${ids.join(", ")}), not verified`;
 }
 
+export const replyTitle = ({ id, sample }: { id: string; sample: boolean }) =>
+  sample ? `Made-up sample reply ${id}` : `Client’s reply ${id}`;
+
 /** The line a decision adds to the brief and checklist. */
-export function decisionLine({ text, condition }: Decision): string {
+export function decisionLine({ text, condition }: Pick<Decision, "text" | "condition">): string {
   // A conditional item must never read as unconditional.
   if (!condition || text.toLowerCase().includes(condition.toLowerCase())) return text;
   return `${text} (Condition: ${condition})`;

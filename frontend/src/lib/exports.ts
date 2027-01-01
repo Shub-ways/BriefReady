@@ -8,13 +8,17 @@ import {
   hasRecords,
   isOpen,
   NO_DECISIONS,
+  type HistoryEntry,
   type OpenQuestion,
   openQuestions,
   OUTCOMES,
   repliesTo,
+  type Reply,
+  replyTitle,
   settledIds,
   topicsOf,
 } from "./decisions";
+import { LIVE, type Origin, originNote } from "./origin";
 import { type Requirement, STATUS_LABELS } from "./requirements";
 import {
   BRIEF_SECTIONS,
@@ -68,6 +72,7 @@ export function briefMarkdown(
   questions: readonly ListedQuestion[],
   result: AnalysisResponse,
   state: DecisionState = NO_DECISIONS,
+  origin: Origin = LIVE,
 ): string {
   const added = decidedBriefLines(result, state.decisions);
   const generated = withDecisions(briefItems(result), added);
@@ -80,13 +85,15 @@ export function briefMarkdown(
   const asked = questions.map((question, index) => `${index + 1}. ${questionLine(question)}`);
   sections.push(`## Questions for the client\n\n${asked.join("\n") || "None."}`);
   if (hasRecords(state)) sections.push(decisionLog(result, state));
-  return assemble("Project brief", sections, shown, removedLines(items, generated, state), result, state);
+  const removed = removedLines(items, generated, state);
+  return assemble("Project brief", sections, shown, removed, result, state, origin);
 }
 
 export function checklistMarkdown(
   items: WorkingItem[],
   result: AnalysisResponse,
   state: DecisionState = NO_DECISIONS,
+  origin: Origin = LIVE,
 ): string {
   const added = decidedChecklistLines(result, state.decisions);
   const generated = withDecisions(checklistItems(result), added);
@@ -99,18 +106,44 @@ export function checklistMarkdown(
   });
   const body = sections.length ? sections : ["No items."];
   const removed = removedLines(items, generated, state);
-  return assemble("Deliverables checklist", body, shown, removed, result, state);
+  return assemble("Deliverables checklist", body, shown, removed, result, state, origin);
 }
 
 /** Every reply, decision and open item, with the AI finding each of them is about. */
-export function recordMarkdown(result: AnalysisResponse, state: DecisionState): string {
-  const sections = [decisionLog(result, state), openItems(result, state)];
-  return assemble("Decision record", sections, [], 0, result, state);
+export function recordMarkdown(
+  result: AnalysisResponse,
+  state: DecisionState,
+  origin: Origin = LIVE,
+): string {
+  const steps = state.history.map((entry, index) => `${index + 1}. ${inline(historyLine(entry))}`);
+  const sections = [
+    decisionLog(result, state),
+    openItems(result, state),
+    ...(steps.length ? [`## History of decisions\n\n${steps.join("\n")}`] : []),
+  ];
+  return assemble("Decision record", sections, [], 0, result, state, origin);
 }
 
 /** The questions that still wait for a decision, for the user's own follow-up. */
-export function openQuestionsMarkdown(result: AnalysisResponse, state: DecisionState): string {
-  return assemble("Open questions", [openItems(result, state)], [], 0, result, state);
+export function openQuestionsMarkdown(
+  result: AnalysisResponse,
+  state: DecisionState,
+  origin: Origin = LIVE,
+): string {
+  return assemble("Open questions", [openItems(result, state)], [], 0, result, state, origin);
+}
+
+/** One step of the history as a sentence, with what the decision said after that step. */
+export function historyLine(entry: HistoryEntry): string {
+  const { action, decisionId, outcome, requirementIds, replyIds } = entry;
+  const text = decisionLine(entry);
+  return [
+    `${decisionId} ${action}`,
+    // A reopened entry is always open. The step before it says what it was.
+    action === "reopened" ? "" : `, ${OUTCOMES[outcome].title.toLowerCase()}`,
+    ` (${[...requirementIds, ...replyIds].join(", ")})`,
+    text ? `: ${text}` : "",
+  ].join("");
 }
 
 /** What an empty section says. An empty list of open decisions is not an agreement. */
@@ -155,8 +188,11 @@ const quotesOf = (record: Requirement) =>
     ? []
     : record.evidence.map((e) => `“${e.quote.trim().replace(/\s+/g, " ")}”`);
 
-export function downloadMarkdown(filename: string, content: string): void {
-  const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
+export const downloadMarkdown = (filename: string, content: string) =>
+  download(filename, content, "text/markdown;charset=utf-8");
+
+export function download(filename: string, content: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
@@ -171,7 +207,9 @@ function assemble(
   removed: number,
   result: AnalysisResponse,
   state: DecisionState,
+  origin: Origin,
 ): string {
+  const label = originNote(origin);
   const notes = [REVIEW_NOTE];
   if (hasRecords(state)) notes.push(DECISION_NOTE);
   if (shown.some(({ item }) => item.text.trim() && provenance(item))) notes.push(EDIT_NOTE);
@@ -182,7 +220,7 @@ function assemble(
     result.state === "partial"
       ? [`**Partial analysis.** ${result.issues.map((issue) => issue.message).join(" ")}`]
       : [];
-  return `${[`# ${title}`, ...partial, ...sections, "---", notes.join(" ")].join("\n\n")}\n`;
+  return `${[`# ${title}`, ...(label ? [label] : []), ...partial, ...sections, "---", notes.join(" ")].join("\n\n")}\n`;
 }
 
 function inGroup(shown: ShownLine[], group: string): ShownLine[] {
@@ -205,6 +243,9 @@ function questionLine({ priority, question, requirement_ids, origin }: ListedQue
   return `${label}${inline(question)} (${requirement_ids.join(", ")})${origin ? ` *${origin}*` : ""}`;
 }
 
+const enteredReply = (reply: Pick<Reply, "id" | "sample">) =>
+  reply.sample ? replyTitle(reply) : `${reply.id}, as entered by the user`;
+
 function decisionLog(result: AnalysisResponse, state: DecisionState): string {
   const entries = state.decisions.map((decision) => {
     const { id, outcome, reopenedFrom, basis } = decision;
@@ -221,7 +262,7 @@ function decisionLog(result: AnalysisResponse, state: DecisionState): string {
         : text ? [text] : []),
       `*${decisionOrigin(decision)}.*`,
       about.join("\n"),
-      ...basis.map((b) => `${b.replyId}, as entered by the user:\n\n${blockquote(b.text)}`),
+      ...basis.map((b) => `${enteredReply({ id: b.replyId, sample: b.sample })}:\n\n${blockquote(b.text)}`),
       ...(changed.length
         ? [`**Check this decision:** the text of ${changed.join(", ")} was changed after it was recorded.`]
         : []),
@@ -235,7 +276,7 @@ function decisionLog(result: AnalysisResponse, state: DecisionState): string {
       .filter((reply) => !used.has(reply.id))
       .map(
         (reply) =>
-          `${reply.id}, as entered by the user, about ${topic.requirements.map((r) => r.id).join(", ")}:\n\n${blockquote(reply.text)}`,
+          `${enteredReply(reply)}, about ${topic.requirements.map((r) => r.id).join(", ")}:\n\n${blockquote(reply.text)}`,
       ),
   );
   if (others.length) entries.push(["### Other replies", ...others].join("\n\n"));

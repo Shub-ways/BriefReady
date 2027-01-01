@@ -7,6 +7,7 @@ import {
   hasRecords,
   OUTCOMES,
   repliesTo,
+  replyTitle,
   topicsOf,
 } from "../lib/decisions";
 import { DECISION_NOTE } from "../lib/exports";
@@ -64,7 +65,7 @@ export function DecisionLog({ result, state, onOpenDecision }: Props) {
                 );
               })}
               {decision.basis.map((basis) => (
-                <ReplyText key={basis.replyId} id={basis.replyId} text={basis.text} />
+                <ReplyText key={basis.replyId} id={basis.replyId} text={basis.text} sample={basis.sample} />
               ))}
               {changed.length > 0 && (
                 <p className="origin">
@@ -80,7 +81,7 @@ export function DecisionLog({ result, state, onOpenDecision }: Props) {
             <p>
               <strong>Reply without a decision</strong>
             </p>
-            <ReplyText id={reply.id} text={reply.text} />
+            <ReplyText id={reply.id} text={reply.text} sample={reply.sample} />
           </li>
         ))}
       </ul>
@@ -88,10 +89,10 @@ export function DecisionLog({ result, state, onOpenDecision }: Props) {
   );
 }
 
-function ReplyText({ id, text }: { id: string; text: string }) {
+function ReplyText({ id, text, sample }: { id: string; text: string; sample: boolean }) {
   return (
     <figure className="reply-text">
-      <figcaption>{id}, as entered by you</figcaption>
+      <figcaption>{sample ? replyTitle({ id, sample }) : `${id}, as entered by you`}</figcaption>
       <blockquote>{text}</blockquote>
     </figure>
   );

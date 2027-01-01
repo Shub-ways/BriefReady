@@ -11,10 +11,13 @@ import {
 } from "../lib/decisions";
 import {
   clientMessage,
+  historyLine,
   downloadMarkdown,
   NOTHING_OPEN,
   openQuestionsMarkdown,
 } from "../lib/exports";
+import { SAMPLE_REPLIES } from "../lib/example";
+import { exportName, type Origin, withLabel } from "../lib/origin";
 import { PRIORITIES } from "../lib/requirements";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
@@ -22,6 +25,7 @@ import { TopicCard } from "./TopicCard";
 
 interface Props {
   result: AnalysisResponse;
+  origin: Origin;
   state: DecisionState;
   dispatch: (action: DecisionAction) => void;
   onOpenRequirement: (id: string) => void;
@@ -29,12 +33,12 @@ interface Props {
 }
 
 export function QuestionsView(props: Props) {
-  const { result, state, dispatch, onOpenRequirement, onDownloadRecord } = props;
+  const { result, origin, state, dispatch, onOpenRequirement, onDownloadRecord } = props;
   const [withQuotes, setWithQuotes] = useState(false);
   const topics = topicsOf(result);
   const settled = settledIds(state.decisions);
   const open = result.requirements.filter((r) => isOpen(r) && !settled.has(r.id));
-  const message = clientMessage(openQuestions(topics, state), withQuotes);
+  const message = withLabel(origin, clientMessage(openQuestions(topics, state), withQuotes));
 
   const card = (topic: Topic) => (
     <TopicCard
@@ -42,8 +46,10 @@ export function QuestionsView(props: Props) {
       topic={topic}
       state={state}
       result={result}
+      origin={origin}
       dispatch={dispatch}
       onOpenRequirement={onOpenRequirement}
+      sampleReply={origin.isExample ? SAMPLE_REPLIES[topic.id] : undefined}
     />
   );
   const inPriority = (priority: Priority) =>
@@ -106,7 +112,10 @@ export function QuestionsView(props: Props) {
             type="button"
             className="button"
             onClick={() =>
-              downloadMarkdown("briefready-open-questions.md", openQuestionsMarkdown(result, state))
+              downloadMarkdown(
+                exportName(origin, "open-questions.md"),
+                openQuestionsMarkdown(result, state, origin),
+              )
             }
           >
             <Icon name="download" /> Open questions .md
@@ -116,8 +125,8 @@ export function QuestionsView(props: Props) {
           </button>
         </div>
         <p className="hint">
-          Replies and decisions are your own record. They never change the AI findings, and they are
-          gone when you leave the page, so download the record first.
+          Replies and decisions are your own record. They never change the AI findings. They are gone
+          when you leave the page, unless you save the project.
         </p>
       </aside>
       <div className="questions">
@@ -149,6 +158,16 @@ export function QuestionsView(props: Props) {
             </div>
             <ol className="card records">{unasked.map(card)}</ol>
           </section>
+        )}
+        {state.history.length > 0 && (
+          <details className="history">
+            <summary>History of decisions ({state.history.length})</summary>
+            <ol>
+              {state.history.map((entry, index) => (
+                <li key={index}>{historyLine(entry)}</li>
+              ))}
+            </ol>
+          </details>
         )}
       </div>
     </div>

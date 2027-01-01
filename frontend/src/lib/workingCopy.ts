@@ -69,6 +69,13 @@ export function workingCopyReducer(items: WorkingItem[], action: WorkingAction):
   }
 }
 
+/** A key for a line the user adds. Lines from an opened project file keep theirs. */
+export function nextKey(items: readonly WorkingItem[]): string {
+  let n = 1;
+  while (items.some((item) => item.key === `added-${n}`)) n += 1;
+  return `added-${n}`;
+}
+
 /** Who wrote the current text. User text has not been checked against the request. */
 export function provenance(item: WorkingItem): "added" | "edited" | null {
   if (item.original === null) return "added";
@@ -310,7 +317,7 @@ export function conflictMessage(conflict: Conflict): string {
   const { decisionId, text } = conflict;
   switch (conflict.kind) {
     case "settled":
-      return `You reworded this open item, and ${decisionId} now settles it: “${text}”. Both are listed until you choose.`;
+      return `You reworded this open item, and ${decisionId} now settles it with “${text}”, so both are listed until you choose.`;
     case "changed":
       return `You reworded this line, and ${decisionId} has changed since. It now reads “${text}” (${outcomeOf(conflict.line)}).`;
     case "reopened":

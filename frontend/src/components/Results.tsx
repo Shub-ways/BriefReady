@@ -21,11 +21,14 @@ import {
 import {
   briefMarkdown,
   checklistMarkdown,
+  download,
   downloadMarkdown,
   listedQuestions,
   recordMarkdown,
   removedLines,
 } from "../lib/exports";
+import { exportName, type Origin } from "../lib/origin";
+import { checkedProjectText, projectText, type ProjectWork } from "../lib/project";
 import {
   DEFAULT_VIEW,
   type Filter,
@@ -49,8 +52,10 @@ import {
 import { ChecklistProgress } from "./ChecklistProgress";
 import { DecisionLog } from "./DecisionLog";
 import { Icon } from "./Icon";
+import { OriginNotice } from "./OriginNotice";
 import { QuestionsView } from "./QuestionsView";
 import { requirementElementId, RequirementsView, STATUS_ICONS } from "./RequirementsView";
+import { SaveProject } from "./SaveProject";
 import { quotesOf, type Selection, SourcePanel } from "./SourcePanel";
 import { decisionElementId, topicElementId } from "./TopicCard";
 import { type SaveState, WorkingCopyView } from "./WorkingCopyView";
@@ -71,11 +76,21 @@ const SUMMARY: { id: Filter; title: string; hint: string }[] = [
   { id: "missing", title: STATUS_LABELS.missing, hint: "Not mentioned, needs a decision" },
 ];
 
+/** Says whose results these are, so that saved ones never read as fresh. */
+function resultsTitle({ state }: AnalysisResponse, { source, isExample }: Origin): string {
+  const name = state === "partial" ? "Partial results" : "Results";
+  if (isExample) return `${name} of the saved example`;
+  return source === "file" ? `${name} from the project file` : name;
+}
+
 const saveState = (current: string, generated: string, downloaded: string): SaveState =>
   current === generated ? "unchanged" : current === downloaded ? "downloaded" : "unsaved";
 
 interface Props {
   result: AnalysisResponse;
+  origin: Origin;
+  /** What an opened project file restores. Null starts without any work. */
+  work: ProjectWork | null;
   /** The editor now holds different text from what was analyzed. */
   outdated: boolean;
   /** Buttons for the request itself, shown next to the project title. */
@@ -84,26 +99,31 @@ interface Props {
   onUnsavedChange: (unsaved: boolean) => void;
 }
 
-export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
+export function Results(props: Props) {
+  const { result, origin, work, outdated, actions, onUnsavedChange } = props;
   const [tab, setTab] = useState<TabId>("requirements");
   const [view, setView] = useState<View>(DEFAULT_VIEW);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   // The user's own marks. They live here, apart from the records, which never change.
-  const [reviewed, setReviewed] = useState<ReadonlySet<string>>(new Set());
+  const [reviewed, setReviewed] = useState<ReadonlySet<string>>(new Set(work?.reviewed));
   // A new object each time, so opening the same requirement twice still moves to it.
   const [target, setTarget] = useState<{ id: string } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const saveButton = useRef<HTMLButtonElement>(null);
 
   // The user's record of replies and decisions, also apart from the analysis.
-  const [record, setRecord] = useState(NO_DECISIONS);
+  const [record, setRecord] = useState(work?.record ?? NO_DECISIONS);
   const { decisions } = record;
   const [decisionTarget, setDecisionTarget] = useState<{ elementId: string } | null>(null);
 
   const generatedBrief = useMemo(() => briefItems(result), [result]);
   const generatedChecklist = useMemo(() => checklistItems(result), [result]);
-  const [brief, editBrief] = useReducer(workingCopyReducer, generatedBrief);
-  const [checklist, editChecklist] = useReducer(workingCopyReducer, generatedChecklist);
+  const [brief, editBrief] = useReducer(workingCopyReducer, work?.brief ?? generatedBrief);
+  const [checklist, editChecklist] = useReducer(
+    workingCopyReducer,
+    work?.checklist ?? generatedChecklist,
+  );
   const decided = useMemo(
     () => ({
       brief: decidedBriefLines(result, decisions),
@@ -112,33 +132,57 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
     [result, decisions],
   );
   const questions = listedQuestions(result, record);
-  const briefText = briefMarkdown(brief, questions, result, record);
-  const checklistText = checklistMarkdown(checklist, result, record);
-  const recordText = recordMarkdown(result, record);
+  const briefText = briefMarkdown(brief, questions, result, record, origin);
+  const checklistText = checklistMarkdown(checklist, result, record, origin);
+  const recordText = recordMarkdown(result, record, origin);
   const [downloaded, setDownloaded] = useState({ brief: "", checklist: "", record: "" });
   // Compares the exports, so that an empty added line does not count as work to lose.
   const generated = useMemo(
     () => ({
-      brief: briefMarkdown(generatedBrief, result.questions, result),
-      checklist: checklistMarkdown(generatedChecklist, result),
-      record: recordMarkdown(result, NO_DECISIONS),
+      brief: briefMarkdown(generatedBrief, listedQuestions(result, NO_DECISIONS), result, NO_DECISIONS, origin),
+      checklist: checklistMarkdown(generatedChecklist, result, NO_DECISIONS, origin),
+      record: recordMarkdown(result, NO_DECISIONS, origin),
     }),
-    [generatedBrief, generatedChecklist, result],
+    [generatedBrief, generatedChecklist, result, origin],
   );
-  const briefState = saveState(briefText, generated.brief, downloaded.brief);
-  const checklistState = saveState(checklistText, generated.checklist, downloaded.checklist);
+  // Everything a project file would hold, to compare with the one last opened or saved.
+  const project = { result, origin, work: { reviewed: [...reviewed], record, brief, checklist } };
+  const contents = projectText(project, "");
+  const [savedContents, setSavedContents] = useState(work ? contents : null);
+  const [saving, setSaving] = useState<"asking" | "failed" | null>(null);
+  const isSaved = contents === savedContents;
+  const documentState = (current: string, original: string, file: string): SaveState => {
+    const state = saveState(current, original, file);
+    return state === "unsaved" && isSaved ? "saved" : state;
+  };
+  const briefState = documentState(briefText, generated.brief, downloaded.brief);
+  const checklistState = documentState(checklistText, generated.checklist, downloaded.checklist);
   const hasDraft = Object.values(record.drafts).some((d) => d.outcome || d.text || d.condition);
 
   const unsaved =
-    briefState === "unsaved" ||
-    checklistState === "unsaved" ||
-    saveState(recordText, generated.record, downloaded.record) === "unsaved" ||
-    hasDraft ||
-    reviewed.size > 0;
+    !isSaved &&
+    (briefState === "unsaved" ||
+      checklistState === "unsaved" ||
+      saveState(recordText, generated.record, downloaded.record) === "unsaved" ||
+      hasDraft ||
+      reviewed.size > 0);
   useEffect(() => {
     onUnsavedChange(unsaved);
     return () => onUnsavedChange(false);
   }, [unsaved, onUnsavedChange]);
+
+  function saveProject() {
+    const text = checkedProjectText(project, new Date().toISOString());
+    if (text === null) return setSaving("failed");
+    download(exportName(origin, "project.json"), text, "application/json");
+    setSavedContents(contents);
+    closeSave();
+  }
+
+  function closeSave() {
+    setSaving(null);
+    saveButton.current?.focus();
+  }
 
   const title = useMemo(() => projectTitle(result), [result]);
   const groups = useMemo(
@@ -268,8 +312,23 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
           </h1>
           <p className="hint">{title.source}</p>
         </div>
-        <div className="actions">{actions}</div>
+        <div className="actions">
+          <button
+            ref={saveButton}
+            type="button"
+            className="button"
+            aria-expanded={saving !== null}
+            onClick={() => (saving ? closeSave() : setSaving("asking"))}
+          >
+            <Icon name="save" /> Save project
+          </button>
+          {actions}
+        </div>
       </div>
+      {saving && (
+        <SaveProject failed={saving === "failed"} onSave={saveProject} onClose={closeSave} />
+      )}
+      <OriginNotice origin={origin} />
       {outdated && (
         <p className="notice info">
           <Icon name="info" />
@@ -301,7 +360,7 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
 
       <div className="overview">
         <h2 id="results-title" ref={heading} tabIndex={-1}>
-          {result.state === "partial" ? "Partial results" : "Results"}
+          {resultsTitle(result, origin)}
         </h2>
         <div className="summary" role="group" aria-label="Filter by status">
           {SUMMARY.map(({ id, title, hint }) => (
@@ -328,10 +387,14 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
         <p className="limits">
           <Icon name="info" />
           <span>
-            Quotes are matched to the request exactly, by code.{" "}
-            {reviewFailed
-              ? "The interpretations come from AI and were not reviewed. Do not base a commitment on them."
-              : "The interpretations are AI-reviewed but can still be wrong, and requirements can be missing. Review the brief yourself before you commit to it."}
+            {origin.source === "file"
+              ? "Quotes were matched to the request again when the file was opened."
+              : "Quotes are matched to the request exactly, by code."}{" "}
+            {origin.source === "file"
+              ? "The interpretations are as the file states them. They can be wrong, and requirements can be missing. Review the brief yourself before you commit to it."
+              : reviewFailed
+                ? "The interpretations come from AI and were not reviewed. Do not base a commitment on them."
+                : "The interpretations are AI-reviewed but can still be wrong, and requirements can be missing. Review the brief yourself before you commit to it."}
           </span>
         </p>
         {hasRecords(record) && (
@@ -394,11 +457,12 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
         {tab === "questions" && (
           <QuestionsView
             result={result}
+            origin={origin}
             state={record}
             dispatch={decide}
             onOpenRequirement={openRequirement}
             onDownloadRecord={() => {
-              downloadMarkdown("briefready-decision-record.md", recordText);
+              downloadMarkdown(exportName(origin, "decision-record.md"), recordText);
               setDownloaded((d) => ({ ...d, record: recordText }));
             }}
           />
@@ -422,6 +486,7 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
               saveState={briefState}
               onDownloaded={() => setDownloaded((d) => ({ ...d, brief: briefText }))}
               result={result}
+              origin={origin}
               onOpenRequirement={openRequirement}
               onOpenDecision={openDecision}
               appendix={
@@ -458,6 +523,7 @@ export function Results({ result, outdated, actions, onUnsavedChange }: Props) {
               saveState={checklistState}
               onDownloaded={() => setDownloaded((d) => ({ ...d, checklist: checklistText }))}
               result={result}
+              origin={origin}
               onOpenRequirement={openRequirement}
               onOpenDecision={openDecision}
             >

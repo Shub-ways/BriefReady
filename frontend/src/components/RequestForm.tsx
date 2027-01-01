@@ -69,8 +69,8 @@ export function RequestForm(props: Props) {
         </div>
         <div className="examples" role="group" aria-labelledby="examples-title">
           <p id="examples-title" className="hint">
-            <strong>Try an example.</strong> Synthetic requests written for this demo, not from
-            real clients. Choosing one only fills in the text.
+            <strong>Try a sample request.</strong> Synthetic requests written for this demo, not
+            from real clients. Choosing one only fills in the text.
           </p>
           <ul>
             {EXAMPLES.map((example) => (
@@ -143,8 +143,8 @@ export function RequestForm(props: Props) {
           )}
           {hasResult && !running && (
             <p className="hint">
-              A new analysis replaces the current results and your edits. Export them first if you
-              need them.
+              A new analysis replaces the current results and your edits. Save the project first if
+              you need them.
             </p>
           )}
         </div>

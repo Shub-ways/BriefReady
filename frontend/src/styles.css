@@ -28,6 +28,8 @@
   --text-xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
   --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
   --tabs-height: 52px;
+  --bar-height: 0px;
+  --sticky-height: calc(var(--bar-height) + var(--tabs-height));
 
   --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --client: "Sitka Text", Charter, "Iowan Old Style", Cambria, Georgia, serif;
@@ -384,6 +386,81 @@ progress::-moz-progress-bar {
 .notice ul {
   padding-left: 18px;
   list-style: disc;
+}
+
+/* Saved results: the label stays in view, so the tabs and panels start below it. */
+
+:root:has(.origin-bar) {
+  --bar-height: 40px;
+}
+
+.origin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: var(--bar-height);
+  padding: 0 16px;
+  font-size: var(--text-m);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  background: #ffeba3;
+  border-bottom: 1px solid #d9b93a;
+}
+
+.origin-bar:not(.example) {
+  color: #fff;
+  background: #4c5b72;
+  border-color: #4c5b72;
+}
+
+.notice div {
+  min-width: 0;
+}
+
+.origin-notice p + p,
+.save-project p + p {
+  margin-top: 6px;
+}
+
+.save-project .actions {
+  margin-top: 12px;
+}
+
+.save-project .button .icon {
+  margin: 0;
+  color: inherit;
+}
+
+.start-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.start-options .card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  padding: 18px 24px 20px;
+}
+
+.start-options h2 {
+  font-size: var(--text-l);
+}
+
+.start-options p {
+  font-size: var(--text-m);
+  color: var(--slate);
+}
+
+.start-options .button {
+  margin-top: 4px;
 }
 
 /* Request */
@@ -758,7 +835,7 @@ progress::-moz-progress-bar {
 
 .tabs {
   position: sticky;
-  top: 0;
+  top: var(--bar-height);
   z-index: 2;
   display: flex;
   gap: 4px;
@@ -860,7 +937,7 @@ progress::-moz-progress-bar {
   display: grid;
   gap: 6px;
   padding: 14px 18px 16px;
-  scroll-margin: calc(var(--tabs-height) + 12px) 0 24px;
+  scroll-margin: calc(var(--sticky-height) + 12px) 0 24px;
 }
 
 .requirement:first-child {
@@ -1028,10 +1105,10 @@ progress::-moz-progress-bar {
 
 .source {
   position: sticky;
-  top: calc(var(--tabs-height) + 16px);
+  top: calc(var(--sticky-height) + 16px);
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--tabs-height) - 32px);
+  max-height: calc(100vh - var(--sticky-height) - 32px);
 }
 
 .source-header {
@@ -1155,7 +1232,7 @@ mark {
 
 .rail {
   position: sticky;
-  top: calc(var(--tabs-height) + 26px);
+  top: calc(var(--sticky-height) + 26px);
   display: grid;
   gap: 16px;
 }
@@ -1277,7 +1354,7 @@ mark {
 }
 
 .document .group > h3 {
-  scroll-margin-top: calc(var(--tabs-height) + 16px);
+  scroll-margin-top: calc(var(--sticky-height) + 16px);
 }
 
 .document .empty {
@@ -1411,7 +1488,7 @@ mark {
 
 .topic {
   align-items: start;
-  scroll-margin: calc(var(--tabs-height) + 12px) 0 24px;
+  scroll-margin: calc(var(--sticky-height) + 12px) 0 24px;
 }
 
 .topic h4 {
@@ -1580,7 +1657,7 @@ input[type="radio"] {
   gap: 4px;
   padding: 12px 16px;
   font-size: var(--text-m);
-  scroll-margin: calc(var(--tabs-height) + 12px) 0 24px;
+  scroll-margin: calc(var(--sticky-height) + 12px) 0 24px;
   background: var(--blue-tint);
   border-radius: var(--radius);
 }
@@ -1630,6 +1707,29 @@ input[type="radio"] {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+}
+
+.history {
+  margin-top: 26px;
+  font-size: 0.875rem;
+}
+
+.history summary {
+  min-height: 28px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.history ol {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0 0 24px;
+  list-style: decimal;
+}
+
+.history li {
+  white-space: pre-line;
 }
 
 .conflict {
@@ -1710,6 +1810,10 @@ input[type="radio"] {
 
   .with-rail {
     gap: 20px;
+  }
+
+  .project-header {
+    flex-direction: column;
   }
 
   .rail {
@@ -1838,8 +1942,16 @@ input[type="radio"] {
     align-self: flex-start;
   }
 
-  .project-header {
-    flex-direction: column;
+  .start-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .start-options .card {
+    padding: 14px 16px 16px;
+  }
+
+  .origin-bar {
+    font-size: var(--text-s);
   }
 
   .summary {
@@ -1945,19 +2057,54 @@ input[type="radio"] {
   }
 }
 
+/* Repeats the label on every page. Browsers without margin boxes still print the bar once. */
+@page example {
+  @top-center {
+    content: "Saved example — not live AI analysis";
+    font: bold 9pt "Segoe UI", sans-serif;
+  }
+}
+
+@page file {
+  @top-center {
+    content: "Opened from a project file — not a fresh analysis";
+    font: bold 9pt "Segoe UI", sans-serif;
+  }
+}
+
 @media print {
+  body:has(.origin-bar) {
+    page: file;
+  }
+
+  body:has(.origin-bar.example) {
+    page: example;
+  }
+
+  .origin-bar,
+  .origin-bar:not(.example) {
+    position: static;
+    color: inherit;
+    background: none;
+    border: 1px solid currentColor;
+  }
+
   :root {
     font-size: 11pt;
     background: none;
   }
 
   .site-header,
+  main > .notice,
   .request-layout,
+  .start-options,
+  .save-project,
   .run-status,
   .project-header .actions,
   .overview h2,
   .summary,
-  .results:has(.document) :is(.notice, .limits), /* The document prints its own warnings. */
+  .results:has(.document) .limits,
+  .results:has(.document) .notice:not(.origin-notice), /* The document prints its own warnings. */
   .tabs,
   .rail,
   .toolbar,

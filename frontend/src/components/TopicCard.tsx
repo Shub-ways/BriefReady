@@ -14,9 +14,11 @@ import {
   OUTCOMES,
   questionOf,
   repliesTo,
+  replyTitle,
   type Topic,
   usedBy,
 } from "../lib/decisions";
+import { type Origin, withLabel } from "../lib/origin";
 import { type Requirement, STATUS_LABELS } from "../lib/requirements";
 import { isBlank } from "../lib/text";
 import { destination } from "../lib/workingCopy";
@@ -32,8 +34,11 @@ interface Props {
   topic: Topic;
   state: DecisionState;
   result: AnalysisResponse;
+  origin: Origin;
   dispatch: (action: DecisionAction) => void;
   onOpenRequirement: (id: string) => void;
+  /** A made-up reply to this question, only for the saved example. */
+  sampleReply: string | undefined;
 }
 
 function progressOf(topic: Topic, state: DecisionState): string {
@@ -50,7 +55,9 @@ function progressOf(topic: Topic, state: DecisionState): string {
 }
 
 /** One question, or one open item without a question, with its replies and decisions. */
-export function TopicCard({ topic, state, result, dispatch, onOpenRequirement }: Props) {
+export function TopicCard(props: Props) {
+  const { topic, state, result, dispatch, onOpenRequirement, sampleReply } = props;
+  const isSaved = props.origin.source !== "live";
   const [editing, setEditing] = useState(false);
   const card = useRef<HTMLLIElement>(null);
   const { id, question, requirements } = topic;
@@ -91,9 +98,9 @@ export function TopicCard({ topic, state, result, dispatch, onOpenRequirement }:
       {hasText && (
         <CopyButton
           className="button quiet"
-          text={text}
-          label="Copy"
-          description={`Copy question: ${text}`}
+          text={withLabel(props.origin, text)}
+          label={isSaved ? "Copy with label" : "Copy"}
+          description={`Copy question${isSaved ? " with its origin label" : ""}: ${text}`}
         />
       )}
       <p className="topic-state">
@@ -167,7 +174,7 @@ export function TopicCard({ topic, state, result, dispatch, onOpenRequirement }:
           const users = usedBy(reply.id, state.decisions);
           return (
             <div key={reply.id} className="reply field">
-              <label htmlFor={reply.id}>Client&rsquo;s reply {reply.id}</label>
+              <label htmlFor={reply.id}>{replyTitle(reply)}</label>
               <GrowingTextarea
                 id={reply.id}
                 value={reply.text}
@@ -179,7 +186,9 @@ export function TopicCard({ topic, state, result, dispatch, onOpenRequirement }:
                 {reply.text}
               </p>
               <p id={`${reply.id}-hint`} className="hint">
-                Entered by you, not authenticated. It stays in this page and is not sent to Gemini.
+                {reply.sample
+                  ? "Written by us for this example. No client ever said it."
+                  : "Entered by you, not authenticated. It is not sent to Gemini."}
                 {users.length > 0 && ` It cannot be removed while a decision is based on it: ${users.join(", ")}.`}
               </p>
               {users.length === 0 && (
@@ -239,6 +248,16 @@ export function TopicCard({ topic, state, result, dispatch, onOpenRequirement }:
             >
               <Icon name="plus" /> Add a client reply
             </button>
+            {sampleReply && !replies.some((r) => r.sample) && (
+              <button
+                type="button"
+                className="button"
+                aria-label={`Add the made-up sample reply to ${id}`}
+                onClick={() => dispatch({ type: "add-reply", topicId: id, sample: sampleReply })}
+              >
+                <Icon name="plus" /> Add a made-up sample reply
+              </button>
+            )}
             {canDecide && (
               <button
                 type="button"
