@@ -13,32 +13,36 @@ export function OriginBar({ origin }: { origin: Origin }) {
   );
 }
 
-/** What the label means, once, above the results. */
+/** What the label means. The first line says the essential part, the rest opens below it. */
 export function OriginNotice({ origin }: { origin: Origin }) {
   if (origin.source === "live") return null;
   return (
-    <div className="notice info origin-notice">
-      <Icon name="info" />
-      <div>
+    <>
+      <details className="notice info origin-notice">
+        <summary>
+          <Icon name="info" />
+          {origin.isExample
+            ? "A stored Gemini result for a made-up request. Nothing was sent to Google Gemini to show it."
+            : "Opened from a file. Nothing was sent to Google Gemini, and the contents are not verified."}{" "}
+          <span className="more">{origin.isExample ? "Why this example?" : "What was checked?"}</span>
+        </summary>
         {origin.isExample && (
           <>
             <p>{EXAMPLE_FACTS}</p>
-            <p>
-              {EXAMPLE_CHOICE} Sample client replies here are made up too.
-            </p>
+            <p>{EXAMPLE_CHOICE} Sample client replies here are made up too.</p>
           </>
         )}
         {origin.source === "file" && <p>{FILE_LIMITS}</p>}
-        {origin.isFalseExample && (
-          <p>
-            <strong>
-              The file calls itself BriefReady&rsquo;s saved example, but its analysis is a different
-              one.
-            </strong>
-          </p>
-        )}
-        <p>Nothing was sent to Google Gemini to show this.</p>
-      </div>
-    </div>
+      </details>
+      {origin.isFalseExample && (
+        <p className="notice warning">
+          <Icon name="warning" />
+          <strong>
+            The file calls itself BriefReady&rsquo;s saved example, but its analysis is a different
+            one.
+          </strong>
+        </p>
+      )}
+    </>
   );
 }

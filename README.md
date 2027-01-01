@@ -60,16 +60,18 @@ no prompt, model, rule or API, and the evaluation says nothing about the interfa
 
 1. Paste a client request, or load one of the synthetic examples.
 2. Agree to send the text to Google Gemini. This is asked before every analysis.
-3. **Requirements:** choose a quote to see it highlighted in the original request, or choose
-   underlined text to find its item. Underlining is a reading aid, not a check for omissions,
-   so compare the whole request with the results yourself. Tick "Reviewed by you" to keep
+3. **Understand:** read what the AI found. Choose a quote to see it highlighted in the original
+   request, or choose underlined text to find its item. Underlining is a reading aid, not a check
+   for omissions, so compare the whole request with the results yourself. Tick "Reviewed by you" to keep
    track. That is your own note: it does not verify an item or change its AI status.
-4. **Questions:** edit them if needed and copy the message for the client. Then paste each reply
+4. **Decide:** edit the questions if needed and copy the message for the client. Then paste each reply
    and record what it settles: required, optional, conditional, excluded or still open. Replies
    and decisions are your own record, labelled as not verified. They never change an AI finding
    or make it confirmed, and you can edit or reopen them.
-5. **Brief** and **Checklist:** recorded decisions appear here with their source. Edit your
-   working copy, then copy it, print it or download it as Markdown. Your changes are labelled as
+5. **Deliver:** the brief and the checklist, with recorded decisions and their source. Edit your
+   working copy and its title, then copy it, download it as Markdown, or choose "Print or save as
+   PDF" for an A4 document. The warnings and labels are always printed. The quotes and the record
+   of decisions behind it are optional. Your changes are labelled as
    unverified, and the analysis itself never changes. The checklist counts required, conditional
    and optional items separately.
 6. **Save project** downloads a file with all of this, and **Open project file** restores it.

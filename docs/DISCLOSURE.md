@@ -17,6 +17,7 @@
 | Production check, 31 December 2026 | Claude Code (Claude Opus 5.6) | Checked the public app after the entrant deployed it, with one live analysis, took the screenshots and wrote up the results |
 | Decision workflow (F2), 1 January 2027 | Claude Code (Claude Opus 5.6) | Audited the product, then designed and wrote the recording of client replies and decisions, its tests and the scripted walkthrough, from the entrant's written criteria. Did not change the evaluated AI pipeline |
 | Saved example and project files (F3), 1 January 2027 | Claude Code (Claude Opus 5.6) | Designed and wrote the saved example, the project file format, its checks, tests and documentation, and the made-up sample replies, from the entrant's written criteria. Did not change the evaluated AI pipeline |
+| Interface and documents (F4), 1 January 2027 | Claude Code (Claude Opus 5.6) | Designed and wrote the visual identity, start page, the three steps, the decision screen and the A4 documents, with tests and screenshots, from the entrant's written criteria. Did not change the evaluated AI pipeline |
 
 The entrant set the purpose, architecture, contract requirements and phase limits, and accepted
 the evaluation protocol and the reserved cases. The entrant has not checked the AI's verdicts.

@@ -1,7 +1,7 @@
 {
   "format": "briefready-project",
   "version": 1,
-  "saved_at": "2026-12-31T21:03:33.954Z",
+  "saved_at": "2027-01-01T11:30:00.000Z",
   "warning": "This file contains the client's original request, and every reply, decision and edit you recorded, as plain text. Anyone who has the file can read them.",
   "origin": "saved-example",
   "analysis": {
@@ -230,6 +230,7 @@
     }
   },
   "work": {
+    "title": null,
     "reviewed": [
       "REQ-001"
     ],
@@ -260,6 +261,12 @@
       },
       {
         "id": "REPLY-004",
+        "topicId": "Q-003",
+        "text": "The trainers say both, so iPhone and Android please.",
+        "sample": true
+      },
+      {
+        "id": "REPLY-005",
         "topicId": "Q-004",
         "text": "Please have it ready by 1 June.",
         "sample": true
@@ -328,8 +335,8 @@
         "condition": "",
         "basis": [
           {
-            "replyId": "REPLY-003",
-            "text": "Not sure yet, I will ask our trainers.",
+            "replyId": "REPLY-004",
+            "text": "The trainers say both, so iPhone and Android please.",
             "sample": true
           }
         ],
@@ -345,7 +352,7 @@
         "condition": "",
         "basis": [
           {
-            "replyId": "REPLY-004",
+            "replyId": "REPLY-005",
             "text": "Please have it ready by 1 June.",
             "sample": true
           }
@@ -417,7 +424,7 @@
         "text": "iPhone and Android.",
         "condition": "",
         "replyIds": [
-          "REPLY-003"
+          "REPLY-004"
         ]
       },
       {
@@ -430,18 +437,18 @@
         "text": "Delivered by 1 June.",
         "condition": "",
         "replyIds": [
-          "REPLY-004"
+          "REPLY-005"
         ]
       }
     ],
-    "nextReply": 5,
+    "nextReply": 6,
     "nextDecision": 6,
     "drafts": [],
     "brief": [
       {
         "key": "confirmed_requirements-0",
         "group": "confirmed_requirements",
-        "text": "My own wording of the first line",
+        "text": "A mobile app in which gym members track their workouts.",
         "original": "A mobile app for gym members to track workouts is created.",
         "requirementIds": [
           "REQ-001"

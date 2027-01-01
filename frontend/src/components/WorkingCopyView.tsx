@@ -1,13 +1,7 @@
 import type { Dispatch, ReactNode } from "react";
 import type { AnalysisResponse } from "../contracts/generated";
-import { type Decision, decisionOrigin } from "../lib/decisions";
-import {
-  DECISION_NOTE,
-  downloadMarkdown,
-  emptySection,
-  type ListedQuestion,
-  REVIEW_NOTE,
-} from "../lib/exports";
+import { type Decision, decisionOrigin, type DecisionState } from "../lib/decisions";
+import { emptySection, type ListedQuestion } from "../lib/exports";
 import {
   type Conflict,
   conflictMessage,
@@ -19,10 +13,12 @@ import {
   type WorkingAction,
   type WorkingItem,
 } from "../lib/workingCopy";
-import { exportName, type Origin } from "../lib/origin";
+import type { Origin } from "../lib/origin";
+import { MAX_TITLE, type ProjectTitle } from "../lib/requirements";
 import { CopyButton } from "./CopyButton";
 import { GrowingTextarea } from "./GrowingTextarea";
 import { Icon } from "./Icon";
+import { PrintDocument } from "./PrintDocument";
 
 export type SaveState = "unchanged" | "unsaved" | "downloaded" | "saved";
 
@@ -50,9 +46,16 @@ interface Props {
   /** The groups that accept new lines. The others are hidden while empty. */
   addTo: (groupId: string) => boolean;
   markdown: string;
+  title: ProjectTitle;
+  /** As typed, or null while the generated title is used. */
+  ownTitle: string | null;
+  onTitleChange: (title: string | null) => void;
+  state: DecisionState;
+  withSources: boolean;
+  onSourcesChange: (withSources: boolean) => void;
   /** Whether the export differs from the generated one and from the last download. */
   saveState: SaveState;
-  onDownloaded: () => void;
+  onDownload: () => void;
   result: AnalysisResponse;
   origin: Origin;
   onOpenRequirement: (id: string) => void;
@@ -87,21 +90,28 @@ export function WorkingCopyView(props: Props) {
           <button
             type="button"
             className="button primary"
-            onClick={() => {
-              downloadMarkdown(exportName(props.origin, `${name}.md`), markdown);
-              props.onDownloaded();
-            }}
+            onClick={props.onDownload}
           >
             <Icon name="download" /> Download .md
           </button>
           <CopyButton text={markdown} label={`Copy ${name}`} />
           <button type="button" className="button" onClick={() => window.print()}>
-            <Icon name="print" /> Print
+            <Icon name="print" /> Print or save as PDF
           </button>
           <button type="button" className="button" disabled={!changed} onClick={reset}>
             <Icon name="reset" /> Reset
           </button>
         </div>
+        <label className="select">
+          <span>In print and PDF</span>
+          <select
+            value={props.withSources ? "all" : "short"}
+            onChange={(event) => props.onSourcesChange(event.target.value === "all")}
+          >
+            <option value="all">With sources and decisions</option>
+            <option value="short">Document only</option>
+          </select>
+        </label>
         <p className={`save-state ${props.saveState}`} role="status">
           {SAVE_MESSAGES[props.saveState]}
           {removed > 0 && ` Generated lines removed: ${removed}.`}
@@ -154,12 +164,29 @@ export function WorkingCopyView(props: Props) {
 
       <article className="card document" aria-label={props.documentTitle}>
         <header>
-          <p className="document-title">{props.documentTitle}</p>
-          {result.state === "partial" && (
-            <p className="print-only">
-              Partial analysis. {result.issues.map((issue) => issue.message).join(" ")}
-            </p>
-          )}
+          <p className="document-kind">{props.documentTitle}</p>
+          <GrowingTextarea
+            className="document-title"
+            aria-label="Project title"
+            value={props.ownTitle ?? props.title.text}
+            maxLength={MAX_TITLE}
+            placeholder={props.title.text}
+            onChange={(event) => props.onTitleChange(event.target.value)}
+          />
+          <p className="line-meta">
+            {props.title.isOwn ? (
+              <span className="origin">
+                <Icon name="edit" /> Title written by you
+              </span>
+            ) : (
+              <span>{props.title.source}</span>
+            )}
+            {props.ownTitle !== null && (
+              <button type="button" className="link" onClick={() => props.onTitleChange(null)}>
+                Restore the generated title
+              </button>
+            )}
+          </p>
         </header>
         {groups.map((group) => {
           const lines = linesIn(group.id);
@@ -206,27 +233,18 @@ export function WorkingCopyView(props: Props) {
           );
         })}
         {props.appendix}
-        <footer className="print-only">
-          {name === "brief" && props.questions.length > 0 && (
-            <>
-              <p className="document-title">Questions for the client</p>
-              <ol>
-                {props.questions.map((q, index) => (
-                  <li key={index}>
-                    {q.priority && `${q.priority}: `}
-                    {q.question} ({q.requirement_ids.join(", ")})
-                    {q.origin && ` (${q.origin} by you)`}
-                  </li>
-                ))}
-              </ol>
-            </>
-          )}
-          {name === "checklist" && <p>{props.intro}</p>}
-          <p>{REVIEW_NOTE}</p>
-          {name === "checklist" && props.decisions.length > 0 && <p>{DECISION_NOTE}</p>}
-          {removed > 0 && <p>Generated lines the user removed: {removed}.</p>}
-        </footer>
       </article>
+      <PrintDocument
+        kind={name}
+        title={props.title}
+        result={result}
+        origin={props.origin}
+        lines={shown}
+        state={props.state}
+        questions={name === "brief" ? props.questions : []}
+        removed={removed}
+        withSources={props.withSources}
+      />
     </div>
   );
 }
@@ -272,10 +290,6 @@ function Line(props: LineProps) {
           placeholder="Write a line. Empty lines are left out of the export."
           onChange={(event) => dispatch({ type: "edit", key, text: event.target.value })}
         />
-        {/* Browsers cut long text off when they print a text box. */}
-        <p className="print-only" aria-hidden="true">
-          {text}
-        </p>
         {requirementIds.length > 0 && (
           <p className="traces">
             {requirementIds.map((rid) => (

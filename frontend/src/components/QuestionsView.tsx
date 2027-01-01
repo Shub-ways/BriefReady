@@ -5,6 +5,7 @@ import {
   type DecisionState,
   isOpen,
   openQuestions,
+  questionOf,
   settledIds,
   type Topic,
   topicsOf,
@@ -15,13 +16,15 @@ import {
   downloadMarkdown,
   NOTHING_OPEN,
   openQuestionsMarkdown,
+  REVIEW_NOTE,
 } from "../lib/exports";
 import { SAMPLE_REPLIES } from "../lib/example";
 import { exportName, type Origin, withLabel } from "../lib/origin";
 import { PRIORITIES } from "../lib/requirements";
 import { CopyButton } from "./CopyButton";
+import { IdList } from "./IdList";
 import { Icon } from "./Icon";
-import { TopicCard } from "./TopicCard";
+import { TopicCard, topicElementId, TopicStateLabel } from "./TopicCard";
 
 interface Props {
   result: AnalysisResponse;
@@ -52,18 +55,23 @@ export function QuestionsView(props: Props) {
       sampleReply={origin.isExample ? SAMPLE_REPLIES[topic.id] : undefined}
     />
   );
+  function goTo(topicId: string) {
+    const element = document.getElementById(topicElementId(topicId));
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "start" });
+  }
   const inPriority = (priority: Priority) =>
     topics.filter((topic) => topic.question?.priority === priority);
   const priorities = (Object.keys(PRIORITIES) as Priority[]).filter((p) => inPriority(p).length);
   const unasked = topics.filter((topic) => !topic.question);
 
   return (
-    <div className="with-rail">
-      <aside className="rail" aria-label="About these questions">
+    <div className="decide">
+      <nav className="rail question-index" aria-label="All questions">
         <p role="status">
           {open.length ? (
             <>
-              <strong>Still to decide:</strong> {open.map((r) => r.id).join(", ")}
+              <strong>Still to decide:</strong> <IdList ids={open.map((r) => r.id)} />
             </>
           ) : topics.length ? (
             NOTHING_OPEN
@@ -71,65 +79,22 @@ export function QuestionsView(props: Props) {
             "The analysis found no open items."
           )}
         </p>
-        {message && (
-          <>
-            <div className="message">
-              <p id="message-title">
-                <strong>Message to the client</strong>
-              </p>
-              <div
-                className="message-text"
-                role="group"
-                aria-labelledby="message-title"
-                tabIndex={0}
-              >
-                {message}
-              </div>
-              <label className="choice">
-                <input
-                  type="checkbox"
-                  checked={withQuotes}
-                  onChange={(event) => setWithQuotes(event.target.checked)}
-                />
-                <span>Quote the client&rsquo;s own words</span>
-              </label>
-            </div>
-            <div className="rail-actions">
-              <CopyButton
-                className="button primary"
-                text={message}
-                label={settled.size ? "Copy open questions" : "Copy all questions"}
-              />
-            </div>
-            <p className="hint">
-              This is exactly what is copied: plain text without item numbers, priorities or
-              settled questions.
-            </p>
-          </>
-        )}
-        <div className="rail-actions">
-          <button
-            type="button"
-            className="button"
-            onClick={() =>
-              downloadMarkdown(
-                exportName(origin, "open-questions.md"),
-                openQuestionsMarkdown(result, state, origin),
-              )
-            }
-          >
-            <Icon name="download" /> Open questions .md
-          </button>
-          <button type="button" className="button" onClick={onDownloadRecord}>
-            <Icon name="download" /> Decision record .md
-          </button>
-        </div>
-        <p className="hint">
-          Replies and decisions are your own record. They never change the AI findings. They are gone
-          when you leave the page, unless you save the project.
-        </p>
-      </aside>
+        <ul>
+          {topics.map((topic) => {
+            const { text } = questionOf(topic, state.wording);
+            return (
+              <li key={topic.id}>
+                <button type="button" onClick={() => goTo(topic.id)}>
+                  <span className="index-text">{text.trim() || topic.requirements[0]!.claim}</span>
+                  <TopicStateLabel topic={topic} state={state} />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
       <div className="questions">
+        <p className="print-only">{REVIEW_NOTE}</p>
         {!result.questions.length && (
           <p className="card empty">
             The analysis suggested no questions. Check the unclear and missing items yourself before
@@ -170,6 +135,66 @@ export function QuestionsView(props: Props) {
           </details>
         )}
       </div>
+      <aside className="rail message-rail" aria-label="Message and records">
+        {message && (
+          <>
+            <div className="message">
+              <p id="message-title">
+                <strong>Message to the client</strong>
+              </p>
+              <div
+                className="message-text"
+                role="group"
+                aria-labelledby="message-title"
+                tabIndex={0}
+              >
+                {message}
+              </div>
+              <label className="choice">
+                <input
+                  type="checkbox"
+                  checked={withQuotes}
+                  onChange={(event) => setWithQuotes(event.target.checked)}
+                />
+                <span>Quote the client&rsquo;s own words</span>
+              </label>
+            </div>
+            <div className="rail-actions">
+              <CopyButton
+                className="button primary"
+                text={message}
+                label={settled.size ? "Copy open questions" : "Copy all questions"}
+              />
+            </div>
+            <p className="hint">
+              This is exactly what is copied: plain text without item numbers, priorities or settled
+              questions.
+            </p>
+          </>
+        )}
+        <div className="rail-actions">
+          <button
+            type="button"
+            className="button"
+            onClick={() =>
+              downloadMarkdown(
+                exportName(origin, "open-questions.md"),
+                openQuestionsMarkdown(result, state, origin),
+              )
+            }
+          >
+            <Icon name="download" /> Open questions .md
+          </button>
+          <button type="button" className="button" onClick={onDownloadRecord}>
+            <Icon name="download" /> Decision record .md
+          </button>
+        </div>
+        <p className="hint">
+          Replies and decisions are your own record. They never change the AI findings, and they do
+          not show that the client approved anything. They are gone when you leave the page, unless
+          you save the project.
+        </p>
+      </aside>
     </div>
   );
 }

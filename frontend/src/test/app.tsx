@@ -67,8 +67,15 @@ export async function openResult(result: AnalysisResponse, tab?: string) {
   const user = open();
   await submit(user, result.original_text);
   await screen.findByRole("tablist");
-  if (tab) await user.click(screen.getByRole("tab", { name: tab }));
+  if (tab) await goTo(user, tab);
   return user;
+}
+
+/** Opens a part of the workspace: a step, or a document within the last step. */
+export async function goTo(user: User, part: string) {
+  const step = { Requirements: /^Understand/, Questions: /^Decide/ }[part];
+  await user.click(screen.getByRole("tab", { name: step ?? /^Deliver/ }));
+  if (!step) await user.click(screen.getByRole("button", { name: part }));
 }
 
 export function setUpDom() {

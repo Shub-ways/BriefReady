@@ -7,7 +7,8 @@ There is no account, database or browser storage, so the file is the only copy.
 plain text.** It is not encrypted. It contains no API key, setting or local path.
 
 Two examples, both made from the saved example: [partially resolved](sample-projects/partially-resolved.json)
-and [fully addressed](sample-projects/fully-addressed.json).
+and [fully addressed](sample-projects/fully-addressed.json). Every client reply in them is made up, and
+marked as such. A test rebuilds the second from the first.
 
 ## Format, version 1
 
@@ -17,6 +18,7 @@ and [fully addressed](sample-projects/fully-addressed.json).
 | `saved_at`, `warning` | Time of saving, and the privacy warning. For readers only |
 | `origin` | `live-analysis`, `saved-example` or `project-file`. A claim by the file, not proof |
 | `analysis` | The analysis response exactly as in [CONTRACTS.md](CONTRACTS.md), with the original request and quotes |
+| `work.title` | The project title as written by the user, up to 200 characters, or null for the generated one. Optional: earlier files lack it, which means null |
 | `work.reviewed` | IDs of the items marked as reviewed |
 | `work.questions` | Edited or added question texts: `topicId`, `text`. Original texts are in `analysis` |
 | `work.replies` | `id`, `topicId`, `text`, and `sample`: true for made-up replies of the saved example |
@@ -45,6 +47,19 @@ A refused or cancelled file changes nothing on screen. The app asks before it re
 a live analysis or your own text. File content is shown as plain text, and opening a file sends no
 request. Analyzing its text again is a separate step with the usual consent.
 
+## Compatibility
+
+- **Older files open.** The first version of this format had no `work.title`. Such a file opens with
+  the generated title. Tests open files that the earlier app wrote.
+- **Newer files do not open in the earlier app** (commit `e3c68cf`, never deployed). It refuses the
+  unknown field `work.title`, even if it is null, and keeps the work on screen.
+- **Any other version number is refused**, as is a file without one. The message names the version this
+  app reads, and unsaved work stays. There is no conversion between versions.
+- **The format is strict.** A field this app does not know makes the file invalid, so files edited by
+  hand or by other tools may be refused.
+- **The sample label can be lost.** It depends on the copy built into the app. If a later version ships
+  another example, older files of this one open as ordinary project files.
+
 ## What the checks do not show
 
 A valid file can still be forged. The checks do not show who made it, whether Gemini really
@@ -54,3 +69,7 @@ opened project is therefore always labelled "Opened from a project file — not 
 The label "Saved example" does not depend on the file's claim. It appears only if the analysis
 equals the copy built into the app. If a file makes that claim and differs, the app says so.
 A sample reply that someone rewords and marks as real cannot be recognized.
+
+**BriefReady does not judge whether a reply supports the decision recorded on it.** Someone can record
+"iPhone and Android" on the reply "Not sure yet". Both are shown together and the decision is labelled
+"not verified", but there is no warning about the mismatch. A test keeps this case on record.

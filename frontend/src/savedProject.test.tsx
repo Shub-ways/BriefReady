@@ -17,13 +17,14 @@ import {
   setUpDom,
   submit,
   type User,
+  goTo,
 } from "./test/app";
 import { decide, edit, newProject } from "./test/project";
 
 setUpDom();
 
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
-const tab = (user: User, name: string) => user.click(screen.getByRole("tab", { name }));
+const tab = (user: User, name: string) => goTo(user, name);
 const bar = () => document.querySelector(".origin-bar")?.textContent?.trim() ?? null;
 const title = () => screen.getByRole("heading", { level: 2, name: /esults/ }).textContent;
 
@@ -235,7 +236,7 @@ test("a bad file leaves unsaved work exactly as it was", async () => {
   await tab(user, "Questions");
   await user.click(button("Add the made-up sample reply to Q-001"));
   const before = document.querySelector("#tab-panel")!.innerHTML;
-  for (const content of ["{", "{}", savedText().replace('"version": 1', '"version": 2'), savedText().replace('"quote": "', '"quote": "x')]) {
+  for (const content of ["{", "{}", savedText().replace('"version": 1', '"version": 2'), savedText().replace('"version": 1', '"version": 0'), savedText().replace('  "version": 1,\n', ""), savedText().replace('"quote": "', '"quote": "x')]) {
     await pick(user, content);
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toMatch(/The project file was not opened.*Your current work has not changed/);

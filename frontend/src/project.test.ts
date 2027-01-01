@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import type { AnalysisResponse } from "./contracts/generated";
 import { type Draft, OUTCOMES, type Outcome, topicsOf } from "./lib/decisions";
 import { EXAMPLE, SAMPLE_REPLIES } from "./lib/example";
+import { recordMarkdown } from "./lib/exports";
 import { SAVED_EXAMPLE } from "./lib/origin";
 import {
   checkedProjectText,
@@ -22,12 +23,18 @@ import {
   withDecisions,
 } from "./lib/workingCopy";
 import completeJson from "./test/complete.fixture.json";
+import unsupported from "./test/f3-unsupported-decision.project.json";
 import partialJson from "./test/partial.fixture.json";
 import { decide, edit, newProject } from "./test/project";
 
 const complete = completeJson as unknown as AnalysisResponse;
 const partial = partialJson as unknown as AnalysisResponse;
 type Json = any;
+// A glob, because the image build type-checks this file without the documentation folder.
+const SAMPLES = import.meta.glob<Json>("../../docs/sample-projects/*.json", {
+  eager: true,
+  import: "default",
+});
 const NOW = "2027-01-01T10:00:00.000Z";
 
 const draft = (change: Partial<Draft>): Draft => ({
@@ -66,7 +73,7 @@ function busyProject(): Project {
   p = edit(p, "brief", { type: "edit", key: "added-1", text: "An extra line" });
   p = edit(p, "checklist", { type: "toggle", key: p.work.checklist[0]!.key });
   p = edit(p, "checklist", { type: "remove", key: "DEC-003" });
-  return { ...p, work: { ...p.work, reviewed: ["REQ-006", "REQ-001"] } };
+  return { ...p, work: { ...p.work, title: "Gym app 💪", reviewed: ["REQ-006", "REQ-001"] } };
 }
 
 /** Changes a saved file by hand and reads it again. */
@@ -323,6 +330,12 @@ test("a file holds only known fields and no local details", () => {
   expect(JSON.stringify(file)).not.toMatch(/api.?key|GEMINI_|[A-Z]:\\\\|\/home\/|file:/i);
 });
 
+test("files without a title still open, and a title has a limit", () => {
+  expect(tamper((f) => delete f.work.title).work.title).toBeNull();
+  rejects((f) => (f.work.title = "x".repeat(201)));
+  rejects((f) => (f.work.title = 5));
+});
+
 test("a project that is too large is not written", () => {
   let p = newProject(EXAMPLE);
   for (let i = 0; i < 110; i += 1) {
@@ -339,11 +352,53 @@ test("withDecisions leaves the lines of an opened project alone", () => {
 });
 
 test("the sample files in the documentation open", () => {
-  const files = import.meta.glob<Json>("../../docs/sample-projects/*.json", {
-    eager: true,
-    import: "default",
-  });
-  const samples = Object.values(files).map((file) => parseProject(JSON.stringify(file)));
+  const samples = Object.values(SAMPLES).map((file) => parseProject(JSON.stringify(file)));
   expect(samples.map((p) => p.origin.isExample)).toEqual([true, true]);
   expect(samples.map((p) => p.work.record.decisions.length)).toEqual([5, 4]);
+});
+
+// --- Compatibility ----------------------------------------------------------
+
+/** Written by the app as of commit e3c68cf (Phase F3), before titles could be edited. */
+const F3_FILE = unsupported as unknown as Json;
+
+test("a file written by the earlier version opens with all its work", () => {
+  expect(F3_FILE.work).not.toHaveProperty("title");
+  const opened = parseProject(JSON.stringify(F3_FILE));
+  expect(opened.work.title).toBeNull();
+  // Saved again, it differs only in the new field and the time.
+  const { title, ...work } = JSON.parse(projectText(opened, F3_FILE.saved_at)).work;
+  expect(title).toBeNull();
+  expect(work).toEqual(F3_FILE.work);
+});
+
+test("BriefReady does not judge whether a reply supports the decision recorded on it", () => {
+  // A known limitation. All it can do is keep both in view and say that nobody checked.
+  const { work, result, origin } = parseProject(JSON.stringify(F3_FILE));
+  const decision = work.record.decisions.find((d) => d.id === "DEC-004")!;
+  expect(decision.outcome).toBe("required");
+  expect(decision.text).toBe("iPhone and Android.");
+  expect(decision.basis[0]!.text).toBe("Not sure yet, I will ask our trainers.");
+  const text = recordMarkdown(result, work.record, origin);
+  expect(text).toMatch(/DEC-004: Required\n\niPhone and Android\.\n\n\*[^*]*not verified\.\*/);
+  expect(text).toContain("> Not sure yet, I will ask our trainers.");
+  expect(text).toContain("does not prove that the client agreed");
+});
+
+test("the fully addressed sample follows from the partial one, with a reply behind every decision", () => {
+  const load = (name: string) => JSON.stringify(SAMPLES[`../../docs/sample-projects/${name}.json`]);
+  let p = parseProject(load("partially-resolved"));
+  const settle = (topicId: string, sample: string, change: Partial<Draft>) => {
+    p = decide(p, { type: "add-reply", topicId, sample });
+    const replyIds = [p.work.record.replies.at(-1)!.id];
+    p = decide(p, { type: "draft", topicId, draft: draft({ ...change, outcome: "required", replyIds }) });
+    p = decide(p, { type: "record", topicId });
+  };
+  settle("Q-003", "The trainers say both, so iPhone and Android please.", {
+    decisionId: "DEC-004", requirementIds: ["REQ-007"], text: "iPhone and Android.",
+  });
+  settle("Q-004", SAMPLE_REPLIES["Q-004"]!, { requirementIds: ["REQ-008"], text: "Delivered by 1 June." });
+  expect(parseProject(load("fully-addressed"))).toEqual(p);
+  expect(p.work.record.replies.every((r) => r.sample)).toBe(true);
+  expect(p.origin.isExample).toBe(true); // The analysis is still exactly the stored one.
 });

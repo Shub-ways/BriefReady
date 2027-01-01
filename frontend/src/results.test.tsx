@@ -12,6 +12,7 @@ import {
   requestBox,
   setUpDom,
   submit,
+  goTo,
 } from "./test/app";
 
 setUpDom();
@@ -150,7 +151,7 @@ test("a new analysis starts from fresh copies", async () => {
   mockApi(reply(complete));
   await submit(user, complete.original_text);
   await waitFor(() => expect(screen.queryByText("Analyzing the request…")).toBeNull());
-  await user.click(screen.getByRole("tab", { name: "Brief" }));
+  await goTo(user, "Brief");
   expect(screen.getByDisplayValue("The app includes a map of the food stalls.")).toBeTruthy();
 });
 
@@ -176,7 +177,7 @@ test("a failed review is shown as partial, with nothing confirmed", async () => 
   expect(screen.getByText(/were not reviewed/)).toBeTruthy();
   expect(screen.getByRole("button", { name: "Confirmed 0" })).toBeTruthy();
   for (const tab of ["Brief", "Checklist"]) {
-    await user.click(screen.getByRole("tab", { name: tab }));
+    await goTo(user, tab);
     expect(screen.getByText(new RegExp(`There is no ${tab.toLowerCase()}`))).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
   }
@@ -215,14 +216,14 @@ test("questions keep their order, copy, and lead to their requirements", async (
 
   const id = first.requirement_ids[0];
   await user.click(panel.getAllByRole("button", { name: new RegExp(`^${id}`) })[0]!);
-  expect(screen.getByRole("tab", { name: "Requirements" }).ariaSelected).toBe("true");
+  expect(screen.getByRole("tab", { name: /^Understand/ }).ariaSelected).toBe("true");
   expect(document.activeElement).toBe(card(id));
 });
 
 test("opening a requirement clears a filter that would hide it", async () => {
   const user = await openResult(complete);
   await user.click(screen.getByRole("button", { name: /^Confirmed/ }));
-  await user.click(screen.getByRole("tab", { name: "Questions" }));
+  await goTo(user, "Questions");
   await user.click(screen.getByRole("button", { name: /^REQ-011/ }));
   expect(document.activeElement).toBe(card("REQ-011"));
 });
@@ -236,10 +237,10 @@ test("a blocked clipboard is reported", async () => {
 
 test("tabs work with the arrow keys", async () => {
   const user = await openResult(complete);
-  screen.getByRole("tab", { name: "Requirements" }).focus();
+  screen.getByRole("tab", { name: /^Understand/ }).focus();
   await user.keyboard("{ArrowLeft}");
-  expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Checklist" }));
-  expect(screen.getByRole("tabpanel").textContent).toContain("What to deliver");
+  expect(document.activeElement).toBe(screen.getByRole("tab", { name: /^Deliver/ }));
+  expect(screen.getByRole("tabpanel").textContent).toContain("Project brief");
 });
 
 // --- Brief ------------------------------------------------------------------
@@ -267,9 +268,9 @@ test("the brief can be edited, exported and reset without touching the analysis"
   await user.click(screen.getByRole("button", { name: "Copy brief" }));
   expect(await navigator.clipboard.readText()).toBe(text);
 
-  await user.click(screen.getByRole("tab", { name: "Requirements" }));
+  await goTo(user, "Requirements");
   expect(card("REQ-005").textContent).toContain(map);
-  await user.click(screen.getByRole("tab", { name: "Brief" }));
+  await goTo(user, "Brief");
   expect(screen.getByDisplayValue("No ads")).toBeTruthy(); // Edits survive switching tabs.
 
   await user.click(screen.getByRole("button", { name: "Reset" }));

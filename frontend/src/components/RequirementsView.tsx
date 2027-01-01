@@ -36,6 +36,14 @@ interface Props {
   onToggleReviewed: (id: string) => void;
   decisions: readonly Decision[];
   onDecide: (id: string) => void;
+  cameFrom: CameFrom | null;
+}
+
+/** The way back after a link opened a requirement. */
+export interface CameFrom {
+  id: string;
+  label: string;
+  onReturn: () => void;
 }
 
 export const requirementElementId = (id: string) => `requirement-${id}`;
@@ -122,6 +130,7 @@ export function RequirementsView(props: Props) {
                 onToggleReviewed={() => onToggleReviewed(record.id)}
                 decision={decisionFor(props.decisions, record.id)}
                 onDecide={() => props.onDecide(record.id)}
+                cameFrom={props.cameFrom?.id === record.id ? props.cameFrom : null}
               />
             ))}
           </ul>
@@ -139,10 +148,12 @@ interface CardProps {
   onToggleReviewed: () => void;
   decision: Decision | undefined;
   onDecide: () => void;
+  cameFrom: CameFrom | null;
 }
 
 function RequirementCard(props: CardProps) {
   const { record, selectedIndex, onSelect, reviewed, onToggleReviewed, decision, onDecide } = props;
+  const { cameFrom } = props;
   const isExclusion = record.status === "confirmed" && record.modality === "excluded";
   const classes = ["requirement", record.status, selectedIndex !== null && "active"];
   return (
@@ -152,6 +163,11 @@ function RequirementCard(props: CardProps) {
       tabIndex={-1}
       aria-labelledby={`${record.id}-claim`}
     >
+      {cameFrom && (
+        <button type="button" className="link return" onClick={cameFrom.onReturn}>
+          <Icon name="previous" /> {cameFrom.label}
+        </button>
+      )}
       <div className="requirement-meta">
         <span className={`status ${record.status}`}>
           <Icon name={STATUS_ICONS[record.status]} />

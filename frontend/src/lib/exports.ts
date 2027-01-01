@@ -4,6 +4,7 @@ import {
   type Decision,
   decisionLine,
   decisionOrigin,
+  decisionWarnings,
   type DecisionState,
   hasRecords,
   isOpen,
@@ -19,7 +20,7 @@ import {
   topicsOf,
 } from "./decisions";
 import { LIVE, type Origin, originNote } from "./origin";
-import { type Requirement, STATUS_LABELS } from "./requirements";
+import { type ProjectTitle, type Requirement, STATUS_LABELS } from "./requirements";
 import {
   BRIEF_SECTIONS,
   briefItems,
@@ -73,6 +74,7 @@ export function briefMarkdown(
   result: AnalysisResponse,
   state: DecisionState = NO_DECISIONS,
   origin: Origin = LIVE,
+  title?: ProjectTitle,
 ): string {
   const added = decidedBriefLines(result, state.decisions);
   const generated = withDecisions(briefItems(result), added);
@@ -86,7 +88,7 @@ export function briefMarkdown(
   sections.push(`## Questions for the client\n\n${asked.join("\n") || "None."}`);
   if (hasRecords(state)) sections.push(decisionLog(result, state));
   const removed = removedLines(items, generated, state);
-  return assemble("Project brief", sections, shown, removed, result, state, origin);
+  return assemble("Project brief", sections, shown, removed, result, state, origin, title);
 }
 
 export function checklistMarkdown(
@@ -94,6 +96,7 @@ export function checklistMarkdown(
   result: AnalysisResponse,
   state: DecisionState = NO_DECISIONS,
   origin: Origin = LIVE,
+  title?: ProjectTitle,
 ): string {
   const added = decidedChecklistLines(result, state.decisions);
   const generated = withDecisions(checklistItems(result), added);
@@ -106,7 +109,7 @@ export function checklistMarkdown(
   });
   const body = sections.length ? sections : ["No items."];
   const removed = removedLines(items, generated, state);
-  return assemble("Deliverables checklist", body, shown, removed, result, state, origin);
+  return assemble("Deliverables checklist", body, shown, removed, result, state, origin, title);
 }
 
 /** Every reply, decision and open item, with the AI finding each of them is about. */
@@ -208,19 +211,23 @@ function assemble(
   result: AnalysisResponse,
   state: DecisionState,
   origin: Origin,
+  project?: ProjectTitle,
 ): string {
   const label = originNote(origin);
   const notes = [REVIEW_NOTE];
-  if (hasRecords(state)) notes.push(DECISION_NOTE);
+  if (hasRecords(state)) notes.push(DECISION_NOTE, ...decisionWarnings(state));
   if (shown.some(({ item }) => item.text.trim() && provenance(item))) notes.push(EDIT_NOTE);
   if (removed) {
     notes.push(`${removed} generated ${removed === 1 ? "line was" : "lines were"} removed by the user.`);
   }
+  const name = project
+    ? [`**Project:** ${inline(project.text)}${project.isOwn ? " *(title written by the user)*" : ""}`]
+    : [];
   const partial =
     result.state === "partial"
       ? [`**Partial analysis.** ${result.issues.map((issue) => issue.message).join(" ")}`]
       : [];
-  return `${[`# ${title}`, ...(label ? [label] : []), ...partial, ...sections, "---", notes.join(" ")].join("\n\n")}\n`;
+  return `${[`# ${title}`, ...(label ? [label] : []), ...name, ...partial, ...sections, "---", notes.join(" ")].join("\n\n")}\n`;
 }
 
 function inGroup(shown: ShownLine[], group: string): ShownLine[] {

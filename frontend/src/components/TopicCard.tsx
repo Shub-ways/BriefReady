@@ -13,9 +13,11 @@ import {
   newDraft,
   OUTCOMES,
   questionOf,
-  repliesTo,
   replyTitle,
   type Topic,
+  TOPIC_STATES,
+  type TopicState,
+  topicState,
   usedBy,
 } from "../lib/decisions";
 import { type Origin, withLabel } from "../lib/origin";
@@ -25,7 +27,7 @@ import { destination } from "../lib/workingCopy";
 import { CopyButton } from "./CopyButton";
 import { DecisionForm } from "./DecisionForm";
 import { GrowingTextarea } from "./GrowingTextarea";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 
 export const topicElementId = (id: string) => `topic-${id}`;
 export const decisionElementId = (id: string) => `decision-${id}`;
@@ -41,17 +43,25 @@ interface Props {
   sampleReply: string | undefined;
 }
 
-function progressOf(topic: Topic, state: DecisionState): string {
-  const decided = topic.requirements.filter((r) => {
-    const decision = decisionFor(state.decisions, r.id);
-    return decision && isSettled(decision);
-  }).length;
-  if (decided === topic.requirements.length) return "Decision recorded by you";
-  if (decided > 0) return "Partly decided, still open";
-  const isAnswered =
-    repliesTo(topic.id, state.replies).length > 0 ||
-    topic.requirements.some((r) => decisionFor(state.decisions, r.id));
-  return isAnswered ? "Answer noted, still open" : "No answer recorded";
+const TOPIC_ICONS: Record<TopicState, IconName> = {
+  unanswered: "question",
+  answered: "reply",
+  incomplete: "reply",
+  reopened: "reset",
+  partly: "half",
+  conditional: "branch",
+  decided: "check",
+};
+
+/** Icon and words together, so that the state never depends on colour. */
+export function TopicStateLabel({ topic, state }: { topic: Topic; state: DecisionState }) {
+  const id = topicState(topic, state);
+  return (
+    <span className={`topic-status ${id}`}>
+      <Icon name={TOPIC_ICONS[id]} />
+      <span>{TOPIC_STATES[id]}</span>
+    </span>
+  );
 }
 
 /** One question, or one open item without a question, with its replies and decisions. */
@@ -104,7 +114,8 @@ export function TopicCard(props: Props) {
         />
       )}
       <p className="topic-state">
-        <span>{progressOf(topic, state)}</span>
+        <span>{id}</span>
+        <TopicStateLabel topic={topic} state={state} />
         {origin && (
           <span className="origin">
             <Icon name="edit" />
@@ -153,6 +164,7 @@ export function TopicCard(props: Props) {
           )}
         </div>
 
+        <p className="voice-label">What the analysis found</p>
         {requirements.length > 1 && (
           <p className="shared">
             One question covers these {requirements.length} items, so look at them together. They
@@ -170,6 +182,7 @@ export function TopicCard(props: Props) {
           ))}
         </ul>
 
+        {replies.length > 0 && <p className="voice-label">What the client answered</p>}
         {replies.map((reply) => {
           const users = usedBy(reply.id, state.decisions);
           return (
@@ -207,6 +220,7 @@ export function TopicCard(props: Props) {
           );
         })}
 
+        {(decisions.length > 0 || draft) && <p className="voice-label">What you recorded</p>}
         {decisions.map(
           (decision) =>
             draft?.decisionId !== decision.id && (

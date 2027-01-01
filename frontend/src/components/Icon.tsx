@@ -18,6 +18,8 @@ const PATHS = {
   print: "M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z",
   save: "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6",
   open: "M3 19V6h6l2 2h8v3M3 19l3-8h16l-3 8z",
+  reply: "M4 5h16v11H11l-4.5 4V16H4z",
+  half: "M12 4v16M12 4a8 8 0 0 1 0 16",
   edit: "M4 20l1-4L16 5l3 3L8 19z",
 } as const;
 

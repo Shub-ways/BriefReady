@@ -86,11 +86,14 @@ A React single-page app with no router, state library or UI kit.
 | `useAnalysis.ts` | One request at a time; cancels, and ignores late responses |
 | `api.ts` | Calls the API, maps failures to codes, and discards any result whose text or quotes do not match what was sent |
 | `components/RequestForm.tsx` | Input, limits, consent and examples |
-| `components/Results.tsx` | Project title, status filter, tabs, notices, and the state shared between tabs |
+| `components/Hero.tsx` | Start page: the three ways to begin, and a preview drawn from the saved example |
+| `components/Results.tsx` | Project title, notices, the steps Understand, Decide and Deliver, and the state they share |
 | `components/RequirementsView.tsx`, `lib/requirements.ts` | Requirement list: filters, grouping and review marks |
 | `components/SourcePanel.tsx` | Evidence inspector: the original request, with quotes highlighted |
-| `components/QuestionsView.tsx` | Questions, linked to their requirements |
-| `components/WorkingCopyView.tsx`, `lib/workingCopy.ts` | Editing and printing for both the brief and the checklist |
+| `components/QuestionsView.tsx`, `components/TopicCard.tsx` | Questions, client replies and decisions, linked to their requirements |
+| `components/WorkingCopyView.tsx`, `lib/workingCopy.ts` | Editing for both the brief and the checklist |
+| `components/PrintDocument.tsx` | The A4 document for print and PDF, separate from the editing screen |
+| `components/FilesView.tsx` | All exports in one list |
 | `components/ChecklistProgress.tsx` | Separate counts for required, conditional, optional and added items |
 | `lib/exports.ts` | Markdown and plain-text exports |
 
@@ -99,7 +102,8 @@ A React single-page app with no router, state library or UI kit.
 - **Review marks are the user's own.** "Reviewed by you" is kept in page memory, apart from the
   records. It changes no AI status, sends nothing, and is not part of the exports.
 - **The project title is never invented.** It is a confirmed goal, else the first confirmed
-  requirement, else the opening words of the request. The page says which one it is.
+  requirement, else the opening words of the request. The page says which one it is. A title the
+  user writes is labelled as theirs.
 - **Unsaved work is protected.** The browser asks before the page closes, and the page asks before
   a new analysis replaces the results, if there are review marks or changes not downloaded.
 - **Background facts have their own brief section.** The API lists confirmed context,

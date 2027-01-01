@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchHealth } from "./api";
+import { Hero } from "./components/Hero";
 import { Icon } from "./components/Icon";
 import { OpenProject } from "./components/OpenProject";
 import { OriginBar } from "./components/OriginNotice";
 import { Progress } from "./components/Progress";
 import { RequestForm } from "./components/RequestForm";
 import { Results } from "./components/Results";
-import { StartOptions } from "./components/StartOptions";
 import type { AnalysisResponse } from "./contracts/generated";
 import { describeError } from "./lib/errors";
 import { EXAMPLE } from "./lib/example";
@@ -138,14 +138,12 @@ export function App() {
 
       <main>
         {!result && (
-          <div className="intro">
-            <h1>Turn a vague client request into a clear project brief</h1>
-            <p>
-              Paste what the client wrote. BriefReady separates what is confirmed, unclear and
-              missing, links each point to the client&rsquo;s own words, and drafts the questions,
-              brief and checklist.
-            </p>
-          </div>
+          <Hero
+            disabled={running}
+            onStart={() => input.current?.focus()}
+            onExample={() => openSaved(EXAMPLE, SAVED_EXAMPLE, null)}
+            onFile={openFile}
+          />
         )}
 
         {offline && !error && (
@@ -164,14 +162,6 @@ export function App() {
             onSubmit={submit}
             inputRef={input}
             onClose={() => setEditing(false)}
-          />
-        )}
-
-        {!result && (
-          <StartOptions
-            disabled={running}
-            onExample={() => openSaved(EXAMPLE, SAVED_EXAMPLE, null)}
-            onFile={openFile}
           />
         )}
 

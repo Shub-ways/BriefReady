@@ -19,7 +19,7 @@ import {
 } from "./decisions";
 import { EXAMPLE, SAMPLE_REPLIES } from "./example";
 import type { Origin } from "./origin";
-import { FACT_CATEGORIES, type Requirement } from "./requirements";
+import { FACT_CATEGORIES, MAX_TITLE, type Requirement } from "./requirements";
 import { countCodePoints, isBlank, MAX_CODE_POINTS } from "./text";
 import {
   BRIEF_SECTIONS,
@@ -50,6 +50,8 @@ export const FILE_WARNING =
 
 /** The user's own work on an analysis. */
 export interface ProjectWork {
+  /** The user's own project title, or null for the generated one. */
+  title: string | null;
   reviewed: string[];
   record: DecisionState;
   brief: WorkingItem[];
@@ -85,6 +87,7 @@ export function projectText(project: Project, savedAt: string): string {
     origin: origin.isExample ? ORIGIN_NAMES.example : ORIGIN_NAMES[origin.source],
     analysis: result,
     work: {
+      title: work.title,
       reviewed: work.reviewed,
       // Lists, so that nothing in a file is ever used as the name of a property.
       questions: Object.entries(wording).map(([topicId, text]) => ({ topicId, text })),
@@ -470,7 +473,7 @@ function workOf(value: unknown, result: AnalysisResponse, isExample: boolean): P
   const raw = fields(value, "work", [
     "reviewed", "questions", "replies", "decisions", "history", "drafts", "nextReply",
     "nextDecision", "brief", "checklist",
-  ]);
+  ], ["title"]); // Files saved before titles could be edited have none.
   const records = new Set(result.requirements.map((r) => r.id));
   const open = new Set(result.requirements.filter(isOpen).map((r) => r.id));
   const topics = new Set(topicsOf(result).map((t) => t.id));
@@ -614,7 +617,9 @@ function workOf(value: unknown, result: AnalysisResponse, isExample: boolean): P
     brief: decidedBriefLines(result, decisions),
     checklist: decidedChecklistLines(result, decisions),
   };
+  const { title } = raw as { title?: unknown };
   return {
+    title: title === undefined || title === null ? null : string(title, "work.title", MAX_TITLE),
     reviewed: references(raw.reviewed, "work.reviewed", records, { allowEmpty: true }),
     record: {
       replies,

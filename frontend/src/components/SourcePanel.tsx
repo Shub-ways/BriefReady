@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { Requirement } from "../lib/requirements";
 import { type Citation, segmentText } from "../lib/text";
 import { Icon } from "./Icon";
@@ -62,6 +62,10 @@ export function SourcePanel(props: Props) {
     if (!mark || !box) return;
     const offset = mark.getBoundingClientRect().top - box.getBoundingClientRect().top;
     box.scrollTop += offset - box.clientHeight / 3;
+    // On a low screen the sheet scrolls too, and the quote can be below its edge.
+    const sheet = box.parentElement!;
+    const hidden = mark.getBoundingClientRect().bottom - sheet.getBoundingClientRect().bottom;
+    if (hidden > 0) sheet.scrollTop += hidden + 12;
   }, [selection, open]);
 
   const position = stops.findIndex((stop) => keyOf(stop) === selectedKey);
@@ -76,17 +80,23 @@ export function SourcePanel(props: Props) {
     onSelect(all.get(next)!);
   }
 
-  function closeOnEscape(event: KeyboardEvent) {
-    if (event.key !== "Escape" || !open) return;
-    onOpenChange(false);
-    toggle.current?.focus();
-  }
+  // Also from the list, where the focus stays after choosing a quote.
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const isInside = toggle.current?.closest("section")?.contains(document.activeElement);
+      onOpenChange(false);
+      if (isInside) toggle.current?.focus();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open, onOpenChange]);
 
   return (
     <section
       className={open ? "card source open" : "card source"}
       aria-labelledby="source-title"
-      onKeyDown={closeOnEscape}
     >
       <div className="source-header">
         <h3 id="source-title">Original request</h3>

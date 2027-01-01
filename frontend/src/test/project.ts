@@ -13,6 +13,7 @@ import {
 
 export function newProject(result: AnalysisResponse, origin = LIVE): Project {
   const work = {
+    title: null,
     reviewed: [],
     record: NO_DECISIONS,
     brief: briefItems(result),

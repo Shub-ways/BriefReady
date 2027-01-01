@@ -5,7 +5,7 @@ import type { AnalysisResponse } from "./contracts/generated";
 import { briefMarkdown, checklistMarkdown } from "./lib/exports";
 import { segmentText } from "./lib/text";
 import { briefItems, checklistItems } from "./lib/workingCopy";
-import { complete, openResult, setUpDom } from "./test/app";
+import { complete, openResult, setUpDom, goTo } from "./test/app";
 
 setUpDom();
 
@@ -34,8 +34,8 @@ test("lines added before and after switching tabs stay independent", async () =>
   const add = () => screen.getByRole("button", { name: "Add a line to Added by you" });
   await user.click(add());
   await user.keyboard("First");
-  await user.click(screen.getByRole("tab", { name: "Brief" }));
-  await user.click(screen.getByRole("tab", { name: "Checklist" }));
+  await goTo(user, "Brief");
+  await goTo(user, "Checklist");
   await user.click(add());
   await user.keyboard("Second");
   const added = within(screen.getByRole("region", { name: "Added by you" }));

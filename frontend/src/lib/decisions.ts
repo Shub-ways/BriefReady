@@ -315,10 +315,24 @@ export function changedReplies(decision: Decision, replies: readonly Reply[]): s
     .map((b) => b.replyId);
 }
 
+/** Warnings about the decisions themselves. They hold whether or not the decisions are listed. */
+export function decisionWarnings({ decisions, replies }: DecisionState): string[] {
+  const samples = decisions.filter((d) => d.basis.some((b) => b.sample)).map((d) => d.id);
+  const changed = [...new Set(decisions.flatMap((d) => changedReplies(d, replies)))];
+  return [
+    ...(samples.length
+      ? [`Based on made-up sample replies, not on anything a client wrote: ${samples.join(", ")}.`]
+      : []),
+    ...(changed.length
+      ? [`Check before sending: changed after a decision was recorded on it: ${changed.join(", ")}.`]
+      : []),
+  ];
+}
+
 /** Whose word it is. It never claims that anything was checked. */
-export function decisionOrigin(decision: Decision): string {
+export function decisionOrigin(decision: Decision, by = "you"): string {
   const ids = decision.basis.map((b) => b.replyId);
-  if (!ids.length) return "Recorded by you without a client reply, not verified";
+  if (!ids.length) return `Recorded by ${by} without a client reply, not verified`;
   const samples = decision.basis.filter((b) => b.sample).length;
   const [one, many] =
     samples === 0
@@ -327,7 +341,7 @@ export function decisionOrigin(decision: Decision): string {
         ? ["a made-up sample reply", "made-up sample replies"]
         : ["", "client replies and made-up sample replies"];
   const source = ids.length === 1 ? one : many;
-  return `Recorded by you from ${source} (${ids.join(", ")}), not verified`;
+  return `Recorded by ${by} from ${source} (${ids.join(", ")}), not verified`;
 }
 
 export const replyTitle = ({ id, sample }: { id: string; sample: boolean }) =>
@@ -369,6 +383,31 @@ export function openQuestions(topics: readonly Topic[], state: DecisionState): O
     .filter((topic) => topic.requirements.some((r) => !settled.has(r.id)))
     .map((topic) => questionOf(topic, state.wording))
     .filter((question) => !isBlank(question.text));
+}
+
+/** How far a question is. A state never says that the client agreed. */
+export const TOPIC_STATES = {
+  unanswered: "No answer recorded",
+  answered: "Answer noted, still open",
+  incomplete: "Incomplete answer, still open",
+  reopened: "Reopened, needs a new decision",
+  partly: "Partly decided, still open",
+  conditional: "Decided by you, with a condition",
+  decided: "Decision recorded by you",
+} as const;
+
+export type TopicState = keyof typeof TOPIC_STATES;
+
+export function topicState(topic: Topic, state: DecisionState): TopicState {
+  const decisions = topic.requirements.map((r) => decisionFor(state.decisions, r.id));
+  const settled = decisions.filter((d) => d && isSettled(d));
+  if (settled.length === topic.requirements.length) {
+    return settled.some((d) => d!.outcome === "conditional") ? "conditional" : "decided";
+  }
+  if (decisions.some((d) => d?.reopenedFrom)) return "reopened";
+  if (settled.length) return "partly";
+  if (decisions.some(Boolean)) return "incomplete";
+  return repliesTo(topic.id, state.replies).length ? "answered" : "unanswered";
 }
 
 export function hasRecords(state: DecisionState): boolean {

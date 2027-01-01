@@ -2,12 +2,12 @@
 import { screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import type { AnalysisResponse } from "./contracts/generated";
-import { complete, mockApi, open, openResult, partial, reply, setUpDom, submit, type User } from "./test/app";
+import { complete, mockApi, open, openResult, partial, reply, setUpDom, submit, type User, goTo } from "./test/app";
 
 setUpDom();
 
 const topic = (id: string) => within(document.getElementById(`topic-${id}`)!);
-const go = (user: User, name: string) => user.click(screen.getByRole("tab", { name }));
+const go = (user: User, name: string) => goTo(user, name);
 const message = () => screen.getByRole("group", { name: "Message to the client" }).textContent!;
 const region = (name: string) => within(screen.getByRole("region", { name }));
 const texts = (name: string) =>
@@ -298,6 +298,7 @@ test("a failed review can still be answered, without a brief", async () => {
   expect(screen.getAllByText(/This result has no brief or checklist/).length).toBeGreaterThan(0);
   await go(user, "Brief");
   expect(screen.getByText(/There is no brief/)).toBeTruthy();
+  await go(user, "Requirements");
   expect(screen.getByRole("button", { name: "Confirmed 0" })).toBeTruthy();
 });
 
@@ -312,7 +313,7 @@ test("a new analysis starts without earlier replies or decisions", async () => {
   await record(user, "Q-002", "Required", "Supports iPhone");
   await user.click(screen.getByRole("button", { name: "Edit request" }));
   await submit(user, complete.original_text);
-  await screen.findByRole("tab", { name: "Requirements", selected: true });
+  await screen.findByRole("tab", { name: /^Understand/, selected: true });
   await go(user, "Questions");
   expect(screen.queryByRole("region", { name: "Decision DEC-001" })).toBeNull();
 });

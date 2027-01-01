@@ -13,12 +13,13 @@ export function GrowingTextarea(props: ComponentProps<"textarea"> & { value: str
     box.current.style.height = `${box.current.scrollHeight + 2}px`;
   }, [props.value]);
 
+  const limit = props.maxLength ?? MAX_CODE_POINTS;
   return (
     <>
-      <textarea ref={box} rows={1} maxLength={MAX_CODE_POINTS} {...props} />
-      {props.value.length >= MAX_CODE_POINTS && (
+      <textarea ref={box} rows={1} maxLength={limit} {...props} />
+      {props.value.length >= limit && (
         <p className="field-error" role="status">
-          This box is full at {MAX_CODE_POINTS.toLocaleString("en")} characters. Anything after that
+          This box is full at {limit.toLocaleString("en")} characters. Anything after that
           was left out.
         </p>
       )}
